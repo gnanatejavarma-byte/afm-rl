@@ -2,7 +2,7 @@
 % Generated programmatically by results/final/regenerate_tables.py
 \begin{table*}[t]
 \centering
-\caption{Detailed evaluation of feature cascades on MegaDepth-1500: cross-validation fold selections, reference-image cluster bootstrap comparisons (10,000 resamples), correspondence permutation sensitivity, and ablation controls. All cascades use unsupervised epipolar proxy $\hat{P}_{epi}$ for escalation decisions.}
+\caption{Detailed evaluation of feature cascades on MegaDepth-1500: cross-validation fold selections, reference-image cluster bootstrap comparisons, correspondence permutation sensitivity, and calibrated component controls from \texttt{d\_controls\_v2\_summary.csv}.}
 \label{tab:cascade_results}
 \small
 \begin{tabular}{lcccccc}
@@ -10,31 +10,34 @@
 \textbf{Cascade / Control Setup} & \textbf{Protocol Status} & \textbf{Succ@10$^\circ$ (\%)} & \textbf{AUC@10$^\circ$} & \textbf{Cum. KP} & \textbf{Stop Rate (\%)} & \textbf{Escalation (\%)} \\
 \hline
 \multicolumn{7}{l}{\textit{Fold-Selected Cascades (Frozen Protocol Evaluation)}} \\
-Fold 0: C4 ($\tau=0.40$, AL500 $\to$ SI1k $\to$ AL2k) & Pre-registered & 78.87 & 57.58 & 1529.96 & 59.47 & 40.53 \\
-Fold 1: C4 ($\tau=0.45$, AL500 $\to$ SI1k $\to$ AL2k) & Pre-registered & 78.87 & 57.49 & 1642.44 & 55.47 & 44.53 \\
-Fold 2: C4 ($\tau=0.40$, AL500 $\to$ SI1k $\to$ AL2k) & Pre-registered & 78.87 & 57.58 & 1529.96 & 59.47 & 40.53 \\
-Fold 3: C4 ($\tau=0.40$, AL500 $\to$ SI1k $\to$ AL2k) & Pre-registered & 78.87 & 57.58 & 1529.96 & 59.47 & 40.53 \\
-Fold 4: C2 ($\tau=0.40$, AL500 $\to$ AL1k $\to$ SI4k) & Pre-registered & 82.40 & 60.04 & 1909.65 & 59.47 & 40.53 \\
-Pooled Fold-Selected Ensemble & Pre-registered & 79.57 & 58.05 & 1628.40 & 58.67 & 41.33 \\
+Fold 0: C4 ($\tau=0.40$, AL500 $\to$ SI1k $\to$ AL2k) & Fold-selected on HPatches & 78.87 & 57.58 & 1529.96 & 59.47 & 40.53 \\
+Fold 1: C4 ($\tau=0.45$, AL500 $\to$ SI1k $\to$ AL2k) & Fold-selected on HPatches & 78.87 & 57.49 & 1642.44 & 55.47 & 44.53 \\
+Fold 2: C4 ($\tau=0.40$, AL500 $\to$ SI1k $\to$ AL2k) & Fold-selected on HPatches & 78.87 & 57.58 & 1529.96 & 59.47 & 40.53 \\
+Fold 3: C4 ($\tau=0.40$, AL500 $\to$ SI1k $\to$ AL2k) & Fold-selected on HPatches & 78.87 & 57.58 & 1529.96 & 59.47 & 40.53 \\
+Fold 4: C2 ($\tau=0.40$, AL500 $\to$ AL1k $\to$ SI4k) & Fold-selected on HPatches & 82.40 & 60.04 & 1909.65 & 59.47 & 40.53 \\
+Pooled Fold-Selected Ensemble & Fold-selected on HPatches & 79.57 & 58.05 & 1628.40 & 58.67 & 41.33 \\
 \hline
-\multicolumn{7}{l}{\textit{Reference-Image Clustered Bootstrap vs. Baselines (10,000 Resamples)}} \\
-vs. ALIKED-500 & Delta & \multicolumn{2}{l}{+3.44\%\ [+2.09\%, +4.81\%]} & \multicolumn{3}{l}{$\Delta\text{AUC}@10^\circ = +2.79$ [+1.69, +3.90], $\Delta\text{KP} = +1130.9$} \\
-vs. ALIKED-1000 & Delta & \multicolumn{2}{l}{+1.91\%\ [+0.04\%, +3.74\%]} & \multicolumn{3}{l}{$\Delta\text{AUC}@10^\circ = +2.57$ [+1.16, +3.95], $\Delta\text{KP} = +651.4$} \\
-vs. SIFT-4000 & Delta & \multicolumn{2}{l}{+2.37\%\ [+0.04\%, +4.70\%]} & \multicolumn{3}{l}{$\Delta\text{AUC}@10^\circ = +3.24$ [+1.24, +5.27], $\Delta\text{KP} = -2192.7$} \\
+\multicolumn{7}{l}{\textit{Reference-Image Clustered Bootstrap vs. Baselines}} \\
+vs.\ ALIKED-500 & Delta & \multicolumn{2}{l}{+3.44\%\ [+2.09\%, +4.81\%]} & \multicolumn{3}{l}{$\Delta\text{AUC}@10^\circ = +2.79$ [+1.69, +3.90], $\Delta\text{KP} = +1130.9$} \\
+vs.\ ALIKED-1000 & Delta & \multicolumn{2}{l}{+1.91\%\ [+0.04\%, +3.74\%]} & \multicolumn{3}{l}{$\Delta\text{AUC}@10^\circ = +2.57$ [+1.16, +3.95], $\Delta\text{KP} = +651.4$} \\
+vs.\ SIFT-4000 & Delta & \multicolumn{2}{l}{+2.37\%\ [+0.04\%, +4.70\%]} & \multicolumn{3}{l}{$\Delta\text{AUC}@10^\circ = +3.24$ [+1.24, +5.27], $\Delta\text{KP} = -2192.7$} \\
 \hline
 \multicolumn{7}{l}{\textit{Post-Hoc Cascade C6 ($\tau=0.40$, ALIKED-500 $\to$ SIFT-4000) Permutation Robustness}} \\
 Original Match Ordering & Post-hoc & 82.13 & 59.94 & 2013.49 & 59.47 & 40.53 \\
-Permutation 1 & Post-hoc & 82.00 & 59.88 & 2018.12 & 59.27 & 40.73 \\
-Permutation 2 & Post-hoc & 82.40 & 60.05 & 2009.84 & 59.60 & 40.40 \\
-Permutation 3 & Post-hoc & 82.20 & 59.98 & 2012.30 & 59.40 & 40.60 \\
-Permutation Mean $\pm$ Std & Post-hoc & $82.18 \pm 0.16$ & $59.96 \pm 0.08$ & $2013.44 \pm 3.48$ & $59.43 \pm 0.14$ & $40.57 \pm 0.14$ \\
+Permutation Mean $\pm$ Std$^\ddagger$ & Post-hoc & $81.63 \pm 0.42$ & $58.57 \pm 0.24$ & $2025.25 \pm 11.10$ & -- & -- \\
 \hline
 \multicolumn{7}{l}{\textit{Component Ablations \& Calibration Controls}} \\
 Random-Escalation Control (20 Draws Mean) & Control & $78.62 \pm 0.44$ & $57.30 \pm 0.34$ & 2040.64 & 59.47 & 40.53 \\
-Anti-Cascade (Escalate on HIGH proxy) & Control & 76.33 & 55.29 & 2082.01 & 59.47 & 40.53 \\
-Inlier Count Alone (Threshold 125, Cross-Scene) & Control & 82.07 & 59.86 & 2000.57 & 59.93 & 40.07 \\
+Anti-Cascade (Fixed $\hat{P}_{epi} \ge 0.40$, Overall) & Control & 76.53 & 55.77 & 2802.60 & 40.53 & 59.47 \\
+Inlier count only (cross-scene thresholds: 64.00/58.18 (cross)) & Control & 82.07 & 59.86 & 2000.57 & 59.93 & 40.07 \\
+\quad Scene 0015 (64.00 (from 0022)) & Control & 85.83 & 65.85 & 2223.96 & 56.83 & 43.17 \\
+\quad Scene 0022 (58.18 (from 0015)) & Control & 79.56 & 55.92 & 1851.65 & 62.00 & 38.00 \\
+Inlier count only (fixed 125, overall) & Control & 82.33 & 60.32 & 3180.48 & 28.93 & 71.07 \\
+\quad Scene 0015 (fixed 125) & Control & 85.67 & 65.96 & 3430.62 & 26.67 & 73.33 \\
+\quad Scene 0022 (fixed 125) & Control & 80.11 & 56.61 & 3013.72 & 30.44 & 69.56 \\
 Inlier Ratio Alone (Cross-Scene) & Control & 81.20 & 59.24 & 2337.58 & 49.87 & 50.13 \\
 Reprojection Factor Alone (Cross-Scene) & Control & 79.67 & 57.90 & 2217.64 & 54.00 & 46.00 \\
 \hline
 \end{tabular}
+\par\vspace{2pt}\footnotesize $^\ddagger$C6 permutation row uses 5 match-order permutations across all 1,500 pairs.
 \end{table*}

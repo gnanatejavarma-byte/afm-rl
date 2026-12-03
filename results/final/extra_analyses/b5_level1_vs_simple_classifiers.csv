@@ -1,0 +1,13 @@
+eval_split,fold,LR_Success_%,GB_Success_%,Inner_Cascade_Success_%,L1_Fixed1000_Success_%,Full_AFM_RL_Success_%,ALIKED_1000_Success_%,Oracle_1000_Success_%,note
+Inner_CV_TrainVal_GroupKFold,0,70.54,65.16,75.05,,,72.26,83.23,From dev_inner_cv_selectors.csv (Level 1 PPO not run on inner-CV dev splits)
+Inner_CV_TrainVal_GroupKFold,1,71.18,63.66,74.84,,,72.04,83.66,From dev_inner_cv_selectors.csv (Level 1 PPO not run on inner-CV dev splits)
+Inner_CV_TrainVal_GroupKFold,2,73.12,69.46,74.84,,,73.76,83.23,From dev_inner_cv_selectors.csv (Level 1 PPO not run on inner-CV dev splits)
+Inner_CV_TrainVal_GroupKFold,3,73.33,68.39,75.7,,,73.98,83.87,From dev_inner_cv_selectors.csv (Level 1 PPO not run on inner-CV dev splits)
+Inner_CV_TrainVal_GroupKFold,4,75.43,69.35,77.39,,,76.09,85.87,From dev_inner_cv_selectors.csv (Level 1 PPO not run on inner-CV dev splits)
+Inner_CV_TrainVal_GroupKFold,Mean ± Std,72.72 ± 1.94,67.20 ± 2.64,75.56 ± 1.08,,,73.63 ± 1.63,83.97 ± 1.10,5-fold mean +- sample std from dev_inner_cv_selectors.csv
+Outer_HeldOut_Test,0,,,,76.52,75.65,79.13,86.96,From folds_pairs_corrected.csv + dev_noise_floor_evaluations.csv(seed=0)
+Outer_HeldOut_Test,1,,,,80.0,80.0,80.0,85.22,From folds_pairs_corrected.csv + dev_noise_floor_evaluations.csv(seed=0)
+Outer_HeldOut_Test,2,,,,73.04,70.43,73.04,86.96,From folds_pairs_corrected.csv + dev_noise_floor_evaluations.csv(seed=0)
+Outer_HeldOut_Test,3,,,,72.17,73.04,72.17,84.35,From folds_pairs_corrected.csv + dev_noise_floor_evaluations.csv(seed=0)
+Outer_HeldOut_Test,4,,,,64.17,63.33,64.17,76.67,From folds_pairs_corrected.csv + dev_noise_floor_evaluations.csv(seed=0)
+Outer_HeldOut_Test,Pooled (580),,,,73.1,72.41,73.62,83.97,Pooled 580 test pairs (LR/GB not trained on outer folds in existing CSVs)

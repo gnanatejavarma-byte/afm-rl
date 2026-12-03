@@ -4,8 +4,10 @@ SIFT-1000,1000.0,67.59,,
 SIFT-2000,1975.23,72.76,,
 SIFT-4000,3590.86,72.93,,
 ALIKED-500,497.56,72.59,,
+ALIKED-1000,946.34,73.62,,
 XFeat-1000,1000.0,55.52,,
-Full AFM-RL v1,1215.38,72.41,68.63,75.87
+Full AFM-RL v1,641.74,72.41,68.6255172413793,75.86551724137931
 Best Fixed (VAL),3155.39,73.97,,
-Oracle Preset Bound*,4000.0,80.69,,
-Proxy-Guided Cascade,920.69,76.21,,
+Oracle Preset Selection*,1626.7,84.83,,
+Proxy-Guided Cascade (3-Perm Mean),622.41,75.23,,
+"Proxy-Guided Cascade (Orig Match Order, perm0)",920.69,76.21,,

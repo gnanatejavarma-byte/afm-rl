@@ -1,146 +1,169 @@
 table,row,column,paper_value,verified_source,source_location,status
-T1_HPatches_Main,SIFT-500,eval_type,"Pooled (5 Folds, 580 pairs)",results/phase3/pareto_plot_data.csv,row 25,VERIFIED_ACCURATE
-T1_HPatches_Main,SIFT-500,succ_3px_pct,59.66,results/phase3/pareto_plot_data.csv,row 25,VERIFIED_ACCURATE
-T1_HPatches_Main,SIFT-500,auc_1px,16.40,results/phase3/folds_summary_table.csv,row 2,VERIFIED_ACCURATE
-T1_HPatches_Main,SIFT-500,auc_3px,38.89,results/phase3/pareto_plot_data.csv,row 25,VERIFIED_ACCURATE
-T1_HPatches_Main,SIFT-500,auc_5px,49.86,results/phase3/folds_summary_table.csv,row 2,VERIFIED_ACCURATE
-T1_HPatches_Main,SIFT-500,final_kp,500.00,results/phase3/pareto_plot_data.csv,row 25,VERIFIED_ACCURATE
-T1_HPatches_Main,SIFT-500,cum_kp,500.00,results/phase3/pareto_plot_data.csv,row 25,VERIFIED_ACCURATE
-T1_HPatches_Main,SIFT-500,mean_steps,1.00,results/phase3/pareto_plot_data.csv,row 25,VERIFIED_ACCURATE
-T1_HPatches_Main,SIFT-1000,eval_type,"Pooled (5 Folds, 580 pairs)",results/phase3/pareto_plot_data.csv,row 20,VERIFIED_ACCURATE
-T1_HPatches_Main,SIFT-1000,succ_3px_pct,67.59,results/phase3/pareto_plot_data.csv,row 20,VERIFIED_ACCURATE
-T1_HPatches_Main,SIFT-1000,auc_1px,21.09,results/phase3/folds_summary_table.csv,row 3,VERIFIED_ACCURATE
-T1_HPatches_Main,SIFT-1000,auc_3px,45.42,results/phase3/pareto_plot_data.csv,row 20,VERIFIED_ACCURATE
-T1_HPatches_Main,SIFT-1000,auc_5px,56.65,results/phase3/folds_summary_table.csv,row 3,VERIFIED_ACCURATE
-T1_HPatches_Main,SIFT-1000,final_kp,1000.00,results/phase3/pareto_plot_data.csv,row 20,VERIFIED_ACCURATE
-T1_HPatches_Main,SIFT-1000,cum_kp,1000.00,results/phase3/pareto_plot_data.csv,row 20,VERIFIED_ACCURATE
-T1_HPatches_Main,SIFT-1000,mean_steps,1.00,results/phase3/pareto_plot_data.csv,row 20,VERIFIED_ACCURATE
-T1_HPatches_Main,SIFT-2000,eval_type,"Pooled (5 Folds, 580 pairs)",results/phase3/pareto_plot_data.csv,row 22,VERIFIED_ACCURATE
-T1_HPatches_Main,SIFT-2000,succ_3px_pct,72.76,results/phase3/pareto_plot_data.csv,row 22,VERIFIED_ACCURATE
-T1_HPatches_Main,SIFT-2000,auc_1px,24.74,results/phase3/folds_summary_table.csv,row 4,VERIFIED_ACCURATE
-T1_HPatches_Main,SIFT-2000,auc_3px,49.02,results/phase3/pareto_plot_data.csv,row 22,VERIFIED_ACCURATE
-T1_HPatches_Main,SIFT-2000,auc_5px,60.51,results/phase3/folds_summary_table.csv,row 4,VERIFIED_ACCURATE
-T1_HPatches_Main,SIFT-2000,final_kp,1975.23,results/phase3/pareto_plot_data.csv,row 22,VERIFIED_ACCURATE
-T1_HPatches_Main,SIFT-2000,cum_kp,1975.23,results/phase3/pareto_plot_data.csv,row 22,VERIFIED_ACCURATE
-T1_HPatches_Main,SIFT-2000,mean_steps,1.00,results/phase3/pareto_plot_data.csv,row 22,VERIFIED_ACCURATE
-T1_HPatches_Main,SIFT-4000,eval_type,"Pooled (5 Folds, 580 pairs)",results/phase3/pareto_plot_data.csv,row 24,VERIFIED_ACCURATE
-T1_HPatches_Main,SIFT-4000,succ_3px_pct,72.93,results/phase3/pareto_plot_data.csv,row 24,VERIFIED_ACCURATE
-T1_HPatches_Main,SIFT-4000,auc_1px,26.94,results/phase3/folds_summary_table.csv,row 5,VERIFIED_ACCURATE
-T1_HPatches_Main,SIFT-4000,auc_3px,51.12,results/phase3/pareto_plot_data.csv,row 24,VERIFIED_ACCURATE
-T1_HPatches_Main,SIFT-4000,auc_5px,62.00,results/phase3/folds_summary_table.csv,row 5,VERIFIED_ACCURATE
-T1_HPatches_Main,SIFT-4000,final_kp,3590.86,results/phase3/pareto_plot_data.csv,row 24,VERIFIED_ACCURATE
-T1_HPatches_Main,SIFT-4000,cum_kp,3590.86,results/phase3/pareto_plot_data.csv,row 24,VERIFIED_ACCURATE
-T1_HPatches_Main,SIFT-4000,mean_steps,1.00,results/phase3/pareto_plot_data.csv,row 24,VERIFIED_ACCURATE
-T1_HPatches_Main,ALIKED-500,eval_type,"Pooled (5 Folds, 580 pairs)",results/phase3/pareto_plot_data.csv,row 3,VERIFIED_ACCURATE
-T1_HPatches_Main,ALIKED-500,succ_3px_pct,72.59,results/phase3/pareto_plot_data.csv,row 3,VERIFIED_ACCURATE
-T1_HPatches_Main,ALIKED-500,auc_1px,21.29,results/phase3/folds_summary_table.csv,row 20,VERIFIED_ACCURATE
-T1_HPatches_Main,ALIKED-500,auc_3px,46.86,results/phase3/pareto_plot_data.csv,row 3,VERIFIED_ACCURATE
-T1_HPatches_Main,ALIKED-500,auc_5px,59.48,results/phase3/folds_summary_table.csv,row 20,VERIFIED_ACCURATE
-T1_HPatches_Main,ALIKED-500,final_kp,497.56,results/phase3/pareto_plot_data.csv,row 3,VERIFIED_ACCURATE
-T1_HPatches_Main,ALIKED-500,cum_kp,497.56,results/phase3/pareto_plot_data.csv,row 3,VERIFIED_ACCURATE
-T1_HPatches_Main,ALIKED-500,mean_steps,1.00,results/phase3/pareto_plot_data.csv,row 3,VERIFIED_ACCURATE
-T1_HPatches_Main,ALIKED-1000,eval_type,"Pooled (5 Folds, 580 pairs)",results/phase2c/headroom_pairs.csv,all 580 pairs,VERIFIED_ACCURATE
-T1_HPatches_Main,ALIKED-1000,succ_3px_pct,73.62,results/phase2c/headroom_pairs.csv,all 580 pairs,VERIFIED_ACCURATE
-T1_HPatches_Main,ALIKED-1000,auc_1px,21.11,results/phase2c/headroom_pairs.csv,trapezoid integration tau=1,VERIFIED_ACCURATE
-T1_HPatches_Main,ALIKED-1000,auc_3px,47.55,results/phase2c/headroom_pairs.csv,trapezoid integration tau=3,VERIFIED_ACCURATE
-T1_HPatches_Main,ALIKED-1000,auc_5px,60.36,results/phase2c/headroom_pairs.csv,trapezoid integration tau=5,VERIFIED_ACCURATE
-T1_HPatches_Main,ALIKED-1000,final_kp,1000.00,results/phase2c/headroom_pairs.csv,budget=1000,VERIFIED_ACCURATE
-T1_HPatches_Main,ALIKED-1000,cum_kp,1000.00,results/phase2c/headroom_pairs.csv,budget=1000,VERIFIED_ACCURATE
-T1_HPatches_Main,ALIKED-1000,mean_steps,1.00,results/phase2c/headroom_pairs.csv,single step,VERIFIED_ACCURATE
-T1_HPatches_Main,XFeat-1000,eval_type,"Pooled (5 Folds, 580 pairs)",results/phase3/pareto_plot_data.csv,row 33,VERIFIED_ACCURATE
-T1_HPatches_Main,XFeat-1000,succ_3px_pct,55.52,results/phase3/pareto_plot_data.csv,row 33,VERIFIED_ACCURATE
-T1_HPatches_Main,XFeat-1000,auc_1px,14.00,results/phase3/folds_summary_table.csv,row 28,VERIFIED_ACCURATE
-T1_HPatches_Main,XFeat-1000,auc_3px,32.92,results/phase3/pareto_plot_data.csv,row 33,VERIFIED_ACCURATE
-T1_HPatches_Main,XFeat-1000,auc_5px,44.48,results/phase3/folds_summary_table.csv,row 28,VERIFIED_ACCURATE
-T1_HPatches_Main,XFeat-1000,final_kp,1000.00,results/phase3/pareto_plot_data.csv,row 33,VERIFIED_ACCURATE
-T1_HPatches_Main,XFeat-1000,cum_kp,1000.00,results/phase3/pareto_plot_data.csv,row 33,VERIFIED_ACCURATE
-T1_HPatches_Main,XFeat-1000,mean_steps,1.00,results/phase3/pareto_plot_data.csv,row 33,VERIFIED_ACCURATE
-T1_HPatches_Main,Best Fixed (Fold VAL),eval_type,"Pooled (5 Folds, 580 pairs)",results/phase3/folds_summary_table.csv,row 13,VERIFIED_ACCURATE
-T1_HPatches_Main,Best Fixed (Fold VAL),succ_3px_pct,73.97,results/phase3/folds_summary_table.csv,row 13,VERIFIED_ACCURATE
-T1_HPatches_Main,Best Fixed (Fold VAL),auc_1px,24.66,results/phase3/folds_summary_table.csv,row 13,VERIFIED_ACCURATE
-T1_HPatches_Main,Best Fixed (Fold VAL),auc_3px,49.62,results/phase3/folds_summary_table.csv,row 13,VERIFIED_ACCURATE
-T1_HPatches_Main,Best Fixed (Fold VAL),auc_5px,61.04,results/phase3/folds_summary_table.csv,row 13,VERIFIED_ACCURATE
-T1_HPatches_Main,Best Fixed (Fold VAL),final_kp,3155.39,results/phase3/folds_summary_table.csv,row 13,VERIFIED_ACCURATE
-T1_HPatches_Main,Best Fixed (Fold VAL),cum_kp,3155.39,results/phase3/folds_summary_table.csv,row 13,VERIFIED_ACCURATE
-T1_HPatches_Main,Best Fixed (Fold VAL),mean_steps,1.00,results/phase3/folds_summary_table.csv,row 13,VERIFIED_ACCURATE
-T1_HPatches_Main,SIFT + Level 2,eval_type,"Pooled (5 Folds, 580 pairs)",results/phase3/pareto_plot_data.csv,row 27,VERIFIED_ACCURATE
-T1_HPatches_Main,SIFT + Level 2,succ_3px_pct,70.34,results/phase3/pareto_plot_data.csv,row 27,VERIFIED_ACCURATE
-T1_HPatches_Main,SIFT + Level 2,auc_1px,22.81,results/phase3/folds_summary_table.csv,row 9,VERIFIED_ACCURATE
-T1_HPatches_Main,SIFT + Level 2,auc_3px,47.17,results/phase3/pareto_plot_data.csv,row 27,VERIFIED_ACCURATE
-T1_HPatches_Main,SIFT + Level 2,auc_5px,58.93,results/phase3/folds_summary_table.csv,row 9,VERIFIED_ACCURATE
-T1_HPatches_Main,SIFT + Level 2,final_kp,1446.90,results/phase3/pareto_plot_data.csv,row 27,VERIFIED_ACCURATE
-T1_HPatches_Main,SIFT + Level 2,cum_kp,3803.65,results/phase3/pareto_plot_data.csv,row 27,VERIFIED_ACCURATE
-T1_HPatches_Main,SIFT + Level 2,mean_steps,2.24,results/phase3/folds_summary_table.csv,row 9,VERIFIED_ACCURATE
-T1_HPatches_Main,ALIKED + Level 2,eval_type,"Pooled (5 Folds, 580 pairs)",results/phase3/pareto_plot_data.csv,row 2,VERIFIED_ACCURATE
-T1_HPatches_Main,ALIKED + Level 2,succ_3px_pct,72.59,results/phase3/pareto_plot_data.csv,row 2,VERIFIED_ACCURATE
-T1_HPatches_Main,ALIKED + Level 2,auc_1px,21.35,results/phase3/folds_summary_table.csv,row 11,VERIFIED_ACCURATE
-T1_HPatches_Main,ALIKED + Level 2,auc_3px,46.78,results/phase3/pareto_plot_data.csv,row 2,VERIFIED_ACCURATE
-T1_HPatches_Main,ALIKED + Level 2,auc_5px,59.58,results/phase3/folds_summary_table.csv,row 11,VERIFIED_ACCURATE
-T1_HPatches_Main,ALIKED + Level 2,final_kp,530.67,results/phase3/pareto_plot_data.csv,row 2,VERIFIED_ACCURATE
-T1_HPatches_Main,ALIKED + Level 2,cum_kp,1094.10,results/phase3/pareto_plot_data.csv,row 2,VERIFIED_ACCURATE
-T1_HPatches_Main,ALIKED + Level 2,mean_steps,1.06,results/phase3/folds_summary_table.csv,row 11,VERIFIED_ACCURATE
-T1_HPatches_Main,Full AFM-RL v1 (Strict STOP),eval_type,"Pooled (5 Folds, 580 pairs)",results/phase3/folds_summary_table.csv,row 7,VERIFIED_ACCURATE
-T1_HPatches_Main,Full AFM-RL v1 (Strict STOP),succ_3px_pct,72.41,results/phase3/folds_summary_table.csv,row 7,VERIFIED_ACCURATE
-T1_HPatches_Main,Full AFM-RL v1 (Strict STOP),auc_1px,21.54,results/phase3/folds_summary_table.csv,row 7,VERIFIED_ACCURATE
-T1_HPatches_Main,Full AFM-RL v1 (Strict STOP),auc_3px,46.79,results/phase3/folds_summary_table.csv,row 7,VERIFIED_ACCURATE
-T1_HPatches_Main,Full AFM-RL v1 (Strict STOP),auc_5px,59.57,results/phase3/folds_summary_table.csv,row 7,VERIFIED_ACCURATE
-T1_HPatches_Main,Full AFM-RL v1 (Strict STOP),final_kp,573.64,results/phase3/folds_summary_table.csv,row 7,VERIFIED_ACCURATE
-T1_HPatches_Main,Full AFM-RL v1 (Strict STOP),cum_kp,1215.38,results/phase3/folds_summary_table.csv,row 7,VERIFIED_ACCURATE
-T1_HPatches_Main,Full AFM-RL v1 (Strict STOP),mean_steps,1.12,results/phase3/folds_summary_table.csv,row 7,VERIFIED_ACCURATE
-T1_HPatches_Main,Proxy-Guided Cascade (Original Seed 0),eval_type,"Pooled (5 Folds, 580 pairs)",results/phase4/hpatches_v2_cascade_summary_primary_seed0.csv,summary,VERIFIED_ACCURATE
-T1_HPatches_Main,Proxy-Guided Cascade (Original Seed 0),succ_3px_pct,76.21,results/phase4/hpatches_v2_cascade_summary_primary_seed0.csv,summary,VERIFIED_ACCURATE
-T1_HPatches_Main,Proxy-Guided Cascade (Original Seed 0),auc_1px,22.87,results/phase4/hpatches_v2_cascade_eval_simulation.py,primary_seed0 simulation,VERIFIED_ACCURATE
-T1_HPatches_Main,Proxy-Guided Cascade (Original Seed 0),auc_3px,49.61,results/phase4/hpatches_v2_cascade_summary_primary_seed0.csv,summary,VERIFIED_ACCURATE
-T1_HPatches_Main,Proxy-Guided Cascade (Original Seed 0),auc_5px,62.54,results/phase4/hpatches_v2_cascade_eval_simulation.py,primary_seed0 simulation,VERIFIED_ACCURATE
-T1_HPatches_Main,Proxy-Guided Cascade (Original Seed 0),final_kp,680.17,results/phase4/hpatches_v2_cascade_summary_primary_seed0.csv,summary,VERIFIED_ACCURATE
-T1_HPatches_Main,Proxy-Guided Cascade (Original Seed 0),cum_kp,920.69,results/phase4/hpatches_v2_cascade_summary_primary_seed0.csv,summary,VERIFIED_ACCURATE
-T1_HPatches_Main,Proxy-Guided Cascade (Original Seed 0),mean_steps,1.25,results/phase4/hpatches_v2_cascade_summary_primary_seed0.csv,summary,VERIFIED_ACCURATE
-T1_HPatches_Main,Proxy-Guided Cascade (3-Permutation Mean),eval_type,"Pooled (5 Folds, 580 pairs)",results/phase4b/hpatches_v2_cascade_comparisons_robustness_3seed_mean.csv,summary,VERIFIED_ACCURATE
-T1_HPatches_Main,Proxy-Guided Cascade (3-Permutation Mean),succ_3px_pct,75.23,results/phase4b/hpatches_v2_cascade_comparisons_robustness_3seed_mean.csv,summary,VERIFIED_ACCURATE
-T1_HPatches_Main,Proxy-Guided Cascade (3-Permutation Mean),auc_1px,21.23,results/phase4/hpatches_v2_cascade_eval_simulation.py,robustness_3seed_mean simulation,VERIFIED_ACCURATE
-T1_HPatches_Main,Proxy-Guided Cascade (3-Permutation Mean),auc_3px,47.90,results/phase4b/hpatches_v2_cascade_comparisons_robustness_3seed_mean.csv,summary,VERIFIED_ACCURATE
-T1_HPatches_Main,Proxy-Guided Cascade (3-Permutation Mean),auc_5px,61.21,results/phase4/hpatches_v2_cascade_eval_simulation.py,robustness_3seed_mean simulation,VERIFIED_ACCURATE
-T1_HPatches_Main,Proxy-Guided Cascade (3-Permutation Mean),final_kp,543.10,results/phase4/hpatches_v2_cascade_eval_simulation.py,robustness_3seed_mean simulation,VERIFIED_ACCURATE
-T1_HPatches_Main,Proxy-Guided Cascade (3-Permutation Mean),cum_kp,622.41,results/phase4b/hpatches_v2_cascade_comparisons_robustness_3seed_mean.csv,summary,VERIFIED_ACCURATE
-T1_HPatches_Main,Proxy-Guided Cascade (3-Permutation Mean),mean_steps,1.25,results/phase4b/hpatches_v2_cascade_comparisons_robustness_3seed_mean.csv,summary,VERIFIED_ACCURATE
-T1_HPatches_Main,Oracle Preset (N=4000 Fixed Ceiling)*,eval_type,"Pooled (5 Folds, 580 pairs)",results/phase3/folds_summary_table.csv,row 41,VERIFIED_ACCURATE
-T1_HPatches_Main,Oracle Preset (N=4000 Fixed Ceiling)*,succ_3px_pct,80.69,results/phase3/folds_summary_table.csv,row 41,VERIFIED_ACCURATE
-T1_HPatches_Main,Oracle Preset (N=4000 Fixed Ceiling)*,auc_1px,24.97,results/phase3/folds_summary_table.csv,row 41,VERIFIED_ACCURATE
-T1_HPatches_Main,Oracle Preset (N=4000 Fixed Ceiling)*,auc_3px,56.33,results/phase3/folds_summary_table.csv,row 41,VERIFIED_ACCURATE
-T1_HPatches_Main,Oracle Preset (N=4000 Fixed Ceiling)*,auc_5px,65.31,results/phase3/folds_summary_table.csv,row 41,VERIFIED_ACCURATE
-T1_HPatches_Main,Oracle Preset (N=4000 Fixed Ceiling)*,final_kp,4000.00,results/phase3/folds_summary_table.csv,row 41,VERIFIED_ACCURATE
-T1_HPatches_Main,Oracle Preset (N=4000 Fixed Ceiling)*,cum_kp,4000.00,results/phase3/folds_summary_table.csv,row 41,VERIFIED_ACCURATE
-T1_HPatches_Main,Oracle Preset (N=4000 Fixed Ceiling)*,mean_steps,1.00,results/phase3/folds_summary_table.csv,row 41,VERIFIED_ACCURATE
-T1_HPatches_Main,Oracle Preset Selection (Unconstrained)*,eval_type,"Pooled (5 Folds, 580 pairs)",results/phase3/pareto_plot_data.csv,row 19,VERIFIED_ACCURATE
-T1_HPatches_Main,Oracle Preset Selection (Unconstrained)*,succ_3px_pct,84.83,results/phase3/pareto_plot_data.csv,row 19,VERIFIED_ACCURATE
-T1_HPatches_Main,Oracle Preset Selection (Unconstrained)*,auc_1px,33.50,results/phase3/pareto_plot_data.csv,row 19,VERIFIED_ACCURATE
-T1_HPatches_Main,Oracle Preset Selection (Unconstrained)*,auc_3px,60.41,results/phase3/pareto_plot_data.csv,row 19,VERIFIED_ACCURATE
-T1_HPatches_Main,Oracle Preset Selection (Unconstrained)*,auc_5px,72.04,results/phase3/pareto_plot_data.csv,row 19,VERIFIED_ACCURATE
-T1_HPatches_Main,Oracle Preset Selection (Unconstrained)*,final_kp,1104.69,results/phase3/pareto_plot_data.csv,row 19,VERIFIED_ACCURATE
-T1_HPatches_Main,Oracle Preset Selection (Unconstrained)*,cum_kp,2731.39,results/phase3/pareto_plot_data.csv,row 19,VERIFIED_ACCURATE
-T1_HPatches_Main,Oracle Preset Selection (Unconstrained)*,mean_steps,1.75,results/phase3/pareto_plot_data.csv,row 19,VERIFIED_ACCURATE
-T1_HPatches_Main,Held-Out-Seed Oracle (N=1000),succ_3px_pct,76.61,results/phase3b/held_out_seed_analysis,N=1000 held-out seed,VERIFIED_ACCURATE
-T1_HPatches_Main,Held-Out-Seed Oracle (All Configs),succ_3px_pct,78.16,results/phase3b/held_out_seed_analysis,all configs held-out seed,VERIFIED_ACCURATE
-T1_HPatches_Main,P1 vs. Best Fixed VAL,delta_succ_3px,"-1.55% [-5.34%, +1.90%]",results/phase3/primary_comparisons_P1_P5.csv,row 2,VERIFIED_ACCURATE
-T1_HPatches_Main,P1 vs. Best Fixed VAL,delta_auc_3px,"-2.83 [-5.69, -0.29]",results/phase3/primary_comparisons_P1_P5.csv,row 2,VERIFIED_ACCURATE
-T1_HPatches_Main,P1 vs. Best Fixed VAL,outcome_succ,Indistinguishable (CI crosses 0),results/phase3/primary_comparisons_P1_P5.csv,row 2,VERIFIED_ACCURATE
-T1_HPatches_Main,P1 vs. Best Fixed VAL,outcome_auc,Lower (CI excludes 0),results/phase3/primary_comparisons_P1_P5.csv,row 2,VERIFIED_ACCURATE
-T1_HPatches_Main,P2 vs. ALIKED-500,delta_succ_3px,"-0.17% [-1.03%, +0.52%]",results/phase3/primary_comparisons_P1_P5.csv,row 3,VERIFIED_ACCURATE
-T1_HPatches_Main,P2 vs. ALIKED-500,delta_auc_3px,"-0.08 [-0.56, +0.38]",results/phase3/primary_comparisons_P1_P5.csv,row 3,VERIFIED_ACCURATE
-T1_HPatches_Main,P2 vs. ALIKED-500,outcome_succ,Indistinguishable (CI crosses 0),results/phase3/primary_comparisons_P1_P5.csv,row 3,VERIFIED_ACCURATE
-T1_HPatches_Main,P2 vs. ALIKED-500,outcome_auc,Indistinguishable (CI crosses 0),results/phase3/primary_comparisons_P1_P5.csv,row 3,VERIFIED_ACCURATE
-T1_HPatches_Main,P3 vs. SIFT-2000,delta_succ_3px,"-0.34% [-4.48%, +3.45%]",results/phase3/primary_comparisons_P1_P5.csv,row 4,VERIFIED_ACCURATE
-T1_HPatches_Main,P3 vs. SIFT-2000,delta_auc_3px,"-2.23 [-5.28, +0.73]",results/phase3/primary_comparisons_P1_P5.csv,row 4,VERIFIED_ACCURATE
-T1_HPatches_Main,P3 vs. SIFT-2000,outcome_succ,Indistinguishable (CI crosses 0),results/phase3/primary_comparisons_P1_P5.csv,row 4,VERIFIED_ACCURATE
-T1_HPatches_Main,P3 vs. SIFT-2000,outcome_auc,Indistinguishable (CI crosses 0),results/phase3/primary_comparisons_P1_P5.csv,row 4,VERIFIED_ACCURATE
-T1_HPatches_Main,P4 vs. SIFT-4000,delta_succ_3px,"-0.52% [-4.66%, +3.28%]",results/phase3/primary_comparisons_P1_P5.csv,row 5,VERIFIED_ACCURATE
-T1_HPatches_Main,P4 vs. SIFT-4000,delta_auc_3px,"-4.33 [-7.32, -1.56]",results/phase3/primary_comparisons_P1_P5.csv,row 5,VERIFIED_ACCURATE
-T1_HPatches_Main,P4 vs. SIFT-4000,outcome_succ,Indistinguishable (CI crosses 0),results/phase3/primary_comparisons_P1_P5.csv,row 5,VERIFIED_ACCURATE
-T1_HPatches_Main,P4 vs. SIFT-4000,outcome_auc,Lower (CI excludes 0),results/phase3/primary_comparisons_P1_P5.csv,row 5,VERIFIED_ACCURATE
-T1_HPatches_Main,P5 vs. Oracle Preset*,delta_succ_3px,"-12.41% [-16.21%, -8.97%]",results/phase3/primary_comparisons_P1_P5.csv,row 6,VERIFIED_ACCURATE
-T1_HPatches_Main,P5 vs. Oracle Preset*,delta_auc_3px,"-13.63 [-16.15, -11.38]",results/phase3/primary_comparisons_P1_P5.csv,row 6,VERIFIED_ACCURATE
-T1_HPatches_Main,P5 vs. Oracle Preset*,outcome_succ,Significantly Lower (CI excludes 0),results/phase3/primary_comparisons_P1_P5.csv,row 6,VERIFIED_ACCURATE
-T1_HPatches_Main,P5 vs. Oracle Preset*,outcome_auc,Significantly Lower (CI excludes 0),results/phase3/primary_comparisons_P1_P5.csv,row 6,VERIFIED_ACCURATE
+T1_HPatches_Main,SIFT-500,eval_type,"Pooled (5 Folds, 580 pairs)",results/phase3/folds_summary_table.csv,Method=SIFT Fixed-500,VERIFIED_ACCURATE
+T1_HPatches_Main,SIFT-500,succ_3px_pct,59.66,results/phase3/folds_summary_table.csv,Method=SIFT Fixed-500,VERIFIED_ACCURATE
+T1_HPatches_Main,SIFT-500,auc_1px,16.40,results/phase3/folds_summary_table.csv,Method=SIFT Fixed-500,VERIFIED_ACCURATE
+T1_HPatches_Main,SIFT-500,auc_3px,38.89,results/phase3/folds_summary_table.csv,Method=SIFT Fixed-500,VERIFIED_ACCURATE
+T1_HPatches_Main,SIFT-500,auc_5px,49.86,results/phase3/folds_summary_table.csv,Method=SIFT Fixed-500,VERIFIED_ACCURATE
+T1_HPatches_Main,SIFT-500,final_kp,500.00,results/phase3/pareto_plot_data.csv,Method=SIFT Fixed-500,VERIFIED_ACCURATE
+T1_HPatches_Main,SIFT-500,cum_kp,500.00,results/phase3/pareto_plot_data.csv,Method=SIFT Fixed-500,VERIFIED_ACCURATE
+T1_HPatches_Main,SIFT-500,mean_steps,1.00,results/phase3/folds_summary_table.csv,Method=SIFT Fixed-500,VERIFIED_ACCURATE
+T1_HPatches_Main,SIFT-1000,eval_type,"Pooled (5 Folds, 580 pairs)",results/phase3/folds_summary_table.csv,Method=SIFT Fixed-1000,VERIFIED_ACCURATE
+T1_HPatches_Main,SIFT-1000,succ_3px_pct,67.59,results/phase3/folds_summary_table.csv,Method=SIFT Fixed-1000,VERIFIED_ACCURATE
+T1_HPatches_Main,SIFT-1000,auc_1px,21.09,results/phase3/folds_summary_table.csv,Method=SIFT Fixed-1000,VERIFIED_ACCURATE
+T1_HPatches_Main,SIFT-1000,auc_3px,45.42,results/phase3/folds_summary_table.csv,Method=SIFT Fixed-1000,VERIFIED_ACCURATE
+T1_HPatches_Main,SIFT-1000,auc_5px,56.65,results/phase3/folds_summary_table.csv,Method=SIFT Fixed-1000,VERIFIED_ACCURATE
+T1_HPatches_Main,SIFT-1000,final_kp,1000.00,results/phase3/pareto_plot_data.csv,Method=SIFT Fixed-1000,VERIFIED_ACCURATE
+T1_HPatches_Main,SIFT-1000,cum_kp,1000.00,results/phase3/pareto_plot_data.csv,Method=SIFT Fixed-1000,VERIFIED_ACCURATE
+T1_HPatches_Main,SIFT-1000,mean_steps,1.00,results/phase3/folds_summary_table.csv,Method=SIFT Fixed-1000,VERIFIED_ACCURATE
+T1_HPatches_Main,SIFT-2000,eval_type,"Pooled (5 Folds, 580 pairs)",results/phase3/folds_summary_table.csv,Method=SIFT Fixed-2000,VERIFIED_ACCURATE
+T1_HPatches_Main,SIFT-2000,succ_3px_pct,72.76,results/phase3/folds_summary_table.csv,Method=SIFT Fixed-2000,VERIFIED_ACCURATE
+T1_HPatches_Main,SIFT-2000,auc_1px,24.74,results/phase3/folds_summary_table.csv,Method=SIFT Fixed-2000,VERIFIED_ACCURATE
+T1_HPatches_Main,SIFT-2000,auc_3px,49.02,results/phase3/folds_summary_table.csv,Method=SIFT Fixed-2000,VERIFIED_ACCURATE
+T1_HPatches_Main,SIFT-2000,auc_5px,60.51,results/phase3/folds_summary_table.csv,Method=SIFT Fixed-2000,VERIFIED_ACCURATE
+T1_HPatches_Main,SIFT-2000,final_kp,1975.23,results/phase3/pareto_plot_data.csv,Method=SIFT Fixed-2000,VERIFIED_ACCURATE
+T1_HPatches_Main,SIFT-2000,cum_kp,1975.23,results/phase3/pareto_plot_data.csv,Method=SIFT Fixed-2000,VERIFIED_ACCURATE
+T1_HPatches_Main,SIFT-2000,mean_steps,1.00,results/phase3/folds_summary_table.csv,Method=SIFT Fixed-2000,VERIFIED_ACCURATE
+T1_HPatches_Main,SIFT-4000,eval_type,"Pooled (5 Folds, 580 pairs)",results/phase3/folds_summary_table.csv,Method=SIFT Fixed-4000,VERIFIED_ACCURATE
+T1_HPatches_Main,SIFT-4000,succ_3px_pct,72.93,results/phase3/folds_summary_table.csv,Method=SIFT Fixed-4000,VERIFIED_ACCURATE
+T1_HPatches_Main,SIFT-4000,auc_1px,26.94,results/phase3/folds_summary_table.csv,Method=SIFT Fixed-4000,VERIFIED_ACCURATE
+T1_HPatches_Main,SIFT-4000,auc_3px,51.12,results/phase3/folds_summary_table.csv,Method=SIFT Fixed-4000,VERIFIED_ACCURATE
+T1_HPatches_Main,SIFT-4000,auc_5px,62.00,results/phase3/folds_summary_table.csv,Method=SIFT Fixed-4000,VERIFIED_ACCURATE
+T1_HPatches_Main,SIFT-4000,final_kp,3590.86,results/phase3/pareto_plot_data.csv,Method=SIFT Fixed-4000,VERIFIED_ACCURATE
+T1_HPatches_Main,SIFT-4000,cum_kp,3590.86,results/phase3/pareto_plot_data.csv,Method=SIFT Fixed-4000,VERIFIED_ACCURATE
+T1_HPatches_Main,SIFT-4000,mean_steps,1.00,results/phase3/folds_summary_table.csv,Method=SIFT Fixed-4000,VERIFIED_ACCURATE
+T1_HPatches_Main,ALIKED-500,eval_type,"Pooled (5 Folds, 580 pairs)",results/phase3/folds_summary_table.csv,Method=ALIKED-500,VERIFIED_ACCURATE
+T1_HPatches_Main,ALIKED-500,succ_3px_pct,72.59,results/phase3/folds_summary_table.csv,Method=ALIKED-500,VERIFIED_ACCURATE
+T1_HPatches_Main,ALIKED-500,auc_1px,21.29,results/phase3/folds_summary_table.csv,Method=ALIKED-500,VERIFIED_ACCURATE
+T1_HPatches_Main,ALIKED-500,auc_3px,46.86,results/phase3/folds_summary_table.csv,Method=ALIKED-500,VERIFIED_ACCURATE
+T1_HPatches_Main,ALIKED-500,auc_5px,59.48,results/phase3/folds_summary_table.csv,Method=ALIKED-500,VERIFIED_ACCURATE
+T1_HPatches_Main,ALIKED-500,final_kp,497.56,results/phase3/pareto_plot_data.csv,Method=ALIKED-500,VERIFIED_ACCURATE
+T1_HPatches_Main,ALIKED-500,cum_kp,497.56,results/phase3/pareto_plot_data.csv,Method=ALIKED-500,VERIFIED_ACCURATE
+T1_HPatches_Main,ALIKED-500,mean_steps,1.00,results/phase3/folds_summary_table.csv,Method=ALIKED-500,VERIFIED_ACCURATE
+T1_HPatches_Main,XFeat-1000,eval_type,"Pooled (5 Folds, 580 pairs)",results/phase3/folds_summary_table.csv,Method=XFeat-1000,VERIFIED_ACCURATE
+T1_HPatches_Main,XFeat-1000,succ_3px_pct,55.52,results/phase3/folds_summary_table.csv,Method=XFeat-1000,VERIFIED_ACCURATE
+T1_HPatches_Main,XFeat-1000,auc_1px,14.00,results/phase3/folds_summary_table.csv,Method=XFeat-1000,VERIFIED_ACCURATE
+T1_HPatches_Main,XFeat-1000,auc_3px,32.92,results/phase3/folds_summary_table.csv,Method=XFeat-1000,VERIFIED_ACCURATE
+T1_HPatches_Main,XFeat-1000,auc_5px,44.48,results/phase3/folds_summary_table.csv,Method=XFeat-1000,VERIFIED_ACCURATE
+T1_HPatches_Main,XFeat-1000,final_kp,1000.00,results/phase3/pareto_plot_data.csv,Method=XFeat-1000,VERIFIED_ACCURATE
+T1_HPatches_Main,XFeat-1000,cum_kp,1000.00,results/phase3/pareto_plot_data.csv,Method=XFeat-1000,VERIFIED_ACCURATE
+T1_HPatches_Main,XFeat-1000,mean_steps,1.00,results/phase3/folds_summary_table.csv,Method=XFeat-1000,VERIFIED_ACCURATE
+T1_HPatches_Main,Best Fixed (Fold VAL),eval_type,"Pooled (5 Folds, 580 pairs)",results/phase3/folds_summary_table.csv,Method=Best Fixed (Fold VAL),VERIFIED_ACCURATE
+T1_HPatches_Main,Best Fixed (Fold VAL),succ_3px_pct,73.97,results/phase3/folds_summary_table.csv,Method=Best Fixed (Fold VAL),VERIFIED_ACCURATE
+T1_HPatches_Main,Best Fixed (Fold VAL),auc_1px,24.66,results/phase3/folds_summary_table.csv,Method=Best Fixed (Fold VAL),VERIFIED_ACCURATE
+T1_HPatches_Main,Best Fixed (Fold VAL),auc_3px,49.62,results/phase3/folds_summary_table.csv,Method=Best Fixed (Fold VAL),VERIFIED_ACCURATE
+T1_HPatches_Main,Best Fixed (Fold VAL),auc_5px,61.04,results/phase3/folds_summary_table.csv,Method=Best Fixed (Fold VAL),VERIFIED_ACCURATE
+T1_HPatches_Main,Best Fixed (Fold VAL),final_kp,3155.39,results/phase3/pareto_plot_data.csv,Method=Best Fixed (Fold VAL),VERIFIED_ACCURATE
+T1_HPatches_Main,Best Fixed (Fold VAL),cum_kp,3155.39,results/phase3/pareto_plot_data.csv,Method=Best Fixed (Fold VAL),VERIFIED_ACCURATE
+T1_HPatches_Main,Best Fixed (Fold VAL),mean_steps,1.00,results/phase3/folds_summary_table.csv,Method=Best Fixed (Fold VAL),VERIFIED_ACCURATE
+T1_HPatches_Main,SIFT + Level 2,eval_type,"Pooled (5 Folds, 580 pairs)",results/phase3/folds_summary_table.csv,Method=SIFT+L2 (Strict STOP),VERIFIED_ACCURATE
+T1_HPatches_Main,SIFT + Level 2,succ_3px_pct,70.34,results/phase3/folds_summary_table.csv,Method=SIFT+L2 (Strict STOP),VERIFIED_ACCURATE
+T1_HPatches_Main,SIFT + Level 2,auc_1px,22.81,results/phase3/folds_summary_table.csv,Method=SIFT+L2 (Strict STOP),VERIFIED_ACCURATE
+T1_HPatches_Main,SIFT + Level 2,auc_3px,47.17,results/phase3/folds_summary_table.csv,Method=SIFT+L2 (Strict STOP),VERIFIED_ACCURATE
+T1_HPatches_Main,SIFT + Level 2,auc_5px,58.93,results/phase3/folds_summary_table.csv,Method=SIFT+L2 (Strict STOP),VERIFIED_ACCURATE
+T1_HPatches_Main,SIFT + Level 2,final_kp,1446.90,results/phase3/pareto_plot_data.csv,Method=SIFT+L2 (Strict STOP),VERIFIED_ACCURATE
+T1_HPatches_Main,SIFT + Level 2,cum_kp,2356.75,results/phase3/pareto_plot_data.csv,Method=SIFT+L2 (Strict STOP),VERIFIED_ACCURATE
+T1_HPatches_Main,SIFT + Level 2,mean_steps,2.24,results/phase3/folds_summary_table.csv,Method=SIFT+L2 (Strict STOP),VERIFIED_ACCURATE
+T1_HPatches_Main,ALIKED + Level 2,eval_type,"Pooled (5 Folds, 580 pairs)",results/phase3/folds_summary_table.csv,Method=ALIKED+L2,VERIFIED_ACCURATE
+T1_HPatches_Main,ALIKED + Level 2,succ_3px_pct,72.59,results/phase3/folds_summary_table.csv,Method=ALIKED+L2,VERIFIED_ACCURATE
+T1_HPatches_Main,ALIKED + Level 2,auc_1px,21.35,results/phase3/folds_summary_table.csv,Method=ALIKED+L2,VERIFIED_ACCURATE
+T1_HPatches_Main,ALIKED + Level 2,auc_3px,46.78,results/phase3/folds_summary_table.csv,Method=ALIKED+L2,VERIFIED_ACCURATE
+T1_HPatches_Main,ALIKED + Level 2,auc_5px,59.58,results/phase3/folds_summary_table.csv,Method=ALIKED+L2,VERIFIED_ACCURATE
+T1_HPatches_Main,ALIKED + Level 2,final_kp,530.67,results/phase3/pareto_plot_data.csv,Method=ALIKED+L2,VERIFIED_ACCURATE
+T1_HPatches_Main,ALIKED + Level 2,cum_kp,563.43,results/phase3/pareto_plot_data.csv,Method=ALIKED+L2,VERIFIED_ACCURATE
+T1_HPatches_Main,ALIKED + Level 2,mean_steps,1.06,results/phase3/folds_summary_table.csv,Method=ALIKED+L2,VERIFIED_ACCURATE
+T1_HPatches_Main,L1 Preset + Fixed-500,eval_type,"Pooled (5 Folds, 580 pairs)",results/phase3/ablation_table.csv,Method=L1 Preset + Fixed-500,VERIFIED_ACCURATE
+T1_HPatches_Main,L1 Preset + Fixed-500,succ_3px_pct,72.24,results/phase3/ablation_table.csv,Method=L1 Preset + Fixed-500,VERIFIED_ACCURATE
+T1_HPatches_Main,L1 Preset + Fixed-500,auc_1px,20.94,results/phase3/ablation_table.csv,Method=L1 Preset + Fixed-500,VERIFIED_ACCURATE
+T1_HPatches_Main,L1 Preset + Fixed-500,auc_3px,46.27,results/phase3/ablation_table.csv,Method=L1 Preset + Fixed-500,VERIFIED_ACCURATE
+T1_HPatches_Main,L1 Preset + Fixed-500,auc_5px,59.00,results/phase3/ablation_table.csv,Method=L1 Preset + Fixed-500,VERIFIED_ACCURATE
+T1_HPatches_Main,L1 Preset + Fixed-500,final_kp,498.29,results/phase3/pareto_plot_data.csv,Method=L1 Preset + Fixed-500,VERIFIED_ACCURATE
+T1_HPatches_Main,L1 Preset + Fixed-500,cum_kp,498.29,results/phase3/pareto_plot_data.csv,Method=L1 Preset + Fixed-500,VERIFIED_ACCURATE
+T1_HPatches_Main,L1 Preset + Fixed-500,mean_steps,1.00,results/phase3/ablation_table.csv,Method=L1 Preset + Fixed-500,VERIFIED_ACCURATE
+T1_HPatches_Main,L1 Preset + Fixed-1000,eval_type,"Pooled (5 Folds, 580 pairs)",results/phase3/ablation_table.csv,Method=L1 Preset + Fixed-1000,VERIFIED_ACCURATE
+T1_HPatches_Main,L1 Preset + Fixed-1000,succ_3px_pct,73.10,results/phase3/ablation_table.csv,Method=L1 Preset + Fixed-1000,VERIFIED_ACCURATE
+T1_HPatches_Main,L1 Preset + Fixed-1000,auc_1px,21.20,results/phase3/ablation_table.csv,Method=L1 Preset + Fixed-1000,VERIFIED_ACCURATE
+T1_HPatches_Main,L1 Preset + Fixed-1000,auc_3px,47.38,results/phase3/ablation_table.csv,Method=L1 Preset + Fixed-1000,VERIFIED_ACCURATE
+T1_HPatches_Main,L1 Preset + Fixed-1000,auc_5px,60.11,results/phase3/ablation_table.csv,Method=L1 Preset + Fixed-1000,VERIFIED_ACCURATE
+T1_HPatches_Main,L1 Preset + Fixed-1000,final_kp,951.37,results/phase3/pareto_plot_data.csv,Method=L1 Preset + Fixed-1000,VERIFIED_ACCURATE
+T1_HPatches_Main,L1 Preset + Fixed-1000,cum_kp,951.37,results/phase3/pareto_plot_data.csv,Method=L1 Preset + Fixed-1000,VERIFIED_ACCURATE
+T1_HPatches_Main,L1 Preset + Fixed-1000,mean_steps,1.00,results/phase3/ablation_table.csv,Method=L1 Preset + Fixed-1000,VERIFIED_ACCURATE
+T1_HPatches_Main,14-Preset Average + L2,eval_type,"Pooled (5 Folds, 580 pairs)",results/phase3/ablation_table.csv,Method=14-Preset Average + L2,VERIFIED_ACCURATE
+T1_HPatches_Main,14-Preset Average + L2,succ_3px_pct,57.41,results/phase3/ablation_table.csv,Method=14-Preset Average + L2,VERIFIED_ACCURATE
+T1_HPatches_Main,14-Preset Average + L2,auc_1px,7.40,results/phase3/ablation_table.csv,Method=14-Preset Average + L2,VERIFIED_ACCURATE
+T1_HPatches_Main,14-Preset Average + L2,auc_3px,24.94,results/phase3/ablation_table.csv,Method=14-Preset Average + L2,VERIFIED_ACCURATE
+T1_HPatches_Main,14-Preset Average + L2,auc_5px,35.65,results/phase3/ablation_table.csv,Method=14-Preset Average + L2,VERIFIED_ACCURATE
+T1_HPatches_Main,14-Preset Average + L2,final_kp,1248.41,results/phase3/ablation_table.csv,Method=14-Preset Average + L2,VERIFIED_ACCURATE
+T1_HPatches_Main,14-Preset Average + L2,cum_kp,1984.45,results/phase3/ablation_table.csv,Method=14-Preset Average + L2,VERIFIED_ACCURATE
+T1_HPatches_Main,14-Preset Average + L2,mean_steps,1.94,results/phase3/ablation_table.csv,Method=14-Preset Average + L2,VERIFIED_ACCURATE
+T1_HPatches_Main,Full AFM-RL v1 (Strict STOP),eval_type,"Pooled (5 Folds, 580 pairs)",results/phase3/folds_summary_table.csv,Method=Full AFM-RL (Strict STOP),VERIFIED_ACCURATE
+T1_HPatches_Main,Full AFM-RL v1 (Strict STOP),succ_3px_pct,72.41,results/phase3/folds_summary_table.csv,Method=Full AFM-RL (Strict STOP),VERIFIED_ACCURATE
+T1_HPatches_Main,Full AFM-RL v1 (Strict STOP),auc_1px,21.54,results/phase3/folds_summary_table.csv,Method=Full AFM-RL (Strict STOP),VERIFIED_ACCURATE
+T1_HPatches_Main,Full AFM-RL v1 (Strict STOP),auc_3px,46.79,results/phase3/folds_summary_table.csv,Method=Full AFM-RL (Strict STOP),VERIFIED_ACCURATE
+T1_HPatches_Main,Full AFM-RL v1 (Strict STOP),auc_5px,59.57,results/phase3/folds_summary_table.csv,Method=Full AFM-RL (Strict STOP),VERIFIED_ACCURATE
+T1_HPatches_Main,Full AFM-RL v1 (Strict STOP),final_kp,573.64,results/phase3/pareto_plot_data.csv,Method=Full AFM-RL (Strict STOP),VERIFIED_ACCURATE
+T1_HPatches_Main,Full AFM-RL v1 (Strict STOP),cum_kp,641.74,results/phase3/pareto_plot_data.csv,Method=Full AFM-RL (Strict STOP),VERIFIED_ACCURATE
+T1_HPatches_Main,Full AFM-RL v1 (Strict STOP),mean_steps,1.12,results/phase3/folds_summary_table.csv,Method=Full AFM-RL (Strict STOP),VERIFIED_ACCURATE
+T1_HPatches_Main,Oracle Preset Selection*,eval_type,"Pooled (5 Folds, 580 pairs)",results/phase3/folds_summary_table.csv,Method=Oracle Preset Selection,VERIFIED_ACCURATE
+T1_HPatches_Main,Oracle Preset Selection*,succ_3px_pct,84.83,results/phase3/folds_summary_table.csv,Method=Oracle Preset Selection,VERIFIED_ACCURATE
+T1_HPatches_Main,Oracle Preset Selection*,auc_1px,33.50,results/phase3/folds_summary_table.csv,Method=Oracle Preset Selection,VERIFIED_ACCURATE
+T1_HPatches_Main,Oracle Preset Selection*,auc_3px,60.41,results/phase3/folds_summary_table.csv,Method=Oracle Preset Selection,VERIFIED_ACCURATE
+T1_HPatches_Main,Oracle Preset Selection*,auc_5px,72.04,results/phase3/folds_summary_table.csv,Method=Oracle Preset Selection,VERIFIED_ACCURATE
+T1_HPatches_Main,Oracle Preset Selection*,final_kp,1104.69,results/phase3/pareto_plot_data.csv,Method=Oracle Preset Selection,VERIFIED_ACCURATE
+T1_HPatches_Main,Oracle Preset Selection*,cum_kp,1626.70,results/phase3/pareto_plot_data.csv,Method=Oracle Preset Selection,VERIFIED_ACCURATE
+T1_HPatches_Main,Oracle Preset Selection*,mean_steps,1.75,results/phase3/folds_summary_table.csv,Method=Oracle Preset Selection,VERIFIED_ACCURATE
+T1_HPatches_Main,ALIKED-1000,eval_type,"Pooled (5 Folds, 580 pairs)",results/phase2c/headroom_pairs.csv,"preset=ALIKED,budget=1000 (n=580)",VERIFIED_ACCURATE
+T1_HPatches_Main,ALIKED-1000,succ_3px_pct,73.62,results/phase2c/headroom_pairs.csv,"preset=ALIKED,budget=1000 (n=580)",VERIFIED_ACCURATE
+T1_HPatches_Main,ALIKED-1000,auc_1px,21.11,results/phase2c/headroom_pairs.csv,"preset=ALIKED,budget=1000 (n=580)",VERIFIED_ACCURATE
+T1_HPatches_Main,ALIKED-1000,auc_3px,47.55,results/phase2c/headroom_pairs.csv,"preset=ALIKED,budget=1000 (n=580)",VERIFIED_ACCURATE
+T1_HPatches_Main,ALIKED-1000,auc_5px,60.36,results/phase2c/headroom_pairs.csv,"preset=ALIKED,budget=1000 (n=580)",VERIFIED_ACCURATE
+T1_HPatches_Main,ALIKED-1000,final_kp,946.34,results/phase2c/headroom_pairs.csv,"preset=ALIKED,budget=1000 (n=580)",VERIFIED_ACCURATE
+T1_HPatches_Main,ALIKED-1000,cum_kp,946.34,results/phase2c/headroom_pairs.csv,"preset=ALIKED,budget=1000 (n=580)",VERIFIED_ACCURATE
+T1_HPatches_Main,ALIKED-1000,mean_steps,1.00,results/phase2c/headroom_pairs.csv,"preset=ALIKED,budget=1000 (n=580)",VERIFIED_ACCURATE
+T1_HPatches_Main,"Proxy-Guided Cascade (3-Perm Mean, Headline)",eval_type,"Pooled (5 Folds, 580 pairs)",results/phase4/hpatches_v2_cascade_summary_robustness_3perm_mean.csv,Fold=Pooled (All 5 Folds),VERIFIED_ACCURATE
+T1_HPatches_Main,"Proxy-Guided Cascade (3-Perm Mean, Headline)",succ_3px_pct,75.23,results/phase4/hpatches_v2_cascade_summary_robustness_3perm_mean.csv,Fold=Pooled (All 5 Folds),VERIFIED_ACCURATE
+T1_HPatches_Main,"Proxy-Guided Cascade (3-Perm Mean, Headline)",auc_3px,47.90,results/phase4/hpatches_v2_cascade_summary_robustness_3perm_mean.csv,Fold=Pooled (All 5 Folds),VERIFIED_ACCURATE
+T1_HPatches_Main,"Proxy-Guided Cascade (3-Perm Mean, Headline)",final_kp,543.10,results/phase4/hpatches_v2_cascade_summary_robustness_3perm_mean.csv,Fold=Pooled (All 5 Folds),VERIFIED_ACCURATE
+T1_HPatches_Main,"Proxy-Guided Cascade (3-Perm Mean, Headline)",cum_kp,622.41,results/phase4/hpatches_v2_cascade_summary_robustness_3perm_mean.csv,Fold=Pooled (All 5 Folds),VERIFIED_ACCURATE
+T1_HPatches_Main,"Proxy-Guided Cascade (3-Perm Mean, Headline)",mean_steps,1.09,results/phase4/hpatches_v2_cascade_summary_robustness_3perm_mean.csv,Fold=Pooled (All 5 Folds),VERIFIED_ACCURATE
+T1_HPatches_Main,"Proxy-Guided Cascade (3-Perm Mean, Headline)",escalated_stage2_count,35,results/phase4/hpatches_v2_cascade_summary_robustness_3perm_mean.csv,Fold=Pooled (All 5 Folds),VERIFIED_ACCURATE
+T1_HPatches_Main,"Proxy-Guided Cascade (3-Perm Mean, Headline)",escalated_stage3_count,18,results/phase4/hpatches_v2_cascade_summary_robustness_3perm_mean.csv,Fold=Pooled (All 5 Folds),VERIFIED_ACCURATE
+T1_HPatches_Main,"Proxy-Guided Cascade (Orig Match Order, perm0)",eval_type,"Pooled (5 Folds, 580 pairs)",results/phase4/hpatches_v2_cascade_summary_primary_seed0.csv,Fold=Pooled (All 5 Folds),VERIFIED_ACCURATE
+T1_HPatches_Main,"Proxy-Guided Cascade (Orig Match Order, perm0)",succ_3px_pct,76.21,results/phase4/hpatches_v2_cascade_summary_primary_seed0.csv,Fold=Pooled (All 5 Folds),VERIFIED_ACCURATE
+T1_HPatches_Main,"Proxy-Guided Cascade (Orig Match Order, perm0)",auc_3px,49.61,results/phase4/hpatches_v2_cascade_summary_primary_seed0.csv,Fold=Pooled (All 5 Folds),VERIFIED_ACCURATE
+T1_HPatches_Main,"Proxy-Guided Cascade (Orig Match Order, perm0)",final_kp,680.17,results/phase4/hpatches_v2_cascade_summary_primary_seed0.csv,Fold=Pooled (All 5 Folds),VERIFIED_ACCURATE
+T1_HPatches_Main,"Proxy-Guided Cascade (Orig Match Order, perm0)",cum_kp,920.69,results/phase4/hpatches_v2_cascade_summary_primary_seed0.csv,Fold=Pooled (All 5 Folds),VERIFIED_ACCURATE
+T1_HPatches_Main,"Proxy-Guided Cascade (Orig Match Order, perm0)",mean_steps,1.25,results/phase4/hpatches_v2_cascade_summary_primary_seed0.csv,Fold=Pooled (All 5 Folds),VERIFIED_ACCURATE
+T1_HPatches_Main,"Proxy-Guided Cascade (Orig Match Order, perm0)",escalated_stage2_count,86,results/phase4/hpatches_v2_cascade_summary_primary_seed0.csv,Fold=Pooled (All 5 Folds),VERIFIED_ACCURATE
+T1_HPatches_Main,"Proxy-Guided Cascade (Orig Match Order, perm0)",escalated_stage3_count,59,results/phase4/hpatches_v2_cascade_summary_primary_seed0.csv,Fold=Pooled (All 5 Folds),VERIFIED_ACCURATE
+T1_HPatches_Main,P1 vs. Best Fixed VAL,delta_succ_3px,"-1.55% [-5.34%, +1.90%]",results/phase3/primary_comparisons_P1_P5.csv,Label=P1 (Best Fixed on Fold VAL),VERIFIED_ACCURATE
+T1_HPatches_Main,P1 vs. Best Fixed VAL,delta_auc_3px,"-2.83 [-5.69, -0.29]",results/phase3/primary_comparisons_P1_P5.csv,Label=P1 (Best Fixed on Fold VAL),VERIFIED_ACCURATE
+T1_HPatches_Main,P1 vs. Best Fixed VAL,mcnemar_p,0.3557,results/phase3/primary_comparisons_P1_P5.csv,Label=P1 (Best Fixed on Fold VAL),VERIFIED_ACCURATE
+T1_HPatches_Main,P1 vs. Best Fixed VAL,outcome_succ,Indistinguishable (CI crosses 0),results/phase3/primary_comparisons_P1_P5.csv,Label=P1 (Best Fixed on Fold VAL),VERIFIED_ACCURATE
+T1_HPatches_Main,P1 vs. Best Fixed VAL,outcome_auc,Significantly Lower (CI excludes 0),results/phase3/primary_comparisons_P1_P5.csv,Label=P1 (Best Fixed on Fold VAL),VERIFIED_ACCURATE
+T1_HPatches_Main,P2 vs. ALIKED-500,delta_succ_3px,"-0.17% [-1.03%, +0.52%]",results/phase3/primary_comparisons_P1_P5.csv,Label=P2 (ALIKED-500),VERIFIED_ACCURATE
+T1_HPatches_Main,P2 vs. ALIKED-500,delta_auc_3px,"-0.08 [-0.56, +0.38]",results/phase3/primary_comparisons_P1_P5.csv,Label=P2 (ALIKED-500),VERIFIED_ACCURATE
+T1_HPatches_Main,P2 vs. ALIKED-500,mcnemar_p,1.0000,results/phase3/primary_comparisons_P1_P5.csv,Label=P2 (ALIKED-500),VERIFIED_ACCURATE
+T1_HPatches_Main,P2 vs. ALIKED-500,outcome_succ,Indistinguishable (CI crosses 0),results/phase3/primary_comparisons_P1_P5.csv,Label=P2 (ALIKED-500),VERIFIED_ACCURATE
+T1_HPatches_Main,P2 vs. ALIKED-500,outcome_auc,Indistinguishable (CI crosses 0),results/phase3/primary_comparisons_P1_P5.csv,Label=P2 (ALIKED-500),VERIFIED_ACCURATE
+T1_HPatches_Main,P3 vs. SIFT-2000,delta_succ_3px,"-0.34% [-4.48%, +3.45%]",results/phase3/primary_comparisons_P1_P5.csv,Label=P3 (SIFT-2000),VERIFIED_ACCURATE
+T1_HPatches_Main,P3 vs. SIFT-2000,delta_auc_3px,"-2.23 [-5.28, +0.73]",results/phase3/primary_comparisons_P1_P5.csv,Label=P3 (SIFT-2000),VERIFIED_ACCURATE
+T1_HPatches_Main,P3 vs. SIFT-2000,mcnemar_p,0.9142,results/phase3/primary_comparisons_P1_P5.csv,Label=P3 (SIFT-2000),VERIFIED_ACCURATE
+T1_HPatches_Main,P3 vs. SIFT-2000,outcome_succ,Indistinguishable (CI crosses 0),results/phase3/primary_comparisons_P1_P5.csv,Label=P3 (SIFT-2000),VERIFIED_ACCURATE
+T1_HPatches_Main,P3 vs. SIFT-2000,outcome_auc,Indistinguishable (CI crosses 0),results/phase3/primary_comparisons_P1_P5.csv,Label=P3 (SIFT-2000),VERIFIED_ACCURATE
+T1_HPatches_Main,P4 vs. SIFT-4000,delta_succ_3px,"-0.52% [-4.66%, +3.28%]",results/phase3/primary_comparisons_P1_P5.csv,Label=P4 (SIFT-4000),VERIFIED_ACCURATE
+T1_HPatches_Main,P4 vs. SIFT-4000,delta_auc_3px,"-4.33 [-7.32, -1.56]",results/phase3/primary_comparisons_P1_P5.csv,Label=P4 (SIFT-4000),VERIFIED_ACCURATE
+T1_HPatches_Main,P4 vs. SIFT-4000,mcnemar_p,0.8284,results/phase3/primary_comparisons_P1_P5.csv,Label=P4 (SIFT-4000),VERIFIED_ACCURATE
+T1_HPatches_Main,P4 vs. SIFT-4000,outcome_succ,Indistinguishable (CI crosses 0),results/phase3/primary_comparisons_P1_P5.csv,Label=P4 (SIFT-4000),VERIFIED_ACCURATE
+T1_HPatches_Main,P4 vs. SIFT-4000,outcome_auc,Significantly Lower (CI excludes 0),results/phase3/primary_comparisons_P1_P5.csv,Label=P4 (SIFT-4000),VERIFIED_ACCURATE
+T1_HPatches_Main,P5 vs. Oracle Preset*,delta_succ_3px,"-12.41% [-16.21%, -8.97%]",results/phase3/primary_comparisons_P1_P5.csv,Label=P5 (Oracle Preset Selection),VERIFIED_ACCURATE
+T1_HPatches_Main,P5 vs. Oracle Preset*,delta_auc_3px,"-13.63 [-16.15, -11.38]",results/phase3/primary_comparisons_P1_P5.csv,Label=P5 (Oracle Preset Selection),VERIFIED_ACCURATE
+T1_HPatches_Main,P5 vs. Oracle Preset*,mcnemar_p,0.0000,results/phase3/primary_comparisons_P1_P5.csv,Label=P5 (Oracle Preset Selection),VERIFIED_ACCURATE
+T1_HPatches_Main,P5 vs. Oracle Preset*,outcome_succ,Significantly Lower (CI excludes 0),results/phase3/primary_comparisons_P1_P5.csv,Label=P5 (Oracle Preset Selection),VERIFIED_ACCURATE
+T1_HPatches_Main,P5 vs. Oracle Preset*,outcome_auc,Significantly Lower (CI excludes 0),results/phase3/primary_comparisons_P1_P5.csv,Label=P5 (Oracle Preset Selection),VERIFIED_ACCURATE
+Headroom_Correlations,Max Spearman Correlation (Abs),spearman_rho,0.30,results/phase2c/headroom_correlations.csv,Feature=avg_corner_density,VERIFIED_ACCURATE
+Headroom_Correlations,Inner-CV Logistic Regression,succ_3px_pct,72.72% +/- 1.94%,results/phase3/dev_inner_cv_selectors.csv,col=LR_Success_% (5 folds),VERIFIED_ACCURATE
+Headroom_Correlations,Inner-CV Gradient Boosting,succ_3px_pct,67.20% +/- 2.64%,results/phase3/dev_inner_cv_selectors.csv,col=GB_Success_% (5 folds),VERIFIED_ACCURATE
+Headroom_Correlations,Inner-CV Default ALIKED-1000,succ_3px_pct,73.63% +/- 1.63%,results/phase3/dev_inner_cv_selectors.csv,col=ALIKED_1000_Success_% (5 folds),VERIFIED_ACCURATE
 T2_MegaDepth_Main,SIFT-500,device,CPU,results/phase5b/table_megadepth_complete.csv,Method=SIFT-500,VERIFIED_ACCURATE
 T2_MegaDepth_Main,SIFT-500,succ_10_deg,37.87,results/phase5b/table_megadepth_complete.csv,Method=SIFT-500,VERIFIED_ACCURATE
 T2_MegaDepth_Main,SIFT-500,auc_5_deg,13.89,results/phase5b/table_megadepth_complete.csv,Method=SIFT-500,VERIFIED_ACCURATE
@@ -148,6 +171,8 @@ T2_MegaDepth_Main,SIFT-500,auc_10_deg,22.66,results/phase5b/table_megadepth_comp
 T2_MegaDepth_Main,SIFT-500,auc_20_deg,33.86,results/phase5b/table_megadepth_complete.csv,Method=SIFT-500,VERIFIED_ACCURATE
 T2_MegaDepth_Main,SIFT-500,requested_n,500.0,results/phase5b/table_megadepth_complete.csv,Method=SIFT-500,VERIFIED_ACCURATE
 T2_MegaDepth_Main,SIFT-500,cum_actual_kp,500.00,results/phase5b/table_megadepth_complete.csv,Method=SIFT-500,VERIFIED_ACCURATE
+T2_MegaDepth_Main,SIFT-500,latency_mean_ms,368.40,results/final/timing_final_sift_extra/timing_summary.csv,method=SIFT-500,VERIFIED_ACCURATE
+T2_MegaDepth_Main,SIFT-500,latency_median_ms,352.71,results/final/timing_final_sift_extra/timing_summary.csv,method=SIFT-500,VERIFIED_ACCURATE
 T2_MegaDepth_Main,SIFT-1000,device,CPU,results/phase5b/table_megadepth_complete.csv,Method=SIFT-1000,VERIFIED_ACCURATE
 T2_MegaDepth_Main,SIFT-1000,succ_10_deg,55.13,results/phase5b/table_megadepth_complete.csv,Method=SIFT-1000,VERIFIED_ACCURATE
 T2_MegaDepth_Main,SIFT-1000,auc_5_deg,23.66,results/phase5b/table_megadepth_complete.csv,Method=SIFT-1000,VERIFIED_ACCURATE
@@ -155,6 +180,8 @@ T2_MegaDepth_Main,SIFT-1000,auc_10_deg,36.46,results/phase5b/table_megadepth_com
 T2_MegaDepth_Main,SIFT-1000,auc_20_deg,49.32,results/phase5b/table_megadepth_complete.csv,Method=SIFT-1000,VERIFIED_ACCURATE
 T2_MegaDepth_Main,SIFT-1000,requested_n,1000.0,results/phase5b/table_megadepth_complete.csv,Method=SIFT-1000,VERIFIED_ACCURATE
 T2_MegaDepth_Main,SIFT-1000,cum_actual_kp,1000.00,results/phase5b/table_megadepth_complete.csv,Method=SIFT-1000,VERIFIED_ACCURATE
+T2_MegaDepth_Main,SIFT-1000,latency_mean_ms,390.41,results/final/timing_final_sift_extra/timing_summary.csv,method=SIFT-1000,VERIFIED_ACCURATE
+T2_MegaDepth_Main,SIFT-1000,latency_median_ms,384.56,results/final/timing_final_sift_extra/timing_summary.csv,method=SIFT-1000,VERIFIED_ACCURATE
 T2_MegaDepth_Main,SIFT-2000,device,CPU,results/phase5b/table_megadepth_complete.csv,Method=SIFT-2000,VERIFIED_ACCURATE
 T2_MegaDepth_Main,SIFT-2000,succ_10_deg,66.80,results/phase5b/table_megadepth_complete.csv,Method=SIFT-2000,VERIFIED_ACCURATE
 T2_MegaDepth_Main,SIFT-2000,auc_5_deg,32.16,results/phase5b/table_megadepth_complete.csv,Method=SIFT-2000,VERIFIED_ACCURATE
@@ -162,6 +189,8 @@ T2_MegaDepth_Main,SIFT-2000,auc_10_deg,46.14,results/phase5b/table_megadepth_com
 T2_MegaDepth_Main,SIFT-2000,auc_20_deg,59.63,results/phase5b/table_megadepth_complete.csv,Method=SIFT-2000,VERIFIED_ACCURATE
 T2_MegaDepth_Main,SIFT-2000,requested_n,2000.0,results/phase5b/table_megadepth_complete.csv,Method=SIFT-2000,VERIFIED_ACCURATE
 T2_MegaDepth_Main,SIFT-2000,cum_actual_kp,1989.67,results/phase5b/table_megadepth_complete.csv,Method=SIFT-2000,VERIFIED_ACCURATE
+T2_MegaDepth_Main,SIFT-2000,latency_mean_ms,406.42,results/final/timing_final_sift_extra/timing_summary.csv,method=SIFT-2000,VERIFIED_ACCURATE
+T2_MegaDepth_Main,SIFT-2000,latency_median_ms,401.16,results/final/timing_final_sift_extra/timing_summary.csv,method=SIFT-2000,VERIFIED_ACCURATE
 T2_MegaDepth_Main,SIFT-4000,device,CPU,results/phase5b/table_megadepth_complete.csv,Method=SIFT-4000,VERIFIED_ACCURATE
 T2_MegaDepth_Main,SIFT-4000,succ_10_deg,77.20,results/phase5b/table_megadepth_complete.csv,Method=SIFT-4000,VERIFIED_ACCURATE
 T2_MegaDepth_Main,SIFT-4000,auc_5_deg,38.57,results/phase5b/table_megadepth_complete.csv,Method=SIFT-4000,VERIFIED_ACCURATE
@@ -169,6 +198,8 @@ T2_MegaDepth_Main,SIFT-4000,auc_10_deg,54.78,results/phase5b/table_megadepth_com
 T2_MegaDepth_Main,SIFT-4000,auc_20_deg,68.17,results/phase5b/table_megadepth_complete.csv,Method=SIFT-4000,VERIFIED_ACCURATE
 T2_MegaDepth_Main,SIFT-4000,requested_n,4000.0,results/phase5b/table_megadepth_complete.csv,Method=SIFT-4000,VERIFIED_ACCURATE
 T2_MegaDepth_Main,SIFT-4000,cum_actual_kp,3821.14,results/phase5b/table_megadepth_complete.csv,Method=SIFT-4000,VERIFIED_ACCURATE
+T2_MegaDepth_Main,SIFT-4000,latency_mean_ms,432.63,results/final/timing_final/timing_summary.csv,method=SIFT-4000,VERIFIED_ACCURATE
+T2_MegaDepth_Main,SIFT-4000,latency_median_ms,407.46,results/final/timing_final/timing_summary.csv,method=SIFT-4000,VERIFIED_ACCURATE
 T2_MegaDepth_Main,ALIKED-500,device,GPU,results/phase5b/table_megadepth_complete.csv,Method=ALIKED-500,VERIFIED_ACCURATE
 T2_MegaDepth_Main,ALIKED-500,succ_10_deg,76.13,results/phase5b/table_megadepth_complete.csv,Method=ALIKED-500,VERIFIED_ACCURATE
 T2_MegaDepth_Main,ALIKED-500,auc_5_deg,39.62,results/phase5b/table_megadepth_complete.csv,Method=ALIKED-500,VERIFIED_ACCURATE
@@ -176,6 +207,8 @@ T2_MegaDepth_Main,ALIKED-500,auc_10_deg,55.24,results/phase5b/table_megadepth_co
 T2_MegaDepth_Main,ALIKED-500,auc_20_deg,68.31,results/phase5b/table_megadepth_complete.csv,Method=ALIKED-500,VERIFIED_ACCURATE
 T2_MegaDepth_Main,ALIKED-500,requested_n,500.0,results/phase5b/table_megadepth_complete.csv,Method=ALIKED-500,VERIFIED_ACCURATE
 T2_MegaDepth_Main,ALIKED-500,cum_actual_kp,497.47,results/phase5b/table_megadepth_complete.csv,Method=ALIKED-500,VERIFIED_ACCURATE
+T2_MegaDepth_Main,ALIKED-500,latency_mean_ms,168.10,results/final/timing_final/timing_summary.csv,method=ALIKED-500,VERIFIED_ACCURATE
+T2_MegaDepth_Main,ALIKED-500,latency_median_ms,146.10,results/final/timing_final/timing_summary.csv,method=ALIKED-500,VERIFIED_ACCURATE
 T2_MegaDepth_Main,ALIKED-1000,device,GPU,results/phase5b/table_megadepth_complete.csv,Method=ALIKED-1000,VERIFIED_ACCURATE
 T2_MegaDepth_Main,ALIKED-1000,succ_10_deg,77.67,results/phase5b/table_megadepth_complete.csv,Method=ALIKED-1000,VERIFIED_ACCURATE
 T2_MegaDepth_Main,ALIKED-1000,auc_5_deg,38.56,results/phase5b/table_megadepth_complete.csv,Method=ALIKED-1000,VERIFIED_ACCURATE
@@ -183,6 +216,8 @@ T2_MegaDepth_Main,ALIKED-1000,auc_10_deg,55.46,results/phase5b/table_megadepth_c
 T2_MegaDepth_Main,ALIKED-1000,auc_20_deg,68.68,results/phase5b/table_megadepth_complete.csv,Method=ALIKED-1000,VERIFIED_ACCURATE
 T2_MegaDepth_Main,ALIKED-1000,requested_n,1000.0,results/phase5b/table_megadepth_complete.csv,Method=ALIKED-1000,VERIFIED_ACCURATE
 T2_MegaDepth_Main,ALIKED-1000,cum_actual_kp,976.97,results/phase5b/table_megadepth_complete.csv,Method=ALIKED-1000,VERIFIED_ACCURATE
+T2_MegaDepth_Main,ALIKED-1000,latency_mean_ms,170.89,results/final/timing_final/timing_summary.csv,method=ALIKED-1000,VERIFIED_ACCURATE
+T2_MegaDepth_Main,ALIKED-1000,latency_median_ms,149.52,results/final/timing_final/timing_summary.csv,method=ALIKED-1000,VERIFIED_ACCURATE
 T2_MegaDepth_Main,AFM-RL v1 (Fixed Rerun),device,GPU+CPU,results/phase5b/table_megadepth_complete.csv,"Method=AFM-RL v1 (Fixed, 5-Fold Mean)",VERIFIED_ACCURATE
 T2_MegaDepth_Main,AFM-RL v1 (Fixed Rerun),succ_10_deg,76.05,results/phase5b/table_megadepth_complete.csv,"Method=AFM-RL v1 (Fixed, 5-Fold Mean)",VERIFIED_ACCURATE
 T2_MegaDepth_Main,AFM-RL v1 (Fixed Rerun),auc_5_deg,39.56,results/phase5b/table_megadepth_complete.csv,"Method=AFM-RL v1 (Fixed, 5-Fold Mean)",VERIFIED_ACCURATE
@@ -190,20 +225,18 @@ T2_MegaDepth_Main,AFM-RL v1 (Fixed Rerun),auc_10_deg,55.17,results/phase5b/table
 T2_MegaDepth_Main,AFM-RL v1 (Fixed Rerun),auc_20_deg,68.23,results/phase5b/table_megadepth_complete.csv,"Method=AFM-RL v1 (Fixed, 5-Fold Mean)",VERIFIED_ACCURATE
 T2_MegaDepth_Main,AFM-RL v1 (Fixed Rerun),requested_n,696.9,results/phase5b/table_megadepth_complete.csv,"Method=AFM-RL v1 (Fixed, 5-Fold Mean)",VERIFIED_ACCURATE
 T2_MegaDepth_Main,AFM-RL v1 (Fixed Rerun),cum_actual_kp,870.55,results/phase5b/table_megadepth_complete.csv,"Method=AFM-RL v1 (Fixed, 5-Fold Mean)",VERIFIED_ACCURATE
-T2_MegaDepth_Main,"Cascade C6 (tau=0.40, Post-hoc)",device,GPU+CPU,results/phase5b/table_megadepth_complete.csv,Method=Cascade C* (tau=0.40) [ALIKED-500 -> SIFT-4000],VERIFIED_ACCURATE
-T2_MegaDepth_Main,"Cascade C6 (tau=0.40, Post-hoc)",succ_10_deg,82.13,results/phase5b/table_megadepth_complete.csv,Method=Cascade C* (tau=0.40) [ALIKED-500 -> SIFT-4000],VERIFIED_ACCURATE
-T2_MegaDepth_Main,"Cascade C6 (tau=0.40, Post-hoc)",auc_5_deg,43.32,results/phase5b/table_megadepth_complete.csv,Method=Cascade C* (tau=0.40) [ALIKED-500 -> SIFT-4000],VERIFIED_ACCURATE
-T2_MegaDepth_Main,"Cascade C6 (tau=0.40, Post-hoc)",auc_10_deg,59.94,results/phase5b/table_megadepth_complete.csv,Method=Cascade C* (tau=0.40) [ALIKED-500 -> SIFT-4000],VERIFIED_ACCURATE
-T2_MegaDepth_Main,"Cascade C6 (tau=0.40, Post-hoc)",auc_20_deg,73.52,results/phase5b/table_megadepth_complete.csv,Method=Cascade C* (tau=0.40) [ALIKED-500 -> SIFT-4000],VERIFIED_ACCURATE
-T2_MegaDepth_Main,"Cascade C6 (tau=0.40, Post-hoc)",requested_n,2013.5,results/phase5b/table_megadepth_complete.csv,Method=Cascade C* (tau=0.40) [ALIKED-500 -> SIFT-4000],VERIFIED_ACCURATE
-T2_MegaDepth_Main,"Cascade C6 (tau=0.40, Post-hoc)",cum_actual_kp,2013.49,results/phase5b/table_megadepth_complete.csv,Method=Cascade C* (tau=0.40) [ALIKED-500 -> SIFT-4000],VERIFIED_ACCURATE
-T2_MegaDepth_Main,Always-Both,device,GPU+CPU,results/phase5b/table_megadepth_complete.csv,"Method=(i) Always Both (ALIKED-500 + SIFT-4000, proxy pick)",VERIFIED_ACCURATE
-T2_MegaDepth_Main,Always-Both,succ_10_deg,82.53,results/phase5b/table_megadepth_complete.csv,"Method=(i) Always Both (ALIKED-500 + SIFT-4000, proxy pick)",VERIFIED_ACCURATE
-T2_MegaDepth_Main,Always-Both,auc_5_deg,43.95,results/phase5b/table_megadepth_complete.csv,"Method=(i) Always Both (ALIKED-500 + SIFT-4000, proxy pick)",VERIFIED_ACCURATE
-T2_MegaDepth_Main,Always-Both,auc_10_deg,60.47,results/phase5b/table_megadepth_complete.csv,"Method=(i) Always Both (ALIKED-500 + SIFT-4000, proxy pick)",VERIFIED_ACCURATE
-T2_MegaDepth_Main,Always-Both,auc_20_deg,73.89,results/phase5b/table_megadepth_complete.csv,"Method=(i) Always Both (ALIKED-500 + SIFT-4000, proxy pick)",VERIFIED_ACCURATE
-T2_MegaDepth_Main,Always-Both,requested_n,4318.6,results/phase5b/table_megadepth_complete.csv,"Method=(i) Always Both (ALIKED-500 + SIFT-4000, proxy pick)",VERIFIED_ACCURATE
-T2_MegaDepth_Main,Always-Both,cum_actual_kp,4318.61,results/phase5b/table_megadepth_complete.csv,"Method=(i) Always Both (ALIKED-500 + SIFT-4000, proxy pick)",VERIFIED_ACCURATE
+T2_MegaDepth_Main,AFM-RL v1 (Fixed Rerun),latency_mean_ms,292.05,results/final/timing_final/timing_summary.csv,method=AFM-RL v1,VERIFIED_ACCURATE
+T2_MegaDepth_Main,AFM-RL v1 (Fixed Rerun),latency_median_ms,238.94,results/final/timing_final/timing_summary.csv,method=AFM-RL v1,VERIFIED_ACCURATE
+T2_MegaDepth_Main,Cascade C4 (3-Stage Committed),device,GPU+CPU,results/phase5b/table_megadepth_complete.csv,Method=Cascade C4 (3-Stage Committed),VERIFIED_ACCURATE
+T2_MegaDepth_Main,Cascade C4 (3-Stage Committed),succ_10_deg,78.87,results/phase5b/table_megadepth_complete.csv,Method=Cascade C4 (3-Stage Committed),VERIFIED_ACCURATE
+T2_MegaDepth_Main,Cascade C4 (3-Stage Committed),auc_5_deg,41.37,results/phase5b/table_megadepth_complete.csv,Method=Cascade C4 (3-Stage Committed),VERIFIED_ACCURATE
+T2_MegaDepth_Main,Cascade C4 (3-Stage Committed),auc_10_deg,57.58,results/phase5b/table_megadepth_complete.csv,Method=Cascade C4 (3-Stage Committed),VERIFIED_ACCURATE
+T2_MegaDepth_Main,Cascade C4 (3-Stage Committed),auc_20_deg,70.90,results/phase5b/table_megadepth_complete.csv,Method=Cascade C4 (3-Stage Committed),VERIFIED_ACCURATE
+T2_MegaDepth_Main,Cascade C4 (3-Stage Committed),requested_n,1530.0,results/phase5b/table_megadepth_complete.csv,Method=Cascade C4 (3-Stage Committed),VERIFIED_ACCURATE
+T2_MegaDepth_Main,Cascade C4 (3-Stage Committed),cum_actual_kp,1529.96,results/phase5b/table_megadepth_complete.csv,Method=Cascade C4 (3-Stage Committed),VERIFIED_ACCURATE
+T2_MegaDepth_Main,Cascade C4 (3-Stage Committed),latency_mean_ms,344.80,results/final/timing_final/timing_summary.csv,method=Cascade C4 (fold-selected),VERIFIED_ACCURATE
+T2_MegaDepth_Main,Cascade C4 (3-Stage Committed),latency_median_ms,166.15,results/final/timing_final/timing_summary.csv,method=Cascade C4 (fold-selected),VERIFIED_ACCURATE
+T2_MegaDepth_Main,Cascade C4 (3-Stage Committed),post_strat_mean_ms,364.86,results/final/timing_final/timing_derived.csv,"section=post_stratified,item=Cascade C4 (fold-selected)",VERIFIED_ACCURATE
 T2_MegaDepth_Main,Fold-Selected Cascade (Mean over 5 Folds),device,GPU+CPU,results/phase5b/table_megadepth_complete.csv,Method=Cascade (HPatches 5-Fold Inner-CV Selected Mean),VERIFIED_ACCURATE
 T2_MegaDepth_Main,Fold-Selected Cascade (Mean over 5 Folds),succ_10_deg,79.57,results/phase5b/table_megadepth_complete.csv,Method=Cascade (HPatches 5-Fold Inner-CV Selected Mean),VERIFIED_ACCURATE
 T2_MegaDepth_Main,Fold-Selected Cascade (Mean over 5 Folds),auc_5_deg,41.71,results/phase5b/table_megadepth_complete.csv,Method=Cascade (HPatches 5-Fold Inner-CV Selected Mean),VERIFIED_ACCURATE
@@ -211,127 +244,359 @@ T2_MegaDepth_Main,Fold-Selected Cascade (Mean over 5 Folds),auc_10_deg,58.05,res
 T2_MegaDepth_Main,Fold-Selected Cascade (Mean over 5 Folds),auc_20_deg,71.44,results/phase5b/table_megadepth_complete.csv,Method=Cascade (HPatches 5-Fold Inner-CV Selected Mean),VERIFIED_ACCURATE
 T2_MegaDepth_Main,Fold-Selected Cascade (Mean over 5 Folds),requested_n,1628.4,results/phase5b/table_megadepth_complete.csv,Method=Cascade (HPatches 5-Fold Inner-CV Selected Mean),VERIFIED_ACCURATE
 T2_MegaDepth_Main,Fold-Selected Cascade (Mean over 5 Folds),cum_actual_kp,1628.40,results/phase5b/table_megadepth_complete.csv,Method=Cascade (HPatches 5-Fold Inner-CV Selected Mean),VERIFIED_ACCURATE
-T2_MegaDepth_Main,Cascade C4 (3-Stage Committed),device,GPU+CPU,results/phase4b/megadepth_v2_cascade_summary.csv,C4 tau=0.40,VERIFIED_ACCURATE
-T2_MegaDepth_Main,Cascade C4 (3-Stage Committed),succ_10_deg,78.87,results/phase4b/megadepth_v2_cascade_summary.csv,C4 tau=0.40,VERIFIED_ACCURATE
-T2_MegaDepth_Main,Cascade C4 (3-Stage Committed),auc_5_deg,41.37,results/phase4b/megadepth_v2_cascade_summary.csv,C4 tau=0.40,VERIFIED_ACCURATE
-T2_MegaDepth_Main,Cascade C4 (3-Stage Committed),auc_10_deg,57.58,results/phase4b/megadepth_v2_cascade_summary.csv,C4 tau=0.40,VERIFIED_ACCURATE
-T2_MegaDepth_Main,Cascade C4 (3-Stage Committed),auc_20_deg,70.90,results/phase4b/megadepth_v2_cascade_summary.csv,C4 tau=0.40,VERIFIED_ACCURATE
-T2_MegaDepth_Main,Cascade C4 (3-Stage Committed),requested_n,Adaptive,results/phase4b/megadepth_v2_cascade_summary.csv,C4 tau=0.40,VERIFIED_ACCURATE
-T2_MegaDepth_Main,Cascade C4 (3-Stage Committed),cum_actual_kp,1529.96,results/phase4b/megadepth_v2_cascade_summary.csv,C4 tau=0.40,VERIFIED_ACCURATE
-T2_MegaDepth_Main,Cascade C4 (2-Stage GPU-Only),device,GPU,results/phase4b/megadepth_v2_cascade_summary.csv,GPU-only shortcut,VERIFIED_ACCURATE
-T2_MegaDepth_Main,Cascade C4 (2-Stage GPU-Only),succ_10_deg,78.07,results/phase4b/megadepth_v2_cascade_summary.csv,GPU-only shortcut,VERIFIED_ACCURATE
-T2_MegaDepth_Main,Cascade C4 (2-Stage GPU-Only),auc_5_deg,40.21,results/phase4b/megadepth_v2_cascade_summary.csv,GPU-only shortcut,VERIFIED_ACCURATE
-T2_MegaDepth_Main,Cascade C4 (2-Stage GPU-Only),auc_10_deg,56.49,results/phase4b/megadepth_v2_cascade_summary.csv,GPU-only shortcut,VERIFIED_ACCURATE
-T2_MegaDepth_Main,Cascade C4 (2-Stage GPU-Only),auc_20_deg,69.83,results/phase4b/megadepth_v2_cascade_summary.csv,GPU-only shortcut,VERIFIED_ACCURATE
-T2_MegaDepth_Main,Cascade C4 (2-Stage GPU-Only),requested_n,Adaptive,results/phase4b/megadepth_v2_cascade_summary.csv,GPU-only shortcut,VERIFIED_ACCURATE
-T2_MegaDepth_Main,Cascade C4 (2-Stage GPU-Only),cum_actual_kp,693.37,results/phase4b/megadepth_v2_cascade_summary.csv,GPU-only shortcut,VERIFIED_ACCURATE
-T2_MegaDepth_Main,SIFT-500,latency_median_ms,948.3,results/phase4b/c2_expected_wallclock_summary.csv,historical,VERIFIED_ACCURATE
-T2_MegaDepth_Main,SIFT-1000,latency_median_ms,1182.4,results/phase4b/c2_expected_wallclock_summary.csv,historical,VERIFIED_ACCURATE
-T2_MegaDepth_Main,SIFT-2000,latency_median_ms,1286.3,results/final/timing_benchmark.csv,row 2,VERIFIED_ACCURATE
-T2_MegaDepth_Main,SIFT-4000,latency_median_ms,1456.1,results/final/timing_benchmark.csv,row 3,VERIFIED_ACCURATE
-T2_MegaDepth_Main,ALIKED-500,latency_median_ms,264.8,results/final/timing_benchmark.csv,row 4,VERIFIED_ACCURATE
-T2_MegaDepth_Main,ALIKED-1000,latency_median_ms,276.8,results/final/timing_benchmark.csv,row 5,VERIFIED_ACCURATE
-T2_MegaDepth_Main,AFM-RL v1 (Fixed Rerun),latency_median_ms,2087.5,results/final/timing_benchmark.csv,row 10,VERIFIED_ACCURATE
-T2_MegaDepth_Main,Cascade C4 (3-Stage Committed),latency_median_ms,435.9,results/final/timing_benchmark.csv,row 6,VERIFIED_ACCURATE
-T2_MegaDepth_Main,Cascade C4 (2-Stage GPU-Only),latency_median_ms,402.1,results/final/timing_benchmark.csv,row 7,VERIFIED_ACCURATE
-T2_MegaDepth_Main,Fold-Selected Cascade (Mean over 5 Folds),latency_median_ms,645.4,results/phase5b/table_megadepth_complete.csv,row 18,VERIFIED_ACCURATE
-T2_MegaDepth_Main,"Cascade C6 (tau=0.40, Post-hoc)",latency_median_ms,433.7,results/final/timing_benchmark.csv,row 8,VERIFIED_ACCURATE
-T2_MegaDepth_Main,Always-Both,latency_median_ms,1908.9,results/final/timing_benchmark.csv,row 9,VERIFIED_ACCURATE
-T3_Cascade_Results,MegaDepth Fold 0 Selected,succ_10_deg,78.87,results/phase5b/c2_fold_selected_cascades_summary.csv,fold 0 Pooled,VERIFIED_ACCURATE
-T3_Cascade_Results,MegaDepth Fold 0 Selected,auc_10_deg,57.58,results/phase5b/c2_fold_selected_cascades_summary.csv,fold 0 Pooled,VERIFIED_ACCURATE
-T3_Cascade_Results,MegaDepth Fold 0 Selected,cum_kp,1529.96,results/phase5b/c2_fold_selected_cascades_summary.csv,fold 0 Pooled,VERIFIED_ACCURATE
-T3_Cascade_Results,MegaDepth Fold 0 Selected,step1_stop_rate,59.47,results/phase5b/c2_fold_selected_cascades_summary.csv,fold 0 Pooled,VERIFIED_ACCURATE
-T3_Cascade_Results,MegaDepth Fold 1 Selected,succ_10_deg,78.87,results/phase5b/c2_fold_selected_cascades_summary.csv,fold 1 Pooled,VERIFIED_ACCURATE
-T3_Cascade_Results,MegaDepth Fold 1 Selected,auc_10_deg,57.49,results/phase5b/c2_fold_selected_cascades_summary.csv,fold 1 Pooled,VERIFIED_ACCURATE
-T3_Cascade_Results,MegaDepth Fold 1 Selected,cum_kp,1642.44,results/phase5b/c2_fold_selected_cascades_summary.csv,fold 1 Pooled,VERIFIED_ACCURATE
-T3_Cascade_Results,MegaDepth Fold 1 Selected,step1_stop_rate,55.47,results/phase5b/c2_fold_selected_cascades_summary.csv,fold 1 Pooled,VERIFIED_ACCURATE
-T3_Cascade_Results,MegaDepth Fold 2 Selected,succ_10_deg,78.87,results/phase5b/c2_fold_selected_cascades_summary.csv,fold 2 Pooled,VERIFIED_ACCURATE
-T3_Cascade_Results,MegaDepth Fold 2 Selected,auc_10_deg,57.58,results/phase5b/c2_fold_selected_cascades_summary.csv,fold 2 Pooled,VERIFIED_ACCURATE
-T3_Cascade_Results,MegaDepth Fold 2 Selected,cum_kp,1529.96,results/phase5b/c2_fold_selected_cascades_summary.csv,fold 2 Pooled,VERIFIED_ACCURATE
-T3_Cascade_Results,MegaDepth Fold 2 Selected,step1_stop_rate,59.47,results/phase5b/c2_fold_selected_cascades_summary.csv,fold 2 Pooled,VERIFIED_ACCURATE
-T3_Cascade_Results,MegaDepth Fold 3 Selected,succ_10_deg,78.87,results/phase5b/c2_fold_selected_cascades_summary.csv,fold 3 Pooled,VERIFIED_ACCURATE
-T3_Cascade_Results,MegaDepth Fold 3 Selected,auc_10_deg,57.58,results/phase5b/c2_fold_selected_cascades_summary.csv,fold 3 Pooled,VERIFIED_ACCURATE
-T3_Cascade_Results,MegaDepth Fold 3 Selected,cum_kp,1529.96,results/phase5b/c2_fold_selected_cascades_summary.csv,fold 3 Pooled,VERIFIED_ACCURATE
-T3_Cascade_Results,MegaDepth Fold 3 Selected,step1_stop_rate,59.47,results/phase5b/c2_fold_selected_cascades_summary.csv,fold 3 Pooled,VERIFIED_ACCURATE
-T3_Cascade_Results,MegaDepth Fold 4 Selected,succ_10_deg,82.40,results/phase5b/c2_fold_selected_cascades_summary.csv,fold 4 Pooled,VERIFIED_ACCURATE
-T3_Cascade_Results,MegaDepth Fold 4 Selected,auc_10_deg,60.04,results/phase5b/c2_fold_selected_cascades_summary.csv,fold 4 Pooled,VERIFIED_ACCURATE
-T3_Cascade_Results,MegaDepth Fold 4 Selected,cum_kp,1909.65,results/phase5b/c2_fold_selected_cascades_summary.csv,fold 4 Pooled,VERIFIED_ACCURATE
-T3_Cascade_Results,MegaDepth Fold 4 Selected,step1_stop_rate,59.47,results/phase5b/c2_fold_selected_cascades_summary.csv,fold 4 Pooled,VERIFIED_ACCURATE
-T3_Cascade_Results,Fold-Selected Mean (5 Folds),succ_10_deg,79.57,results/phase5b/table_megadepth_complete.csv,row 18,VERIFIED_ACCURATE
-T3_Cascade_Results,Fold-Selected Mean (5 Folds),auc_10_deg,58.05,results/phase5b/table_megadepth_complete.csv,row 18,VERIFIED_ACCURATE
-T3_Cascade_Results,Fold-Selected Mean (5 Folds),cum_kp,1628.40,results/phase5b/table_megadepth_complete.csv,row 18,VERIFIED_ACCURATE
-T3_Cascade_Results,Fold-Selected Mean (5 Folds),step1_stop_rate,58.67,results/phase5b/c2_fold_selected_cascades_summary.csv,5-fold weighted mean,VERIFIED_ACCURATE
-T3_Cascade_Results,Cascade C6 (tau=0.40) Original,succ_10_deg,82.13,results/phase5b/c3_sensitivity_table_all_cascades.csv,C6 tau=0.40,VERIFIED_ACCURATE
-T3_Cascade_Results,Cascade C6 (tau=0.40) Original,auc_10_deg,59.94,results/phase5b/c3_sensitivity_table_all_cascades.csv,C6 tau=0.40,VERIFIED_ACCURATE
-T3_Cascade_Results,Cascade C6 (tau=0.40) Original,cum_kp,2013.49,results/phase5b/c3_sensitivity_table_all_cascades.csv,C6 tau=0.40,VERIFIED_ACCURATE
-T3_Cascade_Results,Cascade C6 (tau=0.40) Original,step1_stop_rate,59.47,results/phase5b/c3_sensitivity_table_all_cascades.csv,C6 tau=0.40,VERIFIED_ACCURATE
-T3_Cascade_Results,Cascade C6 (tau=0.40) Permutation Mean,succ_10_deg,81.93,results/phase5b/b2_permutation_robustness_all_pairs.csv,summary,VERIFIED_ACCURATE
-T3_Cascade_Results,Cascade C6 (tau=0.40) Permutation Mean,auc_10_deg,59.74,results/phase5b/b2_permutation_robustness_all_pairs.csv,summary,VERIFIED_ACCURATE
-T3_Cascade_Results,Cascade C6 (tau=0.40) Permutation Mean,cum_kp,2018.66,results/phase5b/b2_permutation_robustness_all_pairs.csv,summary,VERIFIED_ACCURATE
-T3_Cascade_Results,Cascade C6 (tau=0.40) Permutation Mean,step1_stop_rate,59.47,results/phase5b/b2_permutation_robustness_all_pairs.csv,summary,VERIFIED_ACCURATE
-T3_Cascade_Results,Cascade C6 (tau=0.40) Permutation Std,succ_10_deg,0.22,results/phase5b/b2_permutation_robustness_all_pairs.csv,summary,VERIFIED_ACCURATE
-T3_Cascade_Results,Cascade C6 (tau=0.40) Permutation Std,auc_10_deg,0.21,results/phase5b/b2_permutation_robustness_all_pairs.csv,summary,VERIFIED_ACCURATE
-T3_Cascade_Results,Cascade C6 (tau=0.40) Permutation Std,cum_kp,7.32,results/phase5b/b2_permutation_robustness_all_pairs.csv,summary,VERIFIED_ACCURATE
-T3_Cascade_Results,"Control: Cascade C* (tau=0.40, Full Proxy)",succ_10_deg,82.13,results/phase5b/d_controls_summary.csv,"control_name=Cascade C* (tau=0.40, Full Proxy)",VERIFIED_ACCURATE
-T3_Cascade_Results,"Control: Cascade C* (tau=0.40, Full Proxy)",auc_10_deg,59.94,results/phase5b/d_controls_summary.csv,"control_name=Cascade C* (tau=0.40, Full Proxy)",VERIFIED_ACCURATE
-T3_Cascade_Results,"Control: Cascade C* (tau=0.40, Full Proxy)",cum_kp,2013.49,results/phase5b/d_controls_summary.csv,"control_name=Cascade C* (tau=0.40, Full Proxy)",VERIFIED_ACCURATE
-T3_Cascade_Results,"Control: Cascade C* (tau=0.40, Full Proxy)",step1_stop_rate,59.47,results/phase5b/d_controls_summary.csv,"control_name=Cascade C* (tau=0.40, Full Proxy)",VERIFIED_ACCURATE
+T2_MegaDepth_Main,Fold-Selected Cascade (Mean over 5 Folds),latency_mean_ms,344.80,results/final/timing_final/timing_summary.csv,method=Cascade C4 (fold-selected),VERIFIED_ACCURATE
+T2_MegaDepth_Main,Fold-Selected Cascade (Mean over 5 Folds),latency_median_ms,166.15,results/final/timing_final/timing_summary.csv,method=Cascade C4 (fold-selected),VERIFIED_ACCURATE
+T2_MegaDepth_Main,Fold-Selected Cascade (Mean over 5 Folds),post_strat_mean_ms,364.86,results/final/timing_final/timing_derived.csv,"section=post_stratified,item=Cascade C4 (fold-selected)",VERIFIED_ACCURATE
+T2_MegaDepth_Main,"Cascade C6 (tau=0.40, Post-hoc)",device,GPU+CPU,results/phase5b/table_megadepth_complete.csv,Method=Cascade C* (tau=0.40) [ALIKED-500 -> SIFT-4000],VERIFIED_ACCURATE
+T2_MegaDepth_Main,"Cascade C6 (tau=0.40, Post-hoc)",succ_10_deg,82.13,results/phase5b/table_megadepth_complete.csv,Method=Cascade C* (tau=0.40) [ALIKED-500 -> SIFT-4000],VERIFIED_ACCURATE
+T2_MegaDepth_Main,"Cascade C6 (tau=0.40, Post-hoc)",auc_5_deg,43.32,results/phase5b/table_megadepth_complete.csv,Method=Cascade C* (tau=0.40) [ALIKED-500 -> SIFT-4000],VERIFIED_ACCURATE
+T2_MegaDepth_Main,"Cascade C6 (tau=0.40, Post-hoc)",auc_10_deg,59.94,results/phase5b/table_megadepth_complete.csv,Method=Cascade C* (tau=0.40) [ALIKED-500 -> SIFT-4000],VERIFIED_ACCURATE
+T2_MegaDepth_Main,"Cascade C6 (tau=0.40, Post-hoc)",auc_20_deg,73.52,results/phase5b/table_megadepth_complete.csv,Method=Cascade C* (tau=0.40) [ALIKED-500 -> SIFT-4000],VERIFIED_ACCURATE
+T2_MegaDepth_Main,"Cascade C6 (tau=0.40, Post-hoc)",requested_n,2013.5,results/phase5b/table_megadepth_complete.csv,Method=Cascade C* (tau=0.40) [ALIKED-500 -> SIFT-4000],VERIFIED_ACCURATE
+T2_MegaDepth_Main,"Cascade C6 (tau=0.40, Post-hoc)",cum_actual_kp,2013.49,results/phase5b/table_megadepth_complete.csv,Method=Cascade C* (tau=0.40) [ALIKED-500 -> SIFT-4000],VERIFIED_ACCURATE
+T2_MegaDepth_Main,"Cascade C6 (tau=0.40, Post-hoc)",latency_mean_ms,363.04,results/final/timing_final/timing_summary.csv,method=Cascade C6 (tau=0.40),VERIFIED_ACCURATE
+T2_MegaDepth_Main,"Cascade C6 (tau=0.40, Post-hoc)",latency_median_ms,166.49,results/final/timing_final/timing_summary.csv,method=Cascade C6 (tau=0.40),VERIFIED_ACCURATE
+T2_MegaDepth_Main,"Cascade C6 (tau=0.40, Post-hoc)",post_strat_mean_ms,385.27,results/final/timing_final/timing_derived.csv,"section=post_stratified,item=Cascade C6 (tau=0.40)",VERIFIED_ACCURATE
+T2_MegaDepth_Main,Always-Both,device,GPU+CPU,results/phase5b/table_megadepth_complete.csv,"Method=(i) Always Both (ALIKED-500 + SIFT-4000, proxy pick)",VERIFIED_ACCURATE
+T2_MegaDepth_Main,Always-Both,succ_10_deg,82.53,results/phase5b/table_megadepth_complete.csv,"Method=(i) Always Both (ALIKED-500 + SIFT-4000, proxy pick)",VERIFIED_ACCURATE
+T2_MegaDepth_Main,Always-Both,auc_5_deg,43.95,results/phase5b/table_megadepth_complete.csv,"Method=(i) Always Both (ALIKED-500 + SIFT-4000, proxy pick)",VERIFIED_ACCURATE
+T2_MegaDepth_Main,Always-Both,auc_10_deg,60.47,results/phase5b/table_megadepth_complete.csv,"Method=(i) Always Both (ALIKED-500 + SIFT-4000, proxy pick)",VERIFIED_ACCURATE
+T2_MegaDepth_Main,Always-Both,auc_20_deg,73.89,results/phase5b/table_megadepth_complete.csv,"Method=(i) Always Both (ALIKED-500 + SIFT-4000, proxy pick)",VERIFIED_ACCURATE
+T2_MegaDepth_Main,Always-Both,requested_n,4318.6,results/phase5b/table_megadepth_complete.csv,"Method=(i) Always Both (ALIKED-500 + SIFT-4000, proxy pick)",VERIFIED_ACCURATE
+T2_MegaDepth_Main,Always-Both,cum_actual_kp,4318.61,results/phase5b/table_megadepth_complete.csv,"Method=(i) Always Both (ALIKED-500 + SIFT-4000, proxy pick)",VERIFIED_ACCURATE
+T2_MegaDepth_Main,Always-Both,latency_mean_ms,627.26,results/final/timing_final/timing_summary.csv,method=Always-Both,VERIFIED_ACCURATE
+T2_MegaDepth_Main,Always-Both,latency_median_ms,595.22,results/final/timing_final/timing_summary.csv,method=Always-Both,VERIFIED_ACCURATE
+T2_MegaDepth_Main,Oracle-of-Two (AL500 / SI4k)*,device,Bound,results/phase5b/table_megadepth_complete.csv,Method=(ii) Oracle-of-Two (GT pick ALIKED-500 vs SIFT-4000),VERIFIED_ACCURATE
+T2_MegaDepth_Main,Oracle-of-Two (AL500 / SI4k)*,succ_10_deg,87.53,results/phase5b/table_megadepth_complete.csv,Method=(ii) Oracle-of-Two (GT pick ALIKED-500 vs SIFT-4000),VERIFIED_ACCURATE
+T2_MegaDepth_Main,Oracle-of-Two (AL500 / SI4k)*,auc_5_deg,53.15,results/phase5b/table_megadepth_complete.csv,Method=(ii) Oracle-of-Two (GT pick ALIKED-500 vs SIFT-4000),VERIFIED_ACCURATE
+T2_MegaDepth_Main,Oracle-of-Two (AL500 / SI4k)*,auc_10_deg,68.38,results/phase5b/table_megadepth_complete.csv,Method=(ii) Oracle-of-Two (GT pick ALIKED-500 vs SIFT-4000),VERIFIED_ACCURATE
+T2_MegaDepth_Main,Oracle-of-Two (AL500 / SI4k)*,auc_20_deg,79.47,results/phase5b/table_megadepth_complete.csv,Method=(ii) Oracle-of-Two (GT pick ALIKED-500 vs SIFT-4000),VERIFIED_ACCURATE
+T2_MegaDepth_Main,Oracle-of-Two (AL500 / SI4k)*,requested_n,4318.6,results/phase5b/table_megadepth_complete.csv,Method=(ii) Oracle-of-Two (GT pick ALIKED-500 vs SIFT-4000),VERIFIED_ACCURATE
+T2_MegaDepth_Main,Oracle-of-Two (AL500 / SI4k)*,cum_actual_kp,4318.61,results/phase5b/table_megadepth_complete.csv,Method=(ii) Oracle-of-Two (GT pick ALIKED-500 vs SIFT-4000),VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,SIFT-4000,device,CPU,results/final/timing_final/timing_summary.csv,method=SIFT-4000,VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,SIFT-4000,mean_ms,432.63,results/final/timing_final/timing_summary.csv,method=SIFT-4000,VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,SIFT-4000,mean_ci95_low_ms,421.24,results/final/timing_final/timing_summary.csv,method=SIFT-4000,VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,SIFT-4000,mean_ci95_high_ms,444.15,results/final/timing_final/timing_summary.csv,method=SIFT-4000,VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,SIFT-4000,median_ms,407.46,results/final/timing_final/timing_summary.csv,method=SIFT-4000,VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,SIFT-4000,p95_ms,530.87,results/final/timing_final/timing_summary.csv,method=SIFT-4000,VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,SIFT-4000,peak_vram_mb,0.00,results/final/timing_final/timing_summary.csv,method=SIFT-4000,VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,ALIKED-500,device,GPU,results/final/timing_final/timing_summary.csv,method=ALIKED-500,VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,ALIKED-500,mean_ms,168.10,results/final/timing_final/timing_summary.csv,method=ALIKED-500,VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,ALIKED-500,mean_ci95_low_ms,150.99,results/final/timing_final/timing_summary.csv,method=ALIKED-500,VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,ALIKED-500,mean_ci95_high_ms,190.20,results/final/timing_final/timing_summary.csv,method=ALIKED-500,VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,ALIKED-500,median_ms,146.10,results/final/timing_final/timing_summary.csv,method=ALIKED-500,VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,ALIKED-500,p95_ms,189.75,results/final/timing_final/timing_summary.csv,method=ALIKED-500,VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,ALIKED-500,peak_vram_mb,2276.57,results/final/timing_final/timing_summary.csv,method=ALIKED-500,VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,ALIKED-1000,device,GPU,results/final/timing_final/timing_summary.csv,method=ALIKED-1000,VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,ALIKED-1000,mean_ms,170.89,results/final/timing_final/timing_summary.csv,method=ALIKED-1000,VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,ALIKED-1000,mean_ci95_low_ms,154.54,results/final/timing_final/timing_summary.csv,method=ALIKED-1000,VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,ALIKED-1000,mean_ci95_high_ms,191.94,results/final/timing_final/timing_summary.csv,method=ALIKED-1000,VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,ALIKED-1000,median_ms,149.52,results/final/timing_final/timing_summary.csv,method=ALIKED-1000,VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,ALIKED-1000,p95_ms,189.80,results/final/timing_final/timing_summary.csv,method=ALIKED-1000,VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,ALIKED-1000,peak_vram_mb,2276.57,results/final/timing_final/timing_summary.csv,method=ALIKED-1000,VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,AFM-RL v1,device,GPU+CPU,results/final/timing_final/timing_summary.csv,method=AFM-RL v1,VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,AFM-RL v1,mean_ms,292.05,results/final/timing_final/timing_summary.csv,method=AFM-RL v1,VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,AFM-RL v1,mean_ci95_low_ms,264.17,results/final/timing_final/timing_summary.csv,method=AFM-RL v1,VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,AFM-RL v1,mean_ci95_high_ms,326.04,results/final/timing_final/timing_summary.csv,method=AFM-RL v1,VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,AFM-RL v1,median_ms,238.94,results/final/timing_final/timing_summary.csv,method=AFM-RL v1,VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,AFM-RL v1,p95_ms,655.71,results/final/timing_final/timing_summary.csv,method=AFM-RL v1,VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,AFM-RL v1,peak_vram_mb,2276.57,results/final/timing_final/timing_summary.csv,method=AFM-RL v1,VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,Cascade C4 (fold-selected),device,GPU+CPU,results/final/timing_final/timing_summary.csv,method=Cascade C4 (fold-selected),VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,Cascade C4 (fold-selected),mean_ms,344.80,results/final/timing_final/timing_summary.csv,method=Cascade C4 (fold-selected),VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,Cascade C4 (fold-selected),mean_ci95_low_ms,305.58,results/final/timing_final/timing_summary.csv,method=Cascade C4 (fold-selected),VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,Cascade C4 (fold-selected),mean_ci95_high_ms,385.34,results/final/timing_final/timing_summary.csv,method=Cascade C4 (fold-selected),VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,Cascade C4 (fold-selected),median_ms,166.15,results/final/timing_final/timing_summary.csv,method=Cascade C4 (fold-selected),VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,Cascade C4 (fold-selected),p95_ms,762.41,results/final/timing_final/timing_summary.csv,method=Cascade C4 (fold-selected),VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,Cascade C4 (fold-selected),peak_vram_mb,2276.57,results/final/timing_final/timing_summary.csv,method=Cascade C4 (fold-selected),VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,Cascade C6 (tau=0.40),device,GPU+CPU,results/final/timing_final/timing_summary.csv,method=Cascade C6 (tau=0.40),VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,Cascade C6 (tau=0.40),mean_ms,363.04,results/final/timing_final/timing_summary.csv,method=Cascade C6 (tau=0.40),VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,Cascade C6 (tau=0.40),mean_ci95_low_ms,321.02,results/final/timing_final/timing_summary.csv,method=Cascade C6 (tau=0.40),VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,Cascade C6 (tau=0.40),mean_ci95_high_ms,406.05,results/final/timing_final/timing_summary.csv,method=Cascade C6 (tau=0.40),VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,Cascade C6 (tau=0.40),median_ms,166.49,results/final/timing_final/timing_summary.csv,method=Cascade C6 (tau=0.40),VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,Cascade C6 (tau=0.40),p95_ms,805.98,results/final/timing_final/timing_summary.csv,method=Cascade C6 (tau=0.40),VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,Cascade C6 (tau=0.40),peak_vram_mb,2276.57,results/final/timing_final/timing_summary.csv,method=Cascade C6 (tau=0.40),VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,Always-Both,device,GPU+CPU,results/final/timing_final/timing_summary.csv,method=Always-Both,VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,Always-Both,mean_ms,627.26,results/final/timing_final/timing_summary.csv,method=Always-Both,VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,Always-Both,mean_ci95_low_ms,603.01,results/final/timing_final/timing_summary.csv,method=Always-Both,VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,Always-Both,mean_ci95_high_ms,654.75,results/final/timing_final/timing_summary.csv,method=Always-Both,VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,Always-Both,median_ms,595.22,results/final/timing_final/timing_summary.csv,method=Always-Both,VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,Always-Both,p95_ms,818.52,results/final/timing_final/timing_summary.csv,method=Always-Both,VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,Always-Both,peak_vram_mb,2276.57,results/final/timing_final/timing_summary.csv,method=Always-Both,VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,SIFT-500,device,CPU,results/final/timing_final_sift_extra/timing_summary.csv,method=SIFT-500,VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,SIFT-500,mean_ms,368.40,results/final/timing_final_sift_extra/timing_summary.csv,method=SIFT-500,VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,SIFT-500,mean_ci95_low_ms,360.43,results/final/timing_final_sift_extra/timing_summary.csv,method=SIFT-500,VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,SIFT-500,mean_ci95_high_ms,376.63,results/final/timing_final_sift_extra/timing_summary.csv,method=SIFT-500,VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,SIFT-500,median_ms,352.71,results/final/timing_final_sift_extra/timing_summary.csv,method=SIFT-500,VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,SIFT-500,p95_ms,462.85,results/final/timing_final_sift_extra/timing_summary.csv,method=SIFT-500,VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,SIFT-500,peak_vram_mb,0.00,results/final/timing_final_sift_extra/timing_summary.csv,method=SIFT-500,VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,SIFT-1000,device,CPU,results/final/timing_final_sift_extra/timing_summary.csv,method=SIFT-1000,VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,SIFT-1000,mean_ms,390.41,results/final/timing_final_sift_extra/timing_summary.csv,method=SIFT-1000,VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,SIFT-1000,mean_ci95_low_ms,381.45,results/final/timing_final_sift_extra/timing_summary.csv,method=SIFT-1000,VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,SIFT-1000,mean_ci95_high_ms,399.47,results/final/timing_final_sift_extra/timing_summary.csv,method=SIFT-1000,VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,SIFT-1000,median_ms,384.56,results/final/timing_final_sift_extra/timing_summary.csv,method=SIFT-1000,VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,SIFT-1000,p95_ms,476.05,results/final/timing_final_sift_extra/timing_summary.csv,method=SIFT-1000,VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,SIFT-1000,peak_vram_mb,0.00,results/final/timing_final_sift_extra/timing_summary.csv,method=SIFT-1000,VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,SIFT-2000,device,CPU,results/final/timing_final_sift_extra/timing_summary.csv,method=SIFT-2000,VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,SIFT-2000,mean_ms,406.42,results/final/timing_final_sift_extra/timing_summary.csv,method=SIFT-2000,VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,SIFT-2000,mean_ci95_low_ms,396.51,results/final/timing_final_sift_extra/timing_summary.csv,method=SIFT-2000,VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,SIFT-2000,mean_ci95_high_ms,416.38,results/final/timing_final_sift_extra/timing_summary.csv,method=SIFT-2000,VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,SIFT-2000,median_ms,401.16,results/final/timing_final_sift_extra/timing_summary.csv,method=SIFT-2000,VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,SIFT-2000,p95_ms,499.63,results/final/timing_final_sift_extra/timing_summary.csv,method=SIFT-2000,VERIFIED_ACCURATE
+Timing_Benchmark_150Pairs_Final,SIFT-2000,peak_vram_mb,0.00,results/final/timing_final_sift_extra/timing_summary.csv,method=SIFT-2000,VERIFIED_ACCURATE
+Timing_Derived_Final,post_stratified:Cascade C4 (fold-selected),post_strat_mean_ms,364.8614,results/final/timing_final/timing_derived.csv,"section=post_stratified,item=Cascade C4 (fold-selected),metric=post_strat_mean_ms",VERIFIED_ACCURATE
+Timing_Derived_Final,post_stratified:Cascade C6 (tau=0.40),post_strat_mean_ms,385.2733,results/final/timing_final/timing_derived.csv,"section=post_stratified,item=Cascade C6 (tau=0.40),metric=post_strat_mean_ms",VERIFIED_ACCURATE
+Timing_Derived_Final,paired_comparison:Cascade C6 (tau=0.40) vs SIFT-4000,mean_diff_ms,-69.5853,results/final/timing_final/timing_derived.csv,"section=paired_comparison,item=Cascade C6 (tau=0.40) vs SIFT-4000,metric=mean_diff_ms",VERIFIED_ACCURATE
+Timing_Derived_Final,paired_comparison:Cascade C6 (tau=0.40) vs ALIKED-500,mean_diff_ms,194.9446,results/final/timing_final/timing_derived.csv,"section=paired_comparison,item=Cascade C6 (tau=0.40) vs ALIKED-500,metric=mean_diff_ms",VERIFIED_ACCURATE
+Timing_Derived_Final,paired_comparison:Cascade C6 (tau=0.40) vs ALIKED-1000,mean_diff_ms,192.1579,results/final/timing_final/timing_derived.csv,"section=paired_comparison,item=Cascade C6 (tau=0.40) vs ALIKED-1000,metric=mean_diff_ms",VERIFIED_ACCURATE
+Timing_Derived_Final,paired_comparison:Cascade C6 (tau=0.40) vs Always-Both,mean_diff_ms,-264.2123,results/final/timing_final/timing_derived.csv,"section=paired_comparison,item=Cascade C6 (tau=0.40) vs Always-Both,metric=mean_diff_ms",VERIFIED_ACCURATE
+Timing_Derived_Final,paired_comparison:AFM-RL v1 vs ALIKED-500,mean_diff_ms,123.9519,results/final/timing_final/timing_derived.csv,"section=paired_comparison,item=AFM-RL v1 vs ALIKED-500,metric=mean_diff_ms",VERIFIED_ACCURATE
+Timing_Derived_Final,stage_breakdown:SIFT-4000,extraction,305.6247,results/final/timing_final/timing_derived.csv,"section=stage_breakdown,item=SIFT-4000,metric=extraction",VERIFIED_ACCURATE
+Timing_Derived_Final,stage_breakdown:SIFT-4000,matching,39.4616,results/final/timing_final/timing_derived.csv,"section=stage_breakdown,item=SIFT-4000,metric=matching",VERIFIED_ACCURATE
+Timing_Derived_Final,stage_breakdown:SIFT-4000,ransac_pose,87.5318,results/final/timing_final/timing_derived.csv,"section=stage_breakdown,item=SIFT-4000,metric=ransac_pose",VERIFIED_ACCURATE
+Timing_Derived_Final,stage_breakdown:SIFT-4000,stats,0.0000,results/final/timing_final/timing_derived.csv,"section=stage_breakdown,item=SIFT-4000,metric=stats",VERIFIED_ACCURATE
+Timing_Derived_Final,stage_breakdown:SIFT-4000,policy,0.0000,results/final/timing_final/timing_derived.csv,"section=stage_breakdown,item=SIFT-4000,metric=policy",VERIFIED_ACCURATE
+Timing_Derived_Final,stage_breakdown:ALIKED-500,extraction,153.3118,results/final/timing_final/timing_derived.csv,"section=stage_breakdown,item=ALIKED-500,metric=extraction",VERIFIED_ACCURATE
+Timing_Derived_Final,stage_breakdown:ALIKED-500,matching,1.1259,results/final/timing_final/timing_derived.csv,"section=stage_breakdown,item=ALIKED-500,metric=matching",VERIFIED_ACCURATE
+Timing_Derived_Final,stage_breakdown:ALIKED-500,ransac_pose,13.6151,results/final/timing_final/timing_derived.csv,"section=stage_breakdown,item=ALIKED-500,metric=ransac_pose",VERIFIED_ACCURATE
+Timing_Derived_Final,stage_breakdown:ALIKED-500,stats,0.0000,results/final/timing_final/timing_derived.csv,"section=stage_breakdown,item=ALIKED-500,metric=stats",VERIFIED_ACCURATE
+Timing_Derived_Final,stage_breakdown:ALIKED-500,policy,0.0000,results/final/timing_final/timing_derived.csv,"section=stage_breakdown,item=ALIKED-500,metric=policy",VERIFIED_ACCURATE
+Timing_Derived_Final,stage_breakdown:ALIKED-1000,extraction,151.6897,results/final/timing_final/timing_derived.csv,"section=stage_breakdown,item=ALIKED-1000,metric=extraction",VERIFIED_ACCURATE
+Timing_Derived_Final,stage_breakdown:ALIKED-1000,matching,2.9322,results/final/timing_final/timing_derived.csv,"section=stage_breakdown,item=ALIKED-1000,metric=matching",VERIFIED_ACCURATE
+Timing_Derived_Final,stage_breakdown:ALIKED-1000,ransac_pose,16.2216,results/final/timing_final/timing_derived.csv,"section=stage_breakdown,item=ALIKED-1000,metric=ransac_pose",VERIFIED_ACCURATE
+Timing_Derived_Final,stage_breakdown:ALIKED-1000,stats,0.0000,results/final/timing_final/timing_derived.csv,"section=stage_breakdown,item=ALIKED-1000,metric=stats",VERIFIED_ACCURATE
+Timing_Derived_Final,stage_breakdown:ALIKED-1000,policy,0.0000,results/final/timing_final/timing_derived.csv,"section=stage_breakdown,item=ALIKED-1000,metric=policy",VERIFIED_ACCURATE
+Timing_Derived_Final,stage_breakdown:AFM-RL v1,extraction,157.1429,results/final/timing_final/timing_derived.csv,"section=stage_breakdown,item=AFM-RL v1,metric=extraction",VERIFIED_ACCURATE
+Timing_Derived_Final,stage_breakdown:AFM-RL v1,matching,2.5638,results/final/timing_final/timing_derived.csv,"section=stage_breakdown,item=AFM-RL v1,metric=matching",VERIFIED_ACCURATE
+Timing_Derived_Final,stage_breakdown:AFM-RL v1,ransac_pose,49.4684,results/final/timing_final/timing_derived.csv,"section=stage_breakdown,item=AFM-RL v1,metric=ransac_pose",VERIFIED_ACCURATE
+Timing_Derived_Final,stage_breakdown:AFM-RL v1,stats,79.8491,results/final/timing_final/timing_derived.csv,"section=stage_breakdown,item=AFM-RL v1,metric=stats",VERIFIED_ACCURATE
+Timing_Derived_Final,stage_breakdown:AFM-RL v1,policy,2.8441,results/final/timing_final/timing_derived.csv,"section=stage_breakdown,item=AFM-RL v1,metric=policy",VERIFIED_ACCURATE
+Timing_Derived_Final,stage_breakdown:Cascade C4 (fold-selected),extraction,258.8272,results/final/timing_final/timing_derived.csv,"section=stage_breakdown,item=Cascade C4 (fold-selected),metric=extraction",VERIFIED_ACCURATE
+Timing_Derived_Final,stage_breakdown:Cascade C4 (fold-selected),matching,4.8824,results/final/timing_final/timing_derived.csv,"section=stage_breakdown,item=Cascade C4 (fold-selected),metric=matching",VERIFIED_ACCURATE
+Timing_Derived_Final,stage_breakdown:Cascade C4 (fold-selected),ransac_pose,81.0303,results/final/timing_final/timing_derived.csv,"section=stage_breakdown,item=Cascade C4 (fold-selected),metric=ransac_pose",VERIFIED_ACCURATE
+Timing_Derived_Final,stage_breakdown:Cascade C4 (fold-selected),stats,0.0000,results/final/timing_final/timing_derived.csv,"section=stage_breakdown,item=Cascade C4 (fold-selected),metric=stats",VERIFIED_ACCURATE
+Timing_Derived_Final,stage_breakdown:Cascade C4 (fold-selected),policy,0.0000,results/final/timing_final/timing_derived.csv,"section=stage_breakdown,item=Cascade C4 (fold-selected),metric=policy",VERIFIED_ACCURATE
+Timing_Derived_Final,stage_breakdown:Cascade C6 (tau=0.40),extraction,258.7097,results/final/timing_final/timing_derived.csv,"section=stage_breakdown,item=Cascade C6 (tau=0.40),metric=extraction",VERIFIED_ACCURATE
+Timing_Derived_Final,stage_breakdown:Cascade C6 (tau=0.40),matching,15.1318,results/final/timing_final/timing_derived.csv,"section=stage_breakdown,item=Cascade C6 (tau=0.40),metric=matching",VERIFIED_ACCURATE
+Timing_Derived_Final,stage_breakdown:Cascade C6 (tau=0.40),ransac_pose,89.1320,results/final/timing_final/timing_derived.csv,"section=stage_breakdown,item=Cascade C6 (tau=0.40),metric=ransac_pose",VERIFIED_ACCURATE
+Timing_Derived_Final,stage_breakdown:Cascade C6 (tau=0.40),stats,0.0000,results/final/timing_final/timing_derived.csv,"section=stage_breakdown,item=Cascade C6 (tau=0.40),metric=stats",VERIFIED_ACCURATE
+Timing_Derived_Final,stage_breakdown:Cascade C6 (tau=0.40),policy,0.0000,results/final/timing_final/timing_derived.csv,"section=stage_breakdown,item=Cascade C6 (tau=0.40),metric=policy",VERIFIED_ACCURATE
+Timing_Derived_Final,stage_breakdown:Always-Both,extraction,453.5105,results/final/timing_final/timing_derived.csv,"section=stage_breakdown,item=Always-Both,metric=extraction",VERIFIED_ACCURATE
+Timing_Derived_Final,stage_breakdown:Always-Both,matching,40.4497,results/final/timing_final/timing_derived.csv,"section=stage_breakdown,item=Always-Both,metric=matching",VERIFIED_ACCURATE
+Timing_Derived_Final,stage_breakdown:Always-Both,ransac_pose,133.2099,results/final/timing_final/timing_derived.csv,"section=stage_breakdown,item=Always-Both,metric=ransac_pose",VERIFIED_ACCURATE
+Timing_Derived_Final,stage_breakdown:Always-Both,stats,0.0000,results/final/timing_final/timing_derived.csv,"section=stage_breakdown,item=Always-Both,metric=stats",VERIFIED_ACCURATE
+Timing_Derived_Final,stage_breakdown:Always-Both,policy,0.0000,results/final/timing_final/timing_derived.csv,"section=stage_breakdown,item=Always-Both,metric=policy",VERIFIED_ACCURATE
+Timing_Derived_Final,afm_rl_v1_per_fold:Fold 0,step1_stop_rate_pct,73.3333,results/final/timing_final/timing_derived.csv,"section=afm_rl_v1_per_fold,item=Fold 0,metric=step1_stop_rate_pct",VERIFIED_ACCURATE
+Timing_Derived_Final,afm_rl_v1_per_fold:Fold 1,step1_stop_rate_pct,83.3333,results/final/timing_final/timing_derived.csv,"section=afm_rl_v1_per_fold,item=Fold 1,metric=step1_stop_rate_pct",VERIFIED_ACCURATE
+Timing_Derived_Final,afm_rl_v1_per_fold:Fold 2,step1_stop_rate_pct,86.6667,results/final/timing_final/timing_derived.csv,"section=afm_rl_v1_per_fold,item=Fold 2,metric=step1_stop_rate_pct",VERIFIED_ACCURATE
+Timing_Derived_Final,afm_rl_v1_per_fold:Fold 3,step1_stop_rate_pct,66.6667,results/final/timing_final/timing_derived.csv,"section=afm_rl_v1_per_fold,item=Fold 3,metric=step1_stop_rate_pct",VERIFIED_ACCURATE
+Timing_Derived_Final,afm_rl_v1_per_fold:Fold 4,step1_stop_rate_pct,96.6667,results/final/timing_final/timing_derived.csv,"section=afm_rl_v1_per_fold,item=Fold 4,metric=step1_stop_rate_pct",VERIFIED_ACCURATE
+T3_Cascade_Results,MegaDepth Fold 0 Selected,succ_10_deg,78.87,results/phase5b/c2_fold_selected_cascades_summary.csv,"fold=0,scope=Pooled (All 1500)",VERIFIED_ACCURATE
+T3_Cascade_Results,MegaDepth Fold 0 Selected,auc_10_deg,57.58,results/phase5b/c2_fold_selected_cascades_summary.csv,"fold=0,scope=Pooled (All 1500)",VERIFIED_ACCURATE
+T3_Cascade_Results,MegaDepth Fold 0 Selected,cum_kp,1529.96,results/phase5b/c2_fold_selected_cascades_summary.csv,"fold=0,scope=Pooled (All 1500)",VERIFIED_ACCURATE
+T3_Cascade_Results,MegaDepth Fold 0 Selected,step1_stop_rate,59.47,results/phase5b/c2_fold_selected_cascades_summary.csv,"fold=0,scope=Pooled (All 1500)",VERIFIED_ACCURATE
+T3_Cascade_Results,MegaDepth Fold 1 Selected,succ_10_deg,78.87,results/phase5b/c2_fold_selected_cascades_summary.csv,"fold=1,scope=Pooled (All 1500)",VERIFIED_ACCURATE
+T3_Cascade_Results,MegaDepth Fold 1 Selected,auc_10_deg,57.49,results/phase5b/c2_fold_selected_cascades_summary.csv,"fold=1,scope=Pooled (All 1500)",VERIFIED_ACCURATE
+T3_Cascade_Results,MegaDepth Fold 1 Selected,cum_kp,1642.44,results/phase5b/c2_fold_selected_cascades_summary.csv,"fold=1,scope=Pooled (All 1500)",VERIFIED_ACCURATE
+T3_Cascade_Results,MegaDepth Fold 1 Selected,step1_stop_rate,55.47,results/phase5b/c2_fold_selected_cascades_summary.csv,"fold=1,scope=Pooled (All 1500)",VERIFIED_ACCURATE
+T3_Cascade_Results,MegaDepth Fold 2 Selected,succ_10_deg,78.87,results/phase5b/c2_fold_selected_cascades_summary.csv,"fold=2,scope=Pooled (All 1500)",VERIFIED_ACCURATE
+T3_Cascade_Results,MegaDepth Fold 2 Selected,auc_10_deg,57.58,results/phase5b/c2_fold_selected_cascades_summary.csv,"fold=2,scope=Pooled (All 1500)",VERIFIED_ACCURATE
+T3_Cascade_Results,MegaDepth Fold 2 Selected,cum_kp,1529.96,results/phase5b/c2_fold_selected_cascades_summary.csv,"fold=2,scope=Pooled (All 1500)",VERIFIED_ACCURATE
+T3_Cascade_Results,MegaDepth Fold 2 Selected,step1_stop_rate,59.47,results/phase5b/c2_fold_selected_cascades_summary.csv,"fold=2,scope=Pooled (All 1500)",VERIFIED_ACCURATE
+T3_Cascade_Results,MegaDepth Fold 3 Selected,succ_10_deg,78.87,results/phase5b/c2_fold_selected_cascades_summary.csv,"fold=3,scope=Pooled (All 1500)",VERIFIED_ACCURATE
+T3_Cascade_Results,MegaDepth Fold 3 Selected,auc_10_deg,57.58,results/phase5b/c2_fold_selected_cascades_summary.csv,"fold=3,scope=Pooled (All 1500)",VERIFIED_ACCURATE
+T3_Cascade_Results,MegaDepth Fold 3 Selected,cum_kp,1529.96,results/phase5b/c2_fold_selected_cascades_summary.csv,"fold=3,scope=Pooled (All 1500)",VERIFIED_ACCURATE
+T3_Cascade_Results,MegaDepth Fold 3 Selected,step1_stop_rate,59.47,results/phase5b/c2_fold_selected_cascades_summary.csv,"fold=3,scope=Pooled (All 1500)",VERIFIED_ACCURATE
+T3_Cascade_Results,MegaDepth Fold 4 Selected,succ_10_deg,82.40,results/phase5b/c2_fold_selected_cascades_summary.csv,"fold=4,scope=Pooled (All 1500)",VERIFIED_ACCURATE
+T3_Cascade_Results,MegaDepth Fold 4 Selected,auc_10_deg,60.04,results/phase5b/c2_fold_selected_cascades_summary.csv,"fold=4,scope=Pooled (All 1500)",VERIFIED_ACCURATE
+T3_Cascade_Results,MegaDepth Fold 4 Selected,cum_kp,1909.65,results/phase5b/c2_fold_selected_cascades_summary.csv,"fold=4,scope=Pooled (All 1500)",VERIFIED_ACCURATE
+T3_Cascade_Results,MegaDepth Fold 4 Selected,step1_stop_rate,59.47,results/phase5b/c2_fold_selected_cascades_summary.csv,"fold=4,scope=Pooled (All 1500)",VERIFIED_ACCURATE
+T3_Cascade_Results,Fold-Selected Mean (5 Folds),succ_10_deg,79.57,results/phase5b/c2_fold_selected_cascades_summary.csv,scope=Pooled (All 1500) 5-fold mean,VERIFIED_ACCURATE
+T3_Cascade_Results,Fold-Selected Mean (5 Folds),auc_10_deg,58.05,results/phase5b/c2_fold_selected_cascades_summary.csv,scope=Pooled (All 1500) 5-fold mean,VERIFIED_ACCURATE
+T3_Cascade_Results,Fold-Selected Mean (5 Folds),cum_kp,1628.40,results/phase5b/c2_fold_selected_cascades_summary.csv,scope=Pooled (All 1500) 5-fold mean,VERIFIED_ACCURATE
+T3_Cascade_Results,Fold-Selected Mean (5 Folds),step1_stop_rate,58.67,results/phase5b/c2_fold_selected_cascades_summary.csv,scope=Pooled (All 1500) 5-fold mean,VERIFIED_ACCURATE
+T3_Cascade_Results,Cascade C6 (tau=0.40) Original,succ_10_deg,82.13,results/phase5b/c3_sensitivity_table_all_cascades.csv,"cascade=C6,tau=0.40,scene=Pooled",VERIFIED_ACCURATE
+T3_Cascade_Results,Cascade C6 (tau=0.40) Original,auc_10_deg,59.94,results/phase5b/c3_sensitivity_table_all_cascades.csv,"cascade=C6,tau=0.40,scene=Pooled",VERIFIED_ACCURATE
+T3_Cascade_Results,Cascade C6 (tau=0.40) Original,cum_kp,2013.49,results/phase5b/c3_sensitivity_table_all_cascades.csv,"cascade=C6,tau=0.40,scene=Pooled",VERIFIED_ACCURATE
+T3_Cascade_Results,Cascade C6 (tau=0.40) Original,step1_stop_rate,59.47,results/phase5b/c3_sensitivity_table_all_cascades.csv,"cascade=C6,tau=0.40,scene=Pooled",VERIFIED_ACCURATE
+T3_Cascade_Results,Cascade C6 (tau=0.40) Permutation Mean,succ_10_deg,81.63,results/phase5b/b2_permutation_robustness_all_pairs.csv,"scope=Pooled (All 1500),method=Cascade C* (tau=0.40)",VERIFIED_ACCURATE
+T3_Cascade_Results,Cascade C6 (tau=0.40) Permutation Mean,auc_10_deg,58.57,results/phase5b/b2_permutation_robustness_all_pairs.csv,"scope=Pooled (All 1500),method=Cascade C* (tau=0.40)",VERIFIED_ACCURATE
+T3_Cascade_Results,Cascade C6 (tau=0.40) Permutation Mean,cum_kp,2025.25,results/phase5b/b2_permutation_robustness_all_pairs.csv,"scope=Pooled (All 1500),method=Cascade C* (tau=0.40)",VERIFIED_ACCURATE
+T3_Cascade_Results,Cascade C6 (tau=0.40) Permutation Std,succ_10_deg,0.42,results/phase5b/b2_permutation_robustness_all_pairs.csv,"scope=Pooled (All 1500),method=Cascade C* (tau=0.40)",VERIFIED_ACCURATE
+T3_Cascade_Results,Cascade C6 (tau=0.40) Permutation Std,auc_10_deg,0.24,results/phase5b/b2_permutation_robustness_all_pairs.csv,"scope=Pooled (All 1500),method=Cascade C* (tau=0.40)",VERIFIED_ACCURATE
+T3_Cascade_Results,Cascade C6 (tau=0.40) Permutation Std,cum_kp,11.10,results/phase5b/b2_permutation_robustness_all_pairs.csv,"scope=Pooled (All 1500),method=Cascade C* (tau=0.40)",VERIFIED_ACCURATE
+T3_Cascade_Results,Control: Anti-Cascade (fixed P_epi>=0.40) [0015],threshold,P_epi >= 0.40,results/phase5b/d_controls_v2_summary.csv,"method=Anti-Cascade (fixed P_epi>=0.40),scene=0015",VERIFIED_ACCURATE
+T3_Cascade_Results,Control: Anti-Cascade (fixed P_epi>=0.40) [0015],escalation_raw,58.83 (353/600),results/phase5b/d_controls_v2_summary.csv,"method=Anti-Cascade (fixed P_epi>=0.40),scene=0015",VERIFIED_ACCURATE
+T3_Cascade_Results,Control: Anti-Cascade (fixed P_epi>=0.40) [0015],escalation_pct,58.83,results/phase5b/d_controls_v2_summary.csv,"method=Anti-Cascade (fixed P_epi>=0.40),scene=0015",VERIFIED_ACCURATE
+T3_Cascade_Results,Control: Anti-Cascade (fixed P_epi>=0.40) [0015],step1_stop_rate,41.17,results/phase5b/d_controls_v2_summary.csv,"method=Anti-Cascade (fixed P_epi>=0.40),scene=0015",VERIFIED_ACCURATE
+T3_Cascade_Results,Control: Anti-Cascade (fixed P_epi>=0.40) [0015],succ_10_deg,81.00,results/phase5b/d_controls_v2_summary.csv,"method=Anti-Cascade (fixed P_epi>=0.40),scene=0015",VERIFIED_ACCURATE
+T3_Cascade_Results,Control: Anti-Cascade (fixed P_epi>=0.40) [0015],auc_10_deg,61.94,results/phase5b/d_controls_v2_summary.csv,"method=Anti-Cascade (fixed P_epi>=0.40),scene=0015",VERIFIED_ACCURATE
+T3_Cascade_Results,Control: Anti-Cascade (fixed P_epi>=0.40) [0015],cum_kp,2853.33,results/phase5b/d_controls_v2_summary.csv,"method=Anti-Cascade (fixed P_epi>=0.40),scene=0015",VERIFIED_ACCURATE
+T3_Cascade_Results,Control: Anti-Cascade (fixed P_epi>=0.40) [0022],threshold,P_epi >= 0.40,results/phase5b/d_controls_v2_summary.csv,"method=Anti-Cascade (fixed P_epi>=0.40),scene=0022",VERIFIED_ACCURATE
+T3_Cascade_Results,Control: Anti-Cascade (fixed P_epi>=0.40) [0022],escalation_raw,59.89 (539/900),results/phase5b/d_controls_v2_summary.csv,"method=Anti-Cascade (fixed P_epi>=0.40),scene=0022",VERIFIED_ACCURATE
+T3_Cascade_Results,Control: Anti-Cascade (fixed P_epi>=0.40) [0022],escalation_pct,59.89,results/phase5b/d_controls_v2_summary.csv,"method=Anti-Cascade (fixed P_epi>=0.40),scene=0022",VERIFIED_ACCURATE
+T3_Cascade_Results,Control: Anti-Cascade (fixed P_epi>=0.40) [0022],step1_stop_rate,40.11,results/phase5b/d_controls_v2_summary.csv,"method=Anti-Cascade (fixed P_epi>=0.40),scene=0022",VERIFIED_ACCURATE
+T3_Cascade_Results,Control: Anti-Cascade (fixed P_epi>=0.40) [0022],succ_10_deg,73.56,results/phase5b/d_controls_v2_summary.csv,"method=Anti-Cascade (fixed P_epi>=0.40),scene=0022",VERIFIED_ACCURATE
+T3_Cascade_Results,Control: Anti-Cascade (fixed P_epi>=0.40) [0022],auc_10_deg,51.71,results/phase5b/d_controls_v2_summary.csv,"method=Anti-Cascade (fixed P_epi>=0.40),scene=0022",VERIFIED_ACCURATE
+T3_Cascade_Results,Control: Anti-Cascade (fixed P_epi>=0.40) [0022],cum_kp,2768.77,results/phase5b/d_controls_v2_summary.csv,"method=Anti-Cascade (fixed P_epi>=0.40),scene=0022",VERIFIED_ACCURATE
+T3_Cascade_Results,Control: Anti-Cascade (fixed P_epi>=0.40) [Overall],threshold,P_epi >= 0.40,results/phase5b/d_controls_v2_summary.csv,"method=Anti-Cascade (fixed P_epi>=0.40),scene=Overall",VERIFIED_ACCURATE
+T3_Cascade_Results,Control: Anti-Cascade (fixed P_epi>=0.40) [Overall],escalation_raw,59.47 (892/1500),results/phase5b/d_controls_v2_summary.csv,"method=Anti-Cascade (fixed P_epi>=0.40),scene=Overall",VERIFIED_ACCURATE
+T3_Cascade_Results,Control: Anti-Cascade (fixed P_epi>=0.40) [Overall],escalation_pct,59.47,results/phase5b/d_controls_v2_summary.csv,"method=Anti-Cascade (fixed P_epi>=0.40),scene=Overall",VERIFIED_ACCURATE
+T3_Cascade_Results,Control: Anti-Cascade (fixed P_epi>=0.40) [Overall],step1_stop_rate,40.53,results/phase5b/d_controls_v2_summary.csv,"method=Anti-Cascade (fixed P_epi>=0.40),scene=Overall",VERIFIED_ACCURATE
+T3_Cascade_Results,Control: Anti-Cascade (fixed P_epi>=0.40) [Overall],succ_10_deg,76.53,results/phase5b/d_controls_v2_summary.csv,"method=Anti-Cascade (fixed P_epi>=0.40),scene=Overall",VERIFIED_ACCURATE
+T3_Cascade_Results,Control: Anti-Cascade (fixed P_epi>=0.40) [Overall],auc_10_deg,55.77,results/phase5b/d_controls_v2_summary.csv,"method=Anti-Cascade (fixed P_epi>=0.40),scene=Overall",VERIFIED_ACCURATE
+T3_Cascade_Results,Control: Anti-Cascade (fixed P_epi>=0.40) [Overall],cum_kp,2802.60,results/phase5b/d_controls_v2_summary.csv,"method=Anti-Cascade (fixed P_epi>=0.40),scene=Overall",VERIFIED_ACCURATE
+T3_Cascade_Results,"Control: Cascade C6 (ref, P_epi<0.40) [0015]",threshold,P_epi < 0.40,results/phase5b/d_controls_v2_summary.csv,"method=Cascade C6 (ref, P_epi<0.40),scene=0015",VERIFIED_ACCURATE
+T3_Cascade_Results,"Control: Cascade C6 (ref, P_epi<0.40) [0015]",escalation_raw,41.17 (247/600),results/phase5b/d_controls_v2_summary.csv,"method=Cascade C6 (ref, P_epi<0.40),scene=0015",VERIFIED_ACCURATE
+T3_Cascade_Results,"Control: Cascade C6 (ref, P_epi<0.40) [0015]",escalation_pct,41.17,results/phase5b/d_controls_v2_summary.csv,"method=Cascade C6 (ref, P_epi<0.40),scene=0015",VERIFIED_ACCURATE
+T3_Cascade_Results,"Control: Cascade C6 (ref, P_epi<0.40) [0015]",step1_stop_rate,58.83,results/phase5b/d_controls_v2_summary.csv,"method=Cascade C6 (ref, P_epi<0.40),scene=0015",VERIFIED_ACCURATE
+T3_Cascade_Results,"Control: Cascade C6 (ref, P_epi<0.40) [0015]",succ_10_deg,85.83,results/phase5b/d_controls_v2_summary.csv,"method=Cascade C6 (ref, P_epi<0.40),scene=0015",VERIFIED_ACCURATE
+T3_Cascade_Results,"Control: Cascade C6 (ref, P_epi<0.40) [0015]",auc_10_deg,65.72,results/phase5b/d_controls_v2_summary.csv,"method=Cascade C6 (ref, P_epi<0.40),scene=0015",VERIFIED_ACCURATE
+T3_Cascade_Results,"Control: Cascade C6 (ref, P_epi<0.40) [0015]",cum_kp,2143.96,results/phase5b/d_controls_v2_summary.csv,"method=Cascade C6 (ref, P_epi<0.40),scene=0015",VERIFIED_ACCURATE
+T3_Cascade_Results,"Control: Cascade C6 (ref, P_epi<0.40) [0022]",threshold,P_epi < 0.40,results/phase5b/d_controls_v2_summary.csv,"method=Cascade C6 (ref, P_epi<0.40),scene=0022",VERIFIED_ACCURATE
+T3_Cascade_Results,"Control: Cascade C6 (ref, P_epi<0.40) [0022]",escalation_raw,40.11 (361/900),results/phase5b/d_controls_v2_summary.csv,"method=Cascade C6 (ref, P_epi<0.40),scene=0022",VERIFIED_ACCURATE
+T3_Cascade_Results,"Control: Cascade C6 (ref, P_epi<0.40) [0022]",escalation_pct,40.11,results/phase5b/d_controls_v2_summary.csv,"method=Cascade C6 (ref, P_epi<0.40),scene=0022",VERIFIED_ACCURATE
+T3_Cascade_Results,"Control: Cascade C6 (ref, P_epi<0.40) [0022]",step1_stop_rate,59.89,results/phase5b/d_controls_v2_summary.csv,"method=Cascade C6 (ref, P_epi<0.40),scene=0022",VERIFIED_ACCURATE
+T3_Cascade_Results,"Control: Cascade C6 (ref, P_epi<0.40) [0022]",succ_10_deg,79.67,results/phase5b/d_controls_v2_summary.csv,"method=Cascade C6 (ref, P_epi<0.40),scene=0022",VERIFIED_ACCURATE
+T3_Cascade_Results,"Control: Cascade C6 (ref, P_epi<0.40) [0022]",auc_10_deg,56.14,results/phase5b/d_controls_v2_summary.csv,"method=Cascade C6 (ref, P_epi<0.40),scene=0022",VERIFIED_ACCURATE
+T3_Cascade_Results,"Control: Cascade C6 (ref, P_epi<0.40) [0022]",cum_kp,1926.51,results/phase5b/d_controls_v2_summary.csv,"method=Cascade C6 (ref, P_epi<0.40),scene=0022",VERIFIED_ACCURATE
+T3_Cascade_Results,"Control: Cascade C6 (ref, P_epi<0.40) [Overall]",threshold,P_epi < 0.40,results/phase5b/d_controls_v2_summary.csv,"method=Cascade C6 (ref, P_epi<0.40),scene=Overall",VERIFIED_ACCURATE
+T3_Cascade_Results,"Control: Cascade C6 (ref, P_epi<0.40) [Overall]",escalation_raw,40.53 (608/1500),results/phase5b/d_controls_v2_summary.csv,"method=Cascade C6 (ref, P_epi<0.40),scene=Overall",VERIFIED_ACCURATE
+T3_Cascade_Results,"Control: Cascade C6 (ref, P_epi<0.40) [Overall]",escalation_pct,40.53,results/phase5b/d_controls_v2_summary.csv,"method=Cascade C6 (ref, P_epi<0.40),scene=Overall",VERIFIED_ACCURATE
+T3_Cascade_Results,"Control: Cascade C6 (ref, P_epi<0.40) [Overall]",step1_stop_rate,59.47,results/phase5b/d_controls_v2_summary.csv,"method=Cascade C6 (ref, P_epi<0.40),scene=Overall",VERIFIED_ACCURATE
+T3_Cascade_Results,"Control: Cascade C6 (ref, P_epi<0.40) [Overall]",succ_10_deg,82.13,results/phase5b/d_controls_v2_summary.csv,"method=Cascade C6 (ref, P_epi<0.40),scene=Overall",VERIFIED_ACCURATE
+T3_Cascade_Results,"Control: Cascade C6 (ref, P_epi<0.40) [Overall]",auc_10_deg,59.94,results/phase5b/d_controls_v2_summary.csv,"method=Cascade C6 (ref, P_epi<0.40),scene=Overall",VERIFIED_ACCURATE
+T3_Cascade_Results,"Control: Cascade C6 (ref, P_epi<0.40) [Overall]",cum_kp,2013.49,results/phase5b/d_controls_v2_summary.csv,"method=Cascade C6 (ref, P_epi<0.40),scene=Overall",VERIFIED_ACCURATE
+T3_Cascade_Results,Control: Inlier-Only (Cross-Scene) [0015],threshold,64.00 (from 0022),results/phase5b/d_controls_v2_summary.csv,"method=Inlier-Only (Cross-Scene),scene=0015",VERIFIED_ACCURATE
+T3_Cascade_Results,Control: Inlier-Only (Cross-Scene) [0015],escalation_raw,43.17 (259/600),results/phase5b/d_controls_v2_summary.csv,"method=Inlier-Only (Cross-Scene),scene=0015",VERIFIED_ACCURATE
+T3_Cascade_Results,Control: Inlier-Only (Cross-Scene) [0015],escalation_pct,43.17,results/phase5b/d_controls_v2_summary.csv,"method=Inlier-Only (Cross-Scene),scene=0015",VERIFIED_ACCURATE
+T3_Cascade_Results,Control: Inlier-Only (Cross-Scene) [0015],step1_stop_rate,56.83,results/phase5b/d_controls_v2_summary.csv,"method=Inlier-Only (Cross-Scene),scene=0015",VERIFIED_ACCURATE
+T3_Cascade_Results,Control: Inlier-Only (Cross-Scene) [0015],succ_10_deg,85.83,results/phase5b/d_controls_v2_summary.csv,"method=Inlier-Only (Cross-Scene),scene=0015",VERIFIED_ACCURATE
+T3_Cascade_Results,Control: Inlier-Only (Cross-Scene) [0015],auc_10_deg,65.85,results/phase5b/d_controls_v2_summary.csv,"method=Inlier-Only (Cross-Scene),scene=0015",VERIFIED_ACCURATE
+T3_Cascade_Results,Control: Inlier-Only (Cross-Scene) [0015],cum_kp,2223.96,results/phase5b/d_controls_v2_summary.csv,"method=Inlier-Only (Cross-Scene),scene=0015",VERIFIED_ACCURATE
+T3_Cascade_Results,Control: Inlier-Only (Cross-Scene) [0022],threshold,58.18 (from 0015),results/phase5b/d_controls_v2_summary.csv,"method=Inlier-Only (Cross-Scene),scene=0022",VERIFIED_ACCURATE
+T3_Cascade_Results,Control: Inlier-Only (Cross-Scene) [0022],escalation_raw,38.00 (342/900),results/phase5b/d_controls_v2_summary.csv,"method=Inlier-Only (Cross-Scene),scene=0022",VERIFIED_ACCURATE
+T3_Cascade_Results,Control: Inlier-Only (Cross-Scene) [0022],escalation_pct,38.00,results/phase5b/d_controls_v2_summary.csv,"method=Inlier-Only (Cross-Scene),scene=0022",VERIFIED_ACCURATE
+T3_Cascade_Results,Control: Inlier-Only (Cross-Scene) [0022],step1_stop_rate,62.00,results/phase5b/d_controls_v2_summary.csv,"method=Inlier-Only (Cross-Scene),scene=0022",VERIFIED_ACCURATE
+T3_Cascade_Results,Control: Inlier-Only (Cross-Scene) [0022],succ_10_deg,79.56,results/phase5b/d_controls_v2_summary.csv,"method=Inlier-Only (Cross-Scene),scene=0022",VERIFIED_ACCURATE
+T3_Cascade_Results,Control: Inlier-Only (Cross-Scene) [0022],auc_10_deg,55.92,results/phase5b/d_controls_v2_summary.csv,"method=Inlier-Only (Cross-Scene),scene=0022",VERIFIED_ACCURATE
+T3_Cascade_Results,Control: Inlier-Only (Cross-Scene) [0022],cum_kp,1851.65,results/phase5b/d_controls_v2_summary.csv,"method=Inlier-Only (Cross-Scene),scene=0022",VERIFIED_ACCURATE
+T3_Cascade_Results,Control: Inlier-Only (Cross-Scene) [Overall],threshold,64.00/58.18 (cross),results/phase5b/d_controls_v2_summary.csv,"method=Inlier-Only (Cross-Scene),scene=Overall",VERIFIED_ACCURATE
+T3_Cascade_Results,Control: Inlier-Only (Cross-Scene) [Overall],escalation_raw,40.07 (601/1500),results/phase5b/d_controls_v2_summary.csv,"method=Inlier-Only (Cross-Scene),scene=Overall",VERIFIED_ACCURATE
+T3_Cascade_Results,Control: Inlier-Only (Cross-Scene) [Overall],escalation_pct,40.07,results/phase5b/d_controls_v2_summary.csv,"method=Inlier-Only (Cross-Scene),scene=Overall",VERIFIED_ACCURATE
+T3_Cascade_Results,Control: Inlier-Only (Cross-Scene) [Overall],step1_stop_rate,59.93,results/phase5b/d_controls_v2_summary.csv,"method=Inlier-Only (Cross-Scene),scene=Overall",VERIFIED_ACCURATE
+T3_Cascade_Results,Control: Inlier-Only (Cross-Scene) [Overall],succ_10_deg,82.07,results/phase5b/d_controls_v2_summary.csv,"method=Inlier-Only (Cross-Scene),scene=Overall",VERIFIED_ACCURATE
+T3_Cascade_Results,Control: Inlier-Only (Cross-Scene) [Overall],auc_10_deg,59.86,results/phase5b/d_controls_v2_summary.csv,"method=Inlier-Only (Cross-Scene),scene=Overall",VERIFIED_ACCURATE
+T3_Cascade_Results,Control: Inlier-Only (Cross-Scene) [Overall],cum_kp,2000.57,results/phase5b/d_controls_v2_summary.csv,"method=Inlier-Only (Cross-Scene),scene=Overall",VERIFIED_ACCURATE
+T3_Cascade_Results,Control: Inlier-Only (Fixed 125) [0015],threshold,125 (fixed),results/phase5b/d_controls_v2_summary.csv,"method=Inlier-Only (Fixed 125),scene=0015",VERIFIED_ACCURATE
+T3_Cascade_Results,Control: Inlier-Only (Fixed 125) [0015],escalation_raw,73.33 (440/600),results/phase5b/d_controls_v2_summary.csv,"method=Inlier-Only (Fixed 125),scene=0015",VERIFIED_ACCURATE
+T3_Cascade_Results,Control: Inlier-Only (Fixed 125) [0015],escalation_pct,73.33,results/phase5b/d_controls_v2_summary.csv,"method=Inlier-Only (Fixed 125),scene=0015",VERIFIED_ACCURATE
+T3_Cascade_Results,Control: Inlier-Only (Fixed 125) [0015],step1_stop_rate,26.67,results/phase5b/d_controls_v2_summary.csv,"method=Inlier-Only (Fixed 125),scene=0015",VERIFIED_ACCURATE
+T3_Cascade_Results,Control: Inlier-Only (Fixed 125) [0015],succ_10_deg,85.67,results/phase5b/d_controls_v2_summary.csv,"method=Inlier-Only (Fixed 125),scene=0015",VERIFIED_ACCURATE
+T3_Cascade_Results,Control: Inlier-Only (Fixed 125) [0015],auc_10_deg,65.96,results/phase5b/d_controls_v2_summary.csv,"method=Inlier-Only (Fixed 125),scene=0015",VERIFIED_ACCURATE
+T3_Cascade_Results,Control: Inlier-Only (Fixed 125) [0015],cum_kp,3430.62,results/phase5b/d_controls_v2_summary.csv,"method=Inlier-Only (Fixed 125),scene=0015",VERIFIED_ACCURATE
+T3_Cascade_Results,Control: Inlier-Only (Fixed 125) [0022],threshold,125 (fixed),results/phase5b/d_controls_v2_summary.csv,"method=Inlier-Only (Fixed 125),scene=0022",VERIFIED_ACCURATE
+T3_Cascade_Results,Control: Inlier-Only (Fixed 125) [0022],escalation_raw,69.56 (626/900),results/phase5b/d_controls_v2_summary.csv,"method=Inlier-Only (Fixed 125),scene=0022",VERIFIED_ACCURATE
+T3_Cascade_Results,Control: Inlier-Only (Fixed 125) [0022],escalation_pct,69.56,results/phase5b/d_controls_v2_summary.csv,"method=Inlier-Only (Fixed 125),scene=0022",VERIFIED_ACCURATE
+T3_Cascade_Results,Control: Inlier-Only (Fixed 125) [0022],step1_stop_rate,30.44,results/phase5b/d_controls_v2_summary.csv,"method=Inlier-Only (Fixed 125),scene=0022",VERIFIED_ACCURATE
+T3_Cascade_Results,Control: Inlier-Only (Fixed 125) [0022],succ_10_deg,80.11,results/phase5b/d_controls_v2_summary.csv,"method=Inlier-Only (Fixed 125),scene=0022",VERIFIED_ACCURATE
+T3_Cascade_Results,Control: Inlier-Only (Fixed 125) [0022],auc_10_deg,56.61,results/phase5b/d_controls_v2_summary.csv,"method=Inlier-Only (Fixed 125),scene=0022",VERIFIED_ACCURATE
+T3_Cascade_Results,Control: Inlier-Only (Fixed 125) [0022],cum_kp,3013.72,results/phase5b/d_controls_v2_summary.csv,"method=Inlier-Only (Fixed 125),scene=0022",VERIFIED_ACCURATE
+T3_Cascade_Results,Control: Inlier-Only (Fixed 125) [Overall],threshold,125 (fixed),results/phase5b/d_controls_v2_summary.csv,"method=Inlier-Only (Fixed 125),scene=Overall",VERIFIED_ACCURATE
+T3_Cascade_Results,Control: Inlier-Only (Fixed 125) [Overall],escalation_raw,71.07 (1066/1500),results/phase5b/d_controls_v2_summary.csv,"method=Inlier-Only (Fixed 125),scene=Overall",VERIFIED_ACCURATE
+T3_Cascade_Results,Control: Inlier-Only (Fixed 125) [Overall],escalation_pct,71.07,results/phase5b/d_controls_v2_summary.csv,"method=Inlier-Only (Fixed 125),scene=Overall",VERIFIED_ACCURATE
+T3_Cascade_Results,Control: Inlier-Only (Fixed 125) [Overall],step1_stop_rate,28.93,results/phase5b/d_controls_v2_summary.csv,"method=Inlier-Only (Fixed 125),scene=Overall",VERIFIED_ACCURATE
+T3_Cascade_Results,Control: Inlier-Only (Fixed 125) [Overall],succ_10_deg,82.33,results/phase5b/d_controls_v2_summary.csv,"method=Inlier-Only (Fixed 125),scene=Overall",VERIFIED_ACCURATE
+T3_Cascade_Results,Control: Inlier-Only (Fixed 125) [Overall],auc_10_deg,60.32,results/phase5b/d_controls_v2_summary.csv,"method=Inlier-Only (Fixed 125),scene=Overall",VERIFIED_ACCURATE
+T3_Cascade_Results,Control: Inlier-Only (Fixed 125) [Overall],cum_kp,3180.48,results/phase5b/d_controls_v2_summary.csv,"method=Inlier-Only (Fixed 125),scene=Overall",VERIFIED_ACCURATE
 T3_Cascade_Results,Control: (iv) Random-Escalation Control (20 Draws Mean),succ_10_deg,78.62,results/phase5b/d_controls_summary.csv,control_name=(iv) Random-Escalation Control (20 Draws Mean),VERIFIED_ACCURATE
 T3_Cascade_Results,Control: (iv) Random-Escalation Control (20 Draws Mean),auc_10_deg,57.30,results/phase5b/d_controls_summary.csv,control_name=(iv) Random-Escalation Control (20 Draws Mean),VERIFIED_ACCURATE
 T3_Cascade_Results,Control: (iv) Random-Escalation Control (20 Draws Mean),cum_kp,2040.64,results/phase5b/d_controls_summary.csv,control_name=(iv) Random-Escalation Control (20 Draws Mean),VERIFIED_ACCURATE
 T3_Cascade_Results,Control: (iv) Random-Escalation Control (20 Draws Mean),step1_stop_rate,59.47,results/phase5b/d_controls_summary.csv,control_name=(iv) Random-Escalation Control (20 Draws Mean),VERIFIED_ACCURATE
-T3_Cascade_Results,Control: (vi) Anti-Cascade (Escalate on HIGH proxy),succ_10_deg,76.33,results/phase5b/d_controls_summary.csv,control_name=(vi) Anti-Cascade (Escalate on HIGH proxy),VERIFIED_ACCURATE
-T3_Cascade_Results,Control: (vi) Anti-Cascade (Escalate on HIGH proxy),auc_10_deg,55.29,results/phase5b/d_controls_summary.csv,control_name=(vi) Anti-Cascade (Escalate on HIGH proxy),VERIFIED_ACCURATE
-T3_Cascade_Results,Control: (vi) Anti-Cascade (Escalate on HIGH proxy),cum_kp,2082.01,results/phase5b/d_controls_summary.csv,control_name=(vi) Anti-Cascade (Escalate on HIGH proxy),VERIFIED_ACCURATE
-T3_Cascade_Results,Control: (vi) Anti-Cascade (Escalate on HIGH proxy),step1_stop_rate,59.47,results/phase5b/d_controls_summary.csv,control_name=(vi) Anti-Cascade (Escalate on HIGH proxy),VERIFIED_ACCURATE
-T3_Cascade_Results,Control: (vii.a) Inlier Count Alone (Cross-Scene),succ_10_deg,82.07,results/phase5b/d_controls_summary.csv,control_name=(vii.a) Inlier Count Alone (Cross-Scene),VERIFIED_ACCURATE
-T3_Cascade_Results,Control: (vii.a) Inlier Count Alone (Cross-Scene),auc_10_deg,59.86,results/phase5b/d_controls_summary.csv,control_name=(vii.a) Inlier Count Alone (Cross-Scene),VERIFIED_ACCURATE
-T3_Cascade_Results,Control: (vii.a) Inlier Count Alone (Cross-Scene),cum_kp,2000.57,results/phase5b/d_controls_summary.csv,control_name=(vii.a) Inlier Count Alone (Cross-Scene),VERIFIED_ACCURATE
-T3_Cascade_Results,Control: (vii.a) Inlier Count Alone (Cross-Scene),step1_stop_rate,59.93,results/phase5b/d_controls_summary.csv,control_name=(vii.a) Inlier Count Alone (Cross-Scene),VERIFIED_ACCURATE
+T3_Cascade_Results,Control: (iv) Random-Escalation Control (20 Draws Mean),escalation_pct,40.53,results/phase5b/d_controls_summary.csv,control_name=(iv) Random-Escalation Control (20 Draws Mean),VERIFIED_ACCURATE
 T3_Cascade_Results,Control: (vii.b) Inlier Ratio Alone (Cross-Scene),succ_10_deg,81.20,results/phase5b/d_controls_summary.csv,control_name=(vii.b) Inlier Ratio Alone (Cross-Scene),VERIFIED_ACCURATE
 T3_Cascade_Results,Control: (vii.b) Inlier Ratio Alone (Cross-Scene),auc_10_deg,59.24,results/phase5b/d_controls_summary.csv,control_name=(vii.b) Inlier Ratio Alone (Cross-Scene),VERIFIED_ACCURATE
 T3_Cascade_Results,Control: (vii.b) Inlier Ratio Alone (Cross-Scene),cum_kp,2337.58,results/phase5b/d_controls_summary.csv,control_name=(vii.b) Inlier Ratio Alone (Cross-Scene),VERIFIED_ACCURATE
 T3_Cascade_Results,Control: (vii.b) Inlier Ratio Alone (Cross-Scene),step1_stop_rate,49.87,results/phase5b/d_controls_summary.csv,control_name=(vii.b) Inlier Ratio Alone (Cross-Scene),VERIFIED_ACCURATE
+T3_Cascade_Results,Control: (vii.b) Inlier Ratio Alone (Cross-Scene),escalation_pct,50.13,results/phase5b/d_controls_summary.csv,control_name=(vii.b) Inlier Ratio Alone (Cross-Scene),VERIFIED_ACCURATE
 T3_Cascade_Results,Control: (vii.c) Sampson Reproj Factor Alone (Cross-Scene),succ_10_deg,79.67,results/phase5b/d_controls_summary.csv,control_name=(vii.c) Sampson Reproj Factor Alone (Cross-Scene),VERIFIED_ACCURATE
 T3_Cascade_Results,Control: (vii.c) Sampson Reproj Factor Alone (Cross-Scene),auc_10_deg,57.90,results/phase5b/d_controls_summary.csv,control_name=(vii.c) Sampson Reproj Factor Alone (Cross-Scene),VERIFIED_ACCURATE
 T3_Cascade_Results,Control: (vii.c) Sampson Reproj Factor Alone (Cross-Scene),cum_kp,2217.64,results/phase5b/d_controls_summary.csv,control_name=(vii.c) Sampson Reproj Factor Alone (Cross-Scene),VERIFIED_ACCURATE
 T3_Cascade_Results,Control: (vii.c) Sampson Reproj Factor Alone (Cross-Scene),step1_stop_rate,54.00,results/phase5b/d_controls_summary.csv,control_name=(vii.c) Sampson Reproj Factor Alone (Cross-Scene),VERIFIED_ACCURATE
-T4_Policy_Behaviour,HPatches L1 Fold 0,ALIKED_count,116,results/phase3/folds_summary_table.csv,Fold 0,VERIFIED_ACCURATE
-T4_Policy_Behaviour,HPatches L1 Fold 0,SIFT_count,0,results/phase3/folds_summary_table.csv,Fold 0,VERIFIED_ACCURATE
-T4_Policy_Behaviour,HPatches L1 Fold 0,entropy,0.00,results/phase3/folds_summary_table.csv,Fold 0,VERIFIED_ACCURATE
-T4_Policy_Behaviour,HPatches L1 Fold 0,preset_distribution,{'ALIKED': 116},results/phase3/folds_summary_table.csv,Fold 0,VERIFIED_ACCURATE
-T4_Policy_Behaviour,HPatches L1 Fold 0,pct_stopped_step_1,94.83,results/phase3/folds_summary_table.csv,Fold 0,VERIFIED_ACCURATE
-T4_Policy_Behaviour,HPatches L1 Fold 0,mean_steps,1.12,results/phase3/folds_summary_table.csv,Fold 0,VERIFIED_ACCURATE
-T4_Policy_Behaviour,HPatches L1 Fold 1,ALIKED_count,116,results/phase3/folds_summary_table.csv,Fold 1,VERIFIED_ACCURATE
-T4_Policy_Behaviour,HPatches L1 Fold 1,SIFT_count,0,results/phase3/folds_summary_table.csv,Fold 1,VERIFIED_ACCURATE
-T4_Policy_Behaviour,HPatches L1 Fold 1,entropy,0.00,results/phase3/folds_summary_table.csv,Fold 1,VERIFIED_ACCURATE
-T4_Policy_Behaviour,HPatches L1 Fold 1,preset_distribution,{'ALIKED': 116},results/phase3/folds_summary_table.csv,Fold 1,VERIFIED_ACCURATE
-T4_Policy_Behaviour,HPatches L1 Fold 1,pct_stopped_step_1,94.83,results/phase3/folds_summary_table.csv,Fold 1,VERIFIED_ACCURATE
-T4_Policy_Behaviour,HPatches L1 Fold 1,mean_steps,1.12,results/phase3/folds_summary_table.csv,Fold 1,VERIFIED_ACCURATE
-T4_Policy_Behaviour,HPatches L1 Fold 2,ALIKED_count,116,results/phase3/folds_summary_table.csv,Fold 2,VERIFIED_ACCURATE
-T4_Policy_Behaviour,HPatches L1 Fold 2,SIFT_count,0,results/phase3/folds_summary_table.csv,Fold 2,VERIFIED_ACCURATE
-T4_Policy_Behaviour,HPatches L1 Fold 2,entropy,0.00,results/phase3/folds_summary_table.csv,Fold 2,VERIFIED_ACCURATE
-T4_Policy_Behaviour,HPatches L1 Fold 2,preset_distribution,{'ALIKED': 116},results/phase3/folds_summary_table.csv,Fold 2,VERIFIED_ACCURATE
-T4_Policy_Behaviour,HPatches L1 Fold 2,pct_stopped_step_1,94.83,results/phase3/folds_summary_table.csv,Fold 2,VERIFIED_ACCURATE
-T4_Policy_Behaviour,HPatches L1 Fold 2,mean_steps,1.12,results/phase3/folds_summary_table.csv,Fold 2,VERIFIED_ACCURATE
-T4_Policy_Behaviour,HPatches L1 Fold 3,ALIKED_count,116,results/phase3/folds_summary_table.csv,Fold 3,VERIFIED_ACCURATE
-T4_Policy_Behaviour,HPatches L1 Fold 3,SIFT_count,0,results/phase3/folds_summary_table.csv,Fold 3,VERIFIED_ACCURATE
-T4_Policy_Behaviour,HPatches L1 Fold 3,entropy,0.00,results/phase3/folds_summary_table.csv,Fold 3,VERIFIED_ACCURATE
-T4_Policy_Behaviour,HPatches L1 Fold 3,preset_distribution,{'ALIKED': 116},results/phase3/folds_summary_table.csv,Fold 3,VERIFIED_ACCURATE
-T4_Policy_Behaviour,HPatches L1 Fold 3,pct_stopped_step_1,94.83,results/phase3/folds_summary_table.csv,Fold 3,VERIFIED_ACCURATE
-T4_Policy_Behaviour,HPatches L1 Fold 3,mean_steps,1.12,results/phase3/folds_summary_table.csv,Fold 3,VERIFIED_ACCURATE
-T4_Policy_Behaviour,HPatches L1 Fold 4,ALIKED_count,116,results/phase3/folds_summary_table.csv,Fold 4,VERIFIED_ACCURATE
-T4_Policy_Behaviour,HPatches L1 Fold 4,SIFT_count,0,results/phase3/folds_summary_table.csv,Fold 4,VERIFIED_ACCURATE
-T4_Policy_Behaviour,HPatches L1 Fold 4,entropy,0.00,results/phase3/folds_summary_table.csv,Fold 4,VERIFIED_ACCURATE
-T4_Policy_Behaviour,HPatches L1 Fold 4,preset_distribution,{'ALIKED': 116},results/phase3/folds_summary_table.csv,Fold 4,VERIFIED_ACCURATE
-T4_Policy_Behaviour,HPatches L1 Fold 4,pct_stopped_step_1,94.83,results/phase3/folds_summary_table.csv,Fold 4,VERIFIED_ACCURATE
-T4_Policy_Behaviour,HPatches L1 Fold 4,mean_steps,1.12,results/phase3/folds_summary_table.csv,Fold 4,VERIFIED_ACCURATE
-T4_Policy_Behaviour,HPatches L1 Fold Pooled,ALIKED_count,580,results/phase3/folds_summary_table.csv,Pooled,VERIFIED_ACCURATE
-T4_Policy_Behaviour,HPatches L1 Fold Pooled,SIFT_count,0,results/phase3/folds_summary_table.csv,Pooled,VERIFIED_ACCURATE
-T4_Policy_Behaviour,HPatches L1 Fold Pooled,entropy,0.00,results/phase3/folds_summary_table.csv,Pooled,VERIFIED_ACCURATE
-T4_Policy_Behaviour,HPatches L1 Fold Pooled,preset_distribution,{'ALIKED': 580},results/phase3/folds_summary_table.csv,Pooled,VERIFIED_ACCURATE
-T4_Policy_Behaviour,HPatches L1 Fold Pooled,pct_stopped_step_1,94.83,results/phase3/folds_summary_table.csv,Pooled,VERIFIED_ACCURATE
-T4_Policy_Behaviour,HPatches L1 Fold Pooled,mean_steps,1.12,results/phase3/folds_summary_table.csv,Pooled,VERIFIED_ACCURATE
+T3_Cascade_Results,Control: (vii.c) Sampson Reproj Factor Alone (Cross-Scene),escalation_pct,46.00,results/phase5b/d_controls_summary.csv,control_name=(vii.c) Sampson Reproj Factor Alone (Cross-Scene),VERIFIED_ACCURATE
+T3_Cascade_Results,Bootstrap: Fold-Selected Cascade (5-fold pooled) vs ALIKED-500,delta_succ_10_deg,"+3.44% [+2.09%, +4.81%]",results/final/fold_selected_cascade_bootstrap.csv,"target=Fold-Selected Cascade (5-fold pooled),baseline=ALIKED-500",VERIFIED_ACCURATE
+T3_Cascade_Results,Bootstrap: Fold-Selected Cascade (5-fold pooled) vs ALIKED-500,delta_auc_10_deg,"+2.79 [+1.69, +3.90]",results/final/fold_selected_cascade_bootstrap.csv,"target=Fold-Selected Cascade (5-fold pooled),baseline=ALIKED-500",VERIFIED_ACCURATE
+T3_Cascade_Results,Bootstrap: Fold-Selected Cascade (5-fold pooled) vs ALIKED-500,delta_kp,+1130.9,results/final/fold_selected_cascade_bootstrap.csv,"target=Fold-Selected Cascade (5-fold pooled),baseline=ALIKED-500",VERIFIED_ACCURATE
+T3_Cascade_Results,Bootstrap: Fold-Selected Cascade (5-fold pooled) vs ALIKED-1000,delta_succ_10_deg,"+1.91% [+0.04%, +3.74%]",results/final/fold_selected_cascade_bootstrap.csv,"target=Fold-Selected Cascade (5-fold pooled),baseline=ALIKED-1000",VERIFIED_ACCURATE
+T3_Cascade_Results,Bootstrap: Fold-Selected Cascade (5-fold pooled) vs ALIKED-1000,delta_auc_10_deg,"+2.57 [+1.16, +3.95]",results/final/fold_selected_cascade_bootstrap.csv,"target=Fold-Selected Cascade (5-fold pooled),baseline=ALIKED-1000",VERIFIED_ACCURATE
+T3_Cascade_Results,Bootstrap: Fold-Selected Cascade (5-fold pooled) vs ALIKED-1000,delta_kp,+651.4,results/final/fold_selected_cascade_bootstrap.csv,"target=Fold-Selected Cascade (5-fold pooled),baseline=ALIKED-1000",VERIFIED_ACCURATE
+T3_Cascade_Results,Bootstrap: Fold-Selected Cascade (5-fold pooled) vs SIFT-4000,delta_succ_10_deg,"+2.37% [+0.04%, +4.70%]",results/final/fold_selected_cascade_bootstrap.csv,"target=Fold-Selected Cascade (5-fold pooled),baseline=SIFT-4000",VERIFIED_ACCURATE
+T3_Cascade_Results,Bootstrap: Fold-Selected Cascade (5-fold pooled) vs SIFT-4000,delta_auc_10_deg,"+3.24 [+1.24, +5.27]",results/final/fold_selected_cascade_bootstrap.csv,"target=Fold-Selected Cascade (5-fold pooled),baseline=SIFT-4000",VERIFIED_ACCURATE
+T3_Cascade_Results,Bootstrap: Fold-Selected Cascade (5-fold pooled) vs SIFT-4000,delta_kp,-2192.7,results/final/fold_selected_cascade_bootstrap.csv,"target=Fold-Selected Cascade (5-fold pooled),baseline=SIFT-4000",VERIFIED_ACCURATE
+T3_Cascade_Results,"Bootstrap: Cascade C6 (tau=0.40, post-hoc) vs ALIKED-500",delta_succ_10_deg,"+6.00% [+4.51%, +7.54%]",results/final/fold_selected_cascade_bootstrap.csv,"target=Cascade C6 (tau=0.40, post-hoc),baseline=ALIKED-500",VERIFIED_ACCURATE
+T3_Cascade_Results,"Bootstrap: Cascade C6 (tau=0.40, post-hoc) vs ALIKED-500",delta_auc_10_deg,"+4.70 [+3.53, +5.88]",results/final/fold_selected_cascade_bootstrap.csv,"target=Cascade C6 (tau=0.40, post-hoc),baseline=ALIKED-500",VERIFIED_ACCURATE
+T3_Cascade_Results,"Bootstrap: Cascade C6 (tau=0.40, post-hoc) vs ALIKED-500",delta_kp,+1516.0,results/final/fold_selected_cascade_bootstrap.csv,"target=Cascade C6 (tau=0.40, post-hoc),baseline=ALIKED-500",VERIFIED_ACCURATE
+T3_Cascade_Results,"Bootstrap: Cascade C6 (tau=0.40, post-hoc) vs ALIKED-1000",delta_succ_10_deg,"+4.47% [+2.36%, +6.52%]",results/final/fold_selected_cascade_bootstrap.csv,"target=Cascade C6 (tau=0.40, post-hoc),baseline=ALIKED-1000",VERIFIED_ACCURATE
+T3_Cascade_Results,"Bootstrap: Cascade C6 (tau=0.40, post-hoc) vs ALIKED-1000",delta_auc_10_deg,"+4.48 [+2.81, +6.12]",results/final/fold_selected_cascade_bootstrap.csv,"target=Cascade C6 (tau=0.40, post-hoc),baseline=ALIKED-1000",VERIFIED_ACCURATE
+T3_Cascade_Results,"Bootstrap: Cascade C6 (tau=0.40, post-hoc) vs ALIKED-1000",delta_kp,+1036.5,results/final/fold_selected_cascade_bootstrap.csv,"target=Cascade C6 (tau=0.40, post-hoc),baseline=ALIKED-1000",VERIFIED_ACCURATE
+T3_Cascade_Results,"Bootstrap: Cascade C6 (tau=0.40, post-hoc) vs SIFT-4000",delta_succ_10_deg,"+4.93% [+2.90%, +7.00%]",results/final/fold_selected_cascade_bootstrap.csv,"target=Cascade C6 (tau=0.40, post-hoc),baseline=SIFT-4000",VERIFIED_ACCURATE
+T3_Cascade_Results,"Bootstrap: Cascade C6 (tau=0.40, post-hoc) vs SIFT-4000",delta_auc_10_deg,"+5.16 [+3.43, +6.87]",results/final/fold_selected_cascade_bootstrap.csv,"target=Cascade C6 (tau=0.40, post-hoc),baseline=SIFT-4000",VERIFIED_ACCURATE
+T3_Cascade_Results,"Bootstrap: Cascade C6 (tau=0.40, post-hoc) vs SIFT-4000",delta_kp,-1807.7,results/final/fold_selected_cascade_bootstrap.csv,"target=Cascade C6 (tau=0.40, post-hoc),baseline=SIFT-4000",VERIFIED_ACCURATE
+T3_Cascade_Results,Bootstrap: AFM-RL v1 (fixed) vs ALIKED-500,delta_succ_10_deg,"-0.08% [-0.66%, +0.50%]",results/final/a1_bootstrap_comparisons_fixed.csv,comparison=AFM-RL v1 (fixed) vs ALIKED-500,VERIFIED_ACCURATE
+T3_Cascade_Results,Bootstrap: AFM-RL v1 (fixed) vs ALIKED-500,delta_auc_10_deg,"-0.07 [-0.53, +0.37]",results/final/a1_bootstrap_comparisons_fixed.csv,comparison=AFM-RL v1 (fixed) vs ALIKED-500,VERIFIED_ACCURATE
+T3_Cascade_Results,Bootstrap: AFM-RL v1 (fixed) vs ALIKED-1000,delta_succ_10_deg,"-1.61% [-3.16%, -0.08%]",results/final/a1_bootstrap_comparisons_fixed.csv,comparison=AFM-RL v1 (fixed) vs ALIKED-1000,VERIFIED_ACCURATE
+T3_Cascade_Results,Bootstrap: AFM-RL v1 (fixed) vs ALIKED-1000,delta_auc_10_deg,"-0.29 [-1.52, +0.96]",results/final/a1_bootstrap_comparisons_fixed.csv,comparison=AFM-RL v1 (fixed) vs ALIKED-1000,VERIFIED_ACCURATE
+T3_Cascade_Results,Bootstrap: AFM-RL v1 (fixed) vs SIFT-2000,delta_succ_10_deg,"+9.25% [+6.53%, +12.00%]",results/final/a1_bootstrap_comparisons_fixed.csv,comparison=AFM-RL v1 (fixed) vs SIFT-2000,VERIFIED_ACCURATE
+T3_Cascade_Results,Bootstrap: AFM-RL v1 (fixed) vs SIFT-2000,delta_auc_10_deg,"+9.02 [+6.67, +11.43]",results/final/a1_bootstrap_comparisons_fixed.csv,comparison=AFM-RL v1 (fixed) vs SIFT-2000,VERIFIED_ACCURATE
+T3_Cascade_Results,Bootstrap: AFM-RL v1 (fixed) vs SIFT-4000,delta_succ_10_deg,"-1.15% [-3.54%, +1.27%]",results/final/a1_bootstrap_comparisons_fixed.csv,comparison=AFM-RL v1 (fixed) vs SIFT-4000,VERIFIED_ACCURATE
+T3_Cascade_Results,Bootstrap: AFM-RL v1 (fixed) vs SIFT-4000,delta_auc_10_deg,"+0.38 [-1.65, +2.41]",results/final/a1_bootstrap_comparisons_fixed.csv,comparison=AFM-RL v1 (fixed) vs SIFT-4000,VERIFIED_ACCURATE
+T4_Policy_Behaviour,HPatches L1 Fold 0,total_pairs,115,results/phase3/level1_selection_stats.csv,Fold=0,VERIFIED_ACCURATE
+T4_Policy_Behaviour,HPatches L1 Fold 0,ALIKED_count,85,results/phase3/level1_selection_stats.csv,Fold=0,VERIFIED_ACCURATE
+T4_Policy_Behaviour,HPatches L1 Fold 0,ALIKED_pct,73.91,results/phase3/level1_selection_stats.csv,Fold=0,VERIFIED_ACCURATE
+T4_Policy_Behaviour,HPatches L1 Fold 0,SIFT_count,29,results/phase3/level1_selection_stats.csv,Fold=0,VERIFIED_ACCURATE
+T4_Policy_Behaviour,HPatches L1 Fold 0,SIFT_pct,25.22,results/phase3/level1_selection_stats.csv,Fold=0,VERIFIED_ACCURATE
+T4_Policy_Behaviour,HPatches L1 Fold 0,entropy,0.883,results/phase3/level1_selection_stats.csv,Fold=0,VERIFIED_ACCURATE
+T4_Policy_Behaviour,HPatches L1 Fold 0,pct_stopped_step_1,76.52,results/phase3/level2_action_stats.csv,Fold=0,VERIFIED_ACCURATE
+T4_Policy_Behaviour,HPatches L1 Fold 0,mean_steps,1.28,results/phase3/level2_action_stats.csv,Fold=0,VERIFIED_ACCURATE
+T4_Policy_Behaviour,HPatches L1 Fold 1,total_pairs,115,results/phase3/level1_selection_stats.csv,Fold=1,VERIFIED_ACCURATE
+T4_Policy_Behaviour,HPatches L1 Fold 1,ALIKED_count,115,results/phase3/level1_selection_stats.csv,Fold=1,VERIFIED_ACCURATE
+T4_Policy_Behaviour,HPatches L1 Fold 1,ALIKED_pct,100.00,results/phase3/level1_selection_stats.csv,Fold=1,VERIFIED_ACCURATE
+T4_Policy_Behaviour,HPatches L1 Fold 1,SIFT_count,0,results/phase3/level1_selection_stats.csv,Fold=1,VERIFIED_ACCURATE
+T4_Policy_Behaviour,HPatches L1 Fold 1,SIFT_pct,0.00,results/phase3/level1_selection_stats.csv,Fold=1,VERIFIED_ACCURATE
+T4_Policy_Behaviour,HPatches L1 Fold 1,entropy,0.000,results/phase3/level1_selection_stats.csv,Fold=1,VERIFIED_ACCURATE
+T4_Policy_Behaviour,HPatches L1 Fold 1,pct_stopped_step_1,93.04,results/phase3/level2_action_stats.csv,Fold=1,VERIFIED_ACCURATE
+T4_Policy_Behaviour,HPatches L1 Fold 1,mean_steps,1.08,results/phase3/level2_action_stats.csv,Fold=1,VERIFIED_ACCURATE
+T4_Policy_Behaviour,HPatches L1 Fold 2,total_pairs,115,results/phase3/level1_selection_stats.csv,Fold=2,VERIFIED_ACCURATE
+T4_Policy_Behaviour,HPatches L1 Fold 2,ALIKED_count,115,results/phase3/level1_selection_stats.csv,Fold=2,VERIFIED_ACCURATE
+T4_Policy_Behaviour,HPatches L1 Fold 2,ALIKED_pct,100.00,results/phase3/level1_selection_stats.csv,Fold=2,VERIFIED_ACCURATE
+T4_Policy_Behaviour,HPatches L1 Fold 2,SIFT_count,0,results/phase3/level1_selection_stats.csv,Fold=2,VERIFIED_ACCURATE
+T4_Policy_Behaviour,HPatches L1 Fold 2,SIFT_pct,0.00,results/phase3/level1_selection_stats.csv,Fold=2,VERIFIED_ACCURATE
+T4_Policy_Behaviour,HPatches L1 Fold 2,entropy,0.000,results/phase3/level1_selection_stats.csv,Fold=2,VERIFIED_ACCURATE
+T4_Policy_Behaviour,HPatches L1 Fold 2,pct_stopped_step_1,89.57,results/phase3/level2_action_stats.csv,Fold=2,VERIFIED_ACCURATE
+T4_Policy_Behaviour,HPatches L1 Fold 2,mean_steps,1.10,results/phase3/level2_action_stats.csv,Fold=2,VERIFIED_ACCURATE
+T4_Policy_Behaviour,HPatches L1 Fold 3,total_pairs,115,results/phase3/level1_selection_stats.csv,Fold=3,VERIFIED_ACCURATE
+T4_Policy_Behaviour,HPatches L1 Fold 3,ALIKED_count,115,results/phase3/level1_selection_stats.csv,Fold=3,VERIFIED_ACCURATE
+T4_Policy_Behaviour,HPatches L1 Fold 3,ALIKED_pct,100.00,results/phase3/level1_selection_stats.csv,Fold=3,VERIFIED_ACCURATE
+T4_Policy_Behaviour,HPatches L1 Fold 3,SIFT_count,0,results/phase3/level1_selection_stats.csv,Fold=3,VERIFIED_ACCURATE
+T4_Policy_Behaviour,HPatches L1 Fold 3,SIFT_pct,0.00,results/phase3/level1_selection_stats.csv,Fold=3,VERIFIED_ACCURATE
+T4_Policy_Behaviour,HPatches L1 Fold 3,entropy,0.000,results/phase3/level1_selection_stats.csv,Fold=3,VERIFIED_ACCURATE
+T4_Policy_Behaviour,HPatches L1 Fold 3,pct_stopped_step_1,95.65,results/phase3/level2_action_stats.csv,Fold=3,VERIFIED_ACCURATE
+T4_Policy_Behaviour,HPatches L1 Fold 3,mean_steps,1.04,results/phase3/level2_action_stats.csv,Fold=3,VERIFIED_ACCURATE
+T4_Policy_Behaviour,HPatches L1 Fold 4,total_pairs,120,results/phase3/level1_selection_stats.csv,Fold=4,VERIFIED_ACCURATE
+T4_Policy_Behaviour,HPatches L1 Fold 4,ALIKED_count,120,results/phase3/level1_selection_stats.csv,Fold=4,VERIFIED_ACCURATE
+T4_Policy_Behaviour,HPatches L1 Fold 4,ALIKED_pct,100.00,results/phase3/level1_selection_stats.csv,Fold=4,VERIFIED_ACCURATE
+T4_Policy_Behaviour,HPatches L1 Fold 4,SIFT_count,0,results/phase3/level1_selection_stats.csv,Fold=4,VERIFIED_ACCURATE
+T4_Policy_Behaviour,HPatches L1 Fold 4,SIFT_pct,0.00,results/phase3/level1_selection_stats.csv,Fold=4,VERIFIED_ACCURATE
+T4_Policy_Behaviour,HPatches L1 Fold 4,entropy,0.000,results/phase3/level1_selection_stats.csv,Fold=4,VERIFIED_ACCURATE
+T4_Policy_Behaviour,HPatches L1 Fold 4,pct_stopped_step_1,92.50,results/phase3/level2_action_stats.csv,Fold=4,VERIFIED_ACCURATE
+T4_Policy_Behaviour,HPatches L1 Fold 4,mean_steps,1.07,results/phase3/level2_action_stats.csv,Fold=4,VERIFIED_ACCURATE
+T4_Policy_Behaviour,HPatches L1 Fold Pooled,total_pairs,580,results/phase3/level1_selection_stats.csv,Fold=Pooled,VERIFIED_ACCURATE
+T4_Policy_Behaviour,HPatches L1 Fold Pooled,ALIKED_count,550,results/phase3/level1_selection_stats.csv,Fold=Pooled,VERIFIED_ACCURATE
+T4_Policy_Behaviour,HPatches L1 Fold Pooled,ALIKED_pct,94.83,results/phase3/level1_selection_stats.csv,Fold=Pooled,VERIFIED_ACCURATE
+T4_Policy_Behaviour,HPatches L1 Fold Pooled,SIFT_count,29,results/phase3/level1_selection_stats.csv,Fold=Pooled,VERIFIED_ACCURATE
+T4_Policy_Behaviour,HPatches L1 Fold Pooled,SIFT_pct,5.00,results/phase3/level1_selection_stats.csv,Fold=Pooled,VERIFIED_ACCURATE
+T4_Policy_Behaviour,HPatches L1 Fold Pooled,entropy,0.305,results/phase3/level1_selection_stats.csv,Fold=Pooled,VERIFIED_ACCURATE
+T4_Policy_Behaviour,HPatches L1 Fold Pooled,pct_stopped_step_1,89.48,results/phase3/level2_action_stats.csv,Fold=Pooled,VERIFIED_ACCURATE
+T4_Policy_Behaviour,HPatches L1 Fold Pooled,mean_steps,1.12,results/phase3/level2_action_stats.csv,Fold=Pooled,VERIFIED_ACCURATE
 T4_Policy_Behaviour,MegaDepth Fold 0,pct_stopped_step_1,67.80,results/phase5b/a4_stage3_fixed_summary.csv,scope=Fold 0,VERIFIED_ACCURATE
 T4_Policy_Behaviour,MegaDepth Fold 0,mean_steps,1.567,results/phase5b/a4_stage3_fixed_summary.csv,scope=Fold 0,VERIFIED_ACCURATE
 T4_Policy_Behaviour,MegaDepth Fold 0,first_act0_plus500,2.47,results/phase5b/a4_stage3_fixed_summary.csv,scope=Fold 0,VERIFIED_ACCURATE
@@ -368,3 +633,18 @@ T4_Policy_Behaviour,MegaDepth Pooled (All 5 Folds),first_act0_plus500,8.48,resul
 T4_Policy_Behaviour,MegaDepth Pooled (All 5 Folds),first_act1_plus1000,11.05,results/phase5b/a4_stage3_fixed_summary.csv,scope=Pooled (All 5 Folds),VERIFIED_ACCURATE
 T4_Policy_Behaviour,MegaDepth Pooled (All 5 Folds),first_act3_STOP,80.47,results/phase5b/a4_stage3_fixed_summary.csv,scope=Pooled (All 5 Folds),VERIFIED_ACCURATE
 T4_Policy_Behaviour,MegaDepth Pooled (All 5 Folds),preset_distribution,"{'ALIKED': 7008, 'SIFT': 489, 'KAZE': 3}",results/phase5b/a4_stage3_fixed_summary.csv,scope=Pooled (All 5 Folds),VERIFIED_ACCURATE
+T5_Audit_Table,HPatches Evaluation Metric,old_leaky_value,GT homography accuracy leaked into Level 2 obs and oracle step selection (Oracle upper bound 84.83% Succ@3px),results/phase3/folds_summary_table.csv,Method=Oracle Preset Selection,VERIFIED_ACCURATE
+T5_Audit_Table,HPatches Evaluation Metric,honest_value,"Frozen label-free proxy (72.41% Succ@3px vs. ALIKED-500 72.59%, 641.74 Cum. KP)",results/phase3/folds_summary_table.csv,Method=Full AFM-RL (Strict STOP),VERIFIED_ACCURATE
+T5_Audit_Table,HPatches Evaluation Metric,root_cause_reason,Oracle step selection at test time leaked ground-truth homography accuracy into rollout decisions,results/phase3/primary_comparisons_P1_P5.csv,Label=P2 (ALIKED-500),VERIFIED_ACCURATE
+T5_Audit_Table,MegaDepth AFM-RL v1 Action Mapping,old_leaky_value,"Eval env permuted discrete action 3 away from STOP, forcing step truncation",results/phase5b/test_parity.py,env parity check,VERIFIED_ACCURATE
+T5_Audit_Table,MegaDepth AFM-RL v1 Action Mapping,honest_value,"Parity restored: unified level2_env constants (76.05% Succ@10, 55.16 AUC@10, 80.47% Step-1 STOP)",results/phase5b/a4_stage3_fixed_summary.csv,scope=Pooled (All 5 Folds),VERIFIED_ACCURATE
+T5_Audit_Table,MegaDepth AFM-RL v1 Action Mapping,root_cause_reason,Divergent action dictionaries and MAX_STEPS between src/level2_env.py and src/megadepth_eval_env.py,results/phase5b/test_parity.py,env parity check,VERIFIED_ACCURATE
+T5_Audit_Table,Cascade C4 Protocol Definition,old_leaky_value,2-stage GPU-only abbreviation evaluated under C4 label in preliminary GPU benchmark,results/final/RESULTS_LOCK.md,Item 3 Caveat,VERIFIED_ACCURATE
+T5_Audit_Table,Cascade C4 Protocol Definition,honest_value,"Full 3-stage protocol (ALIKED-500 -> SIFT-1000 -> ALIKED-2000) achieving 78.87% Succ@10, 57.58 AUC@10",results/phase5b/c3_sensitivity_table_all_cascades.csv,"cascade=C4,tau=0.40,scene=Pooled",VERIFIED_ACCURATE
+T5_Audit_Table,Cascade C4 Protocol Definition,root_cause_reason,Preliminary GPU script abbreviated C4 stages rather than using the pre-registered 3-stage definition,results/phase5b/c2_fold_selected_cascades_summary.csv,"fold=0,scope=Pooled (All 1500)",VERIFIED_ACCURATE
+T5_Audit_Table,MegaDepth Bootstrap Discrepancy,old_leaky_value,Preliminary bootstrap ran against stale evaluation file from invalid action-bug run,results/phase5b/a4_bootstrap_comparisons.csv,reconciled comparison,VERIFIED_ACCURATE
+T5_Audit_Table,MegaDepth Bootstrap Discrepancy,honest_value,"Recomputed from fixed run: DeltaSucc -0.08% [-0.66%, +0.50%], DeltaAUC -0.07",results/final/a1_bootstrap_comparisons_fixed.csv,comparison=AFM-RL v1 (fixed) vs ALIKED-500,VERIFIED_ACCURATE
+T5_Audit_Table,MegaDepth Bootstrap Discrepancy,root_cause_reason,Bootstrap script initially pointed to stale action-bug CSV before parity fix,results/final/a1_bootstrap_comparisons_fixed.csv,comparison=AFM-RL v1 (fixed) vs ALIKED-500,VERIFIED_ACCURATE
+T5_Audit_Table,HPatches RANSAC Reproducibility,old_leaky_value,Selection differences initially attributed to cv2.setRNGSeed global state drift,results/phase4/permutation_robustness.csv,seed determinism audit,VERIFIED_ACCURATE
+T5_Audit_Table,HPatches RANSAC Reproducibility,honest_value,Zero RNG seed drift; variance arises from input correspondence ordering in RANSAC,results/phase4b/b2_permutation_summary_table.csv,Method=Full AFM-RL v1 (Strict STOP),VERIFIED_ACCURATE
+T5_Audit_Table,HPatches RANSAC Reproducibility,root_cause_reason,OpenCV findHomography uses an internal deterministic seed; input ordering alters candidate samples,results/phase4/permutation_robustness.csv,seed determinism audit,VERIFIED_ACCURATE

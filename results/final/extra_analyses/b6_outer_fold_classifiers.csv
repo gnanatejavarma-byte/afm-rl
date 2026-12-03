@@ -1,0 +1,5 @@
+classifier,baseline,n_pairs,n_sequences,aliked_pick_pct,classifier_succ_3px_pct,baseline_succ_3px_pct,delta_succ_3px_pct,delta_succ_ci95_low,delta_succ_ci95_high,succ_ci95_excludes_0,classifier_auc_3px,baseline_auc_3px,delta_auc_3px,delta_auc_ci95_low,delta_auc_ci95_high,auc_ci95_excludes_0
+LogisticRegression,ALIKED-1000,580,116,87.59,73.1034,73.6207,-0.5172,-1.8966,0.8621,False,47.3239,47.5475,-0.2236,-1.1151,0.7482,False
+LogisticRegression,Level 1 (L1 Preset + Fixed-1000),580,116,87.59,73.1034,73.1034,0.0,-1.3793,1.5517,False,47.3239,47.3818,-0.0579,-1.1569,1.1709,False
+RandomForest,ALIKED-1000,580,116,56.38,69.6552,73.6207,-3.9655,-6.8966,-1.0345,True,45.2718,47.5475,-2.2757,-4.192,-0.4096,True
+RandomForest,Level 1 (L1 Preset + Fixed-1000),580,116,56.38,69.6552,73.1034,-3.4483,-6.3793,-0.5172,True,45.2718,47.3818,-2.11,-4.0205,-0.2352,True

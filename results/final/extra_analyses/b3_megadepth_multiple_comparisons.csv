@@ -1,0 +1,4 @@
+comparison,target_succ10_pct,baseline_succ10_pct,delta_succ10_pct,ci95_low,ci95_high,ci9833_bonf_low,ci9833_bonf_high,bonf_ci_excludes_0,p_boot_centered,p_boot_tail2,p_holm_centered,p_holm_tail2,sig_holm_centered_005,sig_holm_tail2_005
+Fold-Selected Cascade vs ALIKED-500,79.5733,76.1333,3.44,2.0879,4.8128,1.8251,5.1197,True,0.0001,0.0,0.0003,0.0,True,True
+Fold-Selected Cascade vs ALIKED-1000,79.5733,77.6667,1.9067,0.0416,3.7424,-0.3903,4.1335,False,0.044096,0.0472,0.088191,0.0944,False,False
+Fold-Selected Cascade vs SIFT-4000,79.5733,77.2,2.3733,0.0379,4.6955,-0.3965,5.1676,False,0.046295,0.0476,0.088191,0.0944,False,False

@@ -1,0 +1,48 @@
+section,item,metric,value,ci95_low,ci95_high,extra
+post_stratified,Cascade C4 (fold-selected),post_strat_mean_ms,364.86143656021665,346.72227663823077,385.8457977736518,n_stop=96;mean_stop=185.4092;n_esc=54;mean_esc=628.1732
+post_stratified,Cascade C6 (tau=0.40),post_strat_mean_ms,385.2732745920963,367.404329936293,406.1370998674704,n_stop=96;mean_stop=186.3914;n_esc=54;mean_esc=677.0942
+paired_comparison,Cascade C6 (tau=0.40) vs SIFT-4000,mean_diff_ms,-69.58525599601369,-106.59142266955071,-31.56429927487626,mean_A=363.0444;mean_B=432.6297;ratio_A_over_B=0.839157
+paired_comparison,Cascade C6 (tau=0.40) vs ALIKED-500,mean_diff_ms,194.9445573364695,154.5362077730436,236.0377870792096,mean_A=363.0444;mean_B=168.0999;ratio_A_over_B=2.159695
+paired_comparison,Cascade C6 (tau=0.40) vs ALIKED-1000,mean_diff_ms,192.15789733765027,151.8968880313138,233.29369146535947,mean_A=363.0444;mean_B=170.8865;ratio_A_over_B=2.124476
+paired_comparison,Cascade C6 (tau=0.40) vs Always-Both,mean_diff_ms,-264.2123079944092,-297.2087340966488,-231.0992157989337,mean_A=363.0444;mean_B=627.2567;ratio_A_over_B=0.578781
+paired_comparison,AFM-RL v1 vs ALIKED-500,mean_diff_ms,123.95185266543801,102.6622713081694,152.18801328237168,mean_A=292.0517;mean_B=168.0999;ratio_A_over_B=1.737370
+stage_breakdown,SIFT-4000,extraction,305.62470133571577,70.64348703869298,432.62969333368045,share_pct=70.6435;total_mean_ms=432.6297
+stage_breakdown,SIFT-4000,matching,39.461623325478286,9.121339550552337,432.62969333368045,share_pct=9.1213;total_mean_ms=432.6297
+stage_breakdown,SIFT-4000,ransac_pose,87.53182465986659,20.232505075039928,432.62969333368045,share_pct=20.2325;total_mean_ms=432.6297
+stage_breakdown,SIFT-4000,stats,0.0,0.0,432.62969333368045,share_pct=0.0000;total_mean_ms=432.6297
+stage_breakdown,SIFT-4000,policy,0.0,0.0,432.62969333368045,share_pct=0.0000;total_mean_ms=432.6297
+stage_breakdown,ALIKED-500,extraction,153.31178065389395,91.20279006314699,168.09988000119725,share_pct=91.2028;total_mean_ms=168.0999
+stage_breakdown,ALIKED-500,matching,1.125935335488369,0.6698013915776441,168.09988000119725,share_pct=0.6698;total_mean_ms=168.0999
+stage_breakdown,ALIKED-500,ransac_pose,13.61507732886821,8.099397411093475,168.09988000119725,share_pct=8.0994;total_mean_ms=168.0999
+stage_breakdown,ALIKED-500,stats,0.0,0.0,168.09988000119725,share_pct=0.0000;total_mean_ms=168.0999
+stage_breakdown,ALIKED-500,policy,0.0,0.0,168.09988000119725,share_pct=0.0000;total_mean_ms=168.0999
+stage_breakdown,ALIKED-1000,extraction,151.6897053294815,88.76632725401713,170.88654000001648,share_pct=88.7663;total_mean_ms=170.8865
+stage_breakdown,ALIKED-1000,matching,2.93215998991703,1.7158519272007893,170.88654000001648,share_pct=1.7159;total_mean_ms=170.8865
+stage_breakdown,ALIKED-1000,ransac_pose,16.22158133580039,9.49260330029435,170.88654000001648,share_pct=9.4926;total_mean_ms=170.8865
+stage_breakdown,ALIKED-1000,stats,0.0,0.0,170.88654000001648,share_pct=0.0000;total_mean_ms=170.8865
+stage_breakdown,ALIKED-1000,policy,0.0,0.0,170.88654000001648,share_pct=0.0000;total_mean_ms=170.8865
+stage_breakdown,AFM-RL v1,extraction,157.14286933653057,53.806518421139636,292.05173266663525,share_pct=53.8065;total_mean_ms=292.0517
+stage_breakdown,AFM-RL v1,matching,2.563750666255752,0.8778412792990224,292.05173266663525,share_pct=0.8778;total_mean_ms=292.0517
+stage_breakdown,AFM-RL v1,ransac_pose,49.46840399488186,16.938233354481742,292.05173266663525,share_pct=16.9382;total_mean_ms=292.0517
+stage_breakdown,AFM-RL v1,stats,79.8490546651495,27.340722801427045,292.05173266663525,share_pct=27.3407;total_mean_ms=292.0517
+stage_breakdown,AFM-RL v1,policy,2.844134666956961,0.9738461884776493,292.05173266663525,share_pct=0.9738;total_mean_ms=292.0517
+stage_breakdown,Cascade C4 (fold-selected),extraction,258.8272313307971,75.06498276867445,344.80422399938107,share_pct=75.0650;total_mean_ms=344.8042
+stage_breakdown,Cascade C4 (fold-selected),matching,4.88239866681397,1.415991547372324,344.80422399938107,share_pct=1.4160;total_mean_ms=344.8042
+stage_breakdown,Cascade C4 (fold-selected),ransac_pose,81.03028866074358,23.500375871523264,344.80422399938107,share_pct=23.5004;total_mean_ms=344.8042
+stage_breakdown,Cascade C4 (fold-selected),stats,0.0,0.0,344.80422399938107,share_pct=0.0000;total_mean_ms=344.8042
+stage_breakdown,Cascade C4 (fold-selected),policy,0.0,0.0,344.80422399938107,share_pct=0.0000;total_mean_ms=344.8042
+stage_breakdown,Cascade C6 (tau=0.40),extraction,258.7097033268462,71.26116715189356,363.04443733766675,share_pct=71.2612;total_mean_ms=363.0444
+stage_breakdown,Cascade C6 (tau=0.40),matching,15.131777331698686,4.168023463646864,363.04443733766675,share_pct=4.1680;total_mean_ms=363.0444
+stage_breakdown,Cascade C6 (tau=0.40),ransac_pose,89.1319993425471,24.551264301467768,363.04443733766675,share_pct=24.5513;total_mean_ms=363.0444
+stage_breakdown,Cascade C6 (tau=0.40),stats,0.0,0.0,363.04443733766675,share_pct=0.0000;total_mean_ms=363.0444
+stage_breakdown,Cascade C6 (tau=0.40),policy,0.0,0.0,363.04443733766675,share_pct=0.0000;total_mean_ms=363.0444
+stage_breakdown,Always-Both,extraction,453.5105499896842,72.30062544000086,627.2567453320759,share_pct=72.3006;total_mean_ms=627.2567
+stage_breakdown,Always-Both,matching,40.44971466995776,6.448669539383475,627.2567453320759,share_pct=6.4487;total_mean_ms=627.2567
+stage_breakdown,Always-Both,ransac_pose,133.20988733321428,21.236899933645457,627.2567453320759,share_pct=21.2369;total_mean_ms=627.2567
+stage_breakdown,Always-Both,stats,0.0,0.0,627.2567453320759,share_pct=0.0000;total_mean_ms=627.2567
+stage_breakdown,Always-Both,policy,0.0,0.0,627.2567453320759,share_pct=0.0000;total_mean_ms=627.2567
+afm_rl_v1_per_fold,Fold 0,step1_stop_rate_pct,73.33333333333333,22.0,30.0,"mean_steps=1.4667;mean_ms=411.8060;presets={'ALIKED': 21, 'SIFT': 9}"
+afm_rl_v1_per_fold,Fold 1,step1_stop_rate_pct,83.33333333333334,25.0,30.0,mean_steps=1.2000;mean_ms=241.9858;presets={'ALIKED': 30}
+afm_rl_v1_per_fold,Fold 2,step1_stop_rate_pct,86.66666666666667,26.0,30.0,mean_steps=1.1333;mean_ms=273.2391;presets={'ALIKED': 30}
+afm_rl_v1_per_fold,Fold 3,step1_stop_rate_pct,66.66666666666666,20.0,30.0,mean_steps=1.3333;mean_ms=269.4530;presets={'ALIKED': 30}
+afm_rl_v1_per_fold,Fold 4,step1_stop_rate_pct,96.66666666666667,29.0,30.0,mean_steps=1.0333;mean_ms=263.7748;presets={'ALIKED': 30}

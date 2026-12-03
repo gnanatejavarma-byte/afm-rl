@@ -1,0 +1,9 @@
+grid_cell,run_status,config,lam,step_penalty,n_seeds,auc_definition,Succ@3px mean±std,AUC@3px mean±std,Cum_KP corrected,Step1_STOP %,delta vs ALIKED-500 with CI,source
+"lam=0.0, c_step=0.0",run (1 seed),lam0_step0,0.0,0.0,1,pooled_folds_0_1_n230,75.22 (1 seed),52.32 (1 seed),28098.39,0.00,"-3.04 [-7.39, +1.74]",pooled_fold01_bootstrap_vs_aliked.csv + test_pairs_corrected.csv (pooled n=230)
+"lam=0.0, c_step=0.01",run (1 seed),lam0_step0.01,0.0,0.01,1,pooled_folds_0_1_n230,75.65 (1 seed),52.11 (1 seed),2800.15,19.13,"-2.61 [-6.96, +1.74]",pooled_fold01_bootstrap_vs_aliked.csv + test_pairs_corrected.csv (pooled n=230)
+"lam=0.05, c_step=0.0",not run,lam0.05_step0,0.05,0.0,0,pooled_folds_0_1_n230,not run,not run,not run,not run,not run,grid cell not run
+"lam=0.05, c_step=0.01",run (1 seed),lam0.05_step0.01,0.05,0.01,1,pooled_folds_0_1_n230,76.52 (1 seed),50.65 (1 seed),991.02,73.91,"-1.74 [-4.35, +0.43]",pooled_fold01_bootstrap_vs_aliked.csv + test_pairs_corrected.csv (pooled n=230)
+"lam=0.1, c_step=0.0",run (1 seed),lam0.1_step0,0.1,0.0,1,pooled_folds_0_1_n230,77.83 (1 seed),51.97 (1 seed),3732.56,50.00,"-0.43 [-4.35, +3.48]",pooled_fold01_bootstrap_vs_aliked.csv + test_pairs_corrected.csv (pooled n=230)
+"lam=0.1, c_step=0.0",run (3 seeds),lam0.1_step0 (3 seeds),0.1,0.0,3,pooled_folds_0_1_n230,77.83 ± 1.30,51.80 ± 0.15,10753.06 ± 13272.03,36.96 ± 22.22,"-0.43 [-3.04, +2.17]",results/sweep_seeds/seed_summary.txt
+"lam=0.1, c_step=0.01",run (1 seed),lam0.1_step0.01_baseline,0.1,0.01,1,pooled_folds_0_1_n230,77.83 (1 seed),50.63 (1 seed),737.90,84.78,"-0.43 [-1.75, +0.87]",pooled_fold01_bootstrap_vs_aliked.csv + test_pairs_corrected.csv (pooled n=230)
+"lam=0.1, c_step=0.01",run (3 seeds),lam0.1_step0.01 (3 seeds),0.1,0.01,3,pooled_folds_0_1_n230,77.83 ± 0.43,50.57 ± 0.12,823.12 ± 348.08,79.57 ± 20.50,"-0.43 [-2.03, +1.16]",results/sweep_seeds/seed_summary.txt
