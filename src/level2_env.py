@@ -48,12 +48,13 @@ def build_level2_obs(pair_stats, preset_idx, n_presets, n_kp, effective_kp,
 class Level2Env(gym.Env):
     metadata = {"render_modes": []}
 
-    def __init__(self, split="train", lam=DEFAULT_LAMBDA, seed=None, eval_mode=False, obs_mode="gt", split_file=None):
+    def __init__(self, split="train", lam=DEFAULT_LAMBDA, step_penalty=STEP_PENALTY, seed=None, eval_mode=False, obs_mode="gt", split_file=None):
         super().__init__()
         self.split = split
         self.split_file = split_file
         self.pairs = list_pairs(load_split(split_file)[split])
         self.lam = lam
+        self.step_penalty = step_penalty
         self.rng = random.Random(seed)
         self.eval_mode = eval_mode
         if obs_mode not in ("gt", "proxy"):
@@ -288,10 +289,10 @@ class Level2Env(gym.Env):
 
         # Reward stays on the RAW step-to-step delta -- NOT best-to-best.
         if self.eval_mode:
-            reward = self.delta_utility - STEP_PENALTY
+            reward = self.delta_utility - self.step_penalty
         else:
             delta_gt_u = self.gt_utility - self.prev_gt_utility
-            reward = delta_gt_u - STEP_PENALTY
+            reward = delta_gt_u - self.step_penalty
 
         self.prev_utility = self.utility
         self.prev_acc = self.last_acc

@@ -1,0 +1,13 @@
+method,scene,threshold,escalation %,Succ@10deg,AUC@10deg,Cum_KP
+Anti-Cascade (fixed P_epi>=0.40),0015,P_epi >= 0.40,58.83 (353/600),81.0,61.94,2853.33
+Anti-Cascade (fixed P_epi>=0.40),0022,P_epi >= 0.40,59.89 (539/900),73.56,51.71,2768.77
+Anti-Cascade (fixed P_epi>=0.40),Overall,P_epi >= 0.40,59.47 (892/1500),76.53,55.77,2802.6
+"Cascade C6 (ref, P_epi<0.40)",0015,P_epi < 0.40,41.17 (247/600),85.83,65.72,2143.96
+"Cascade C6 (ref, P_epi<0.40)",0022,P_epi < 0.40,40.11 (361/900),79.67,56.14,1926.51
+"Cascade C6 (ref, P_epi<0.40)",Overall,P_epi < 0.40,40.53 (608/1500),82.13,59.94,2013.49
+Inlier-Only (Cross-Scene),0015,64.00 (from 0022),43.17 (259/600),85.83,65.85,2223.96
+Inlier-Only (Cross-Scene),0022,58.18 (from 0015),38.00 (342/900),79.56,55.92,1851.65
+Inlier-Only (Cross-Scene),Overall,64.00/58.18 (cross),40.07 (601/1500),82.07,59.86,2000.57
+Inlier-Only (Fixed 125),0015,125 (fixed),73.33 (440/600),85.67,65.96,3430.62
+Inlier-Only (Fixed 125),0022,125 (fixed),69.56 (626/900),80.11,56.61,3013.72
+Inlier-Only (Fixed 125),Overall,125 (fixed),71.07 (1066/1500),82.33,60.32,3180.48

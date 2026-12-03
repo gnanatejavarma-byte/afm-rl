@@ -101,7 +101,8 @@ def run_benchmark_fold(args):
                 actions.append(int(act))
                 obs, reward, term, trunc, step_info = l2_env.step(int(act))
                 steps += 1
-                cum_kp += l2_env.effective_kp
+                if int(act) != 3:
+                    cum_kp += l2_env.effective_kp
                 if term or trunc:
                     break
 

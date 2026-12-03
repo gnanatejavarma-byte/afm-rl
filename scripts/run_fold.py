@@ -34,6 +34,9 @@ def parse_args():
     parser.add_argument("--l1-eval-freq", type=int, default=2_000, help="Evaluation frequency for Level 1")
     parser.add_argument("--skip-l2", action="store_true", default=False, help="Explicitly skip Level 2")
     parser.add_argument("--skip-l1", action="store_true", default=False, help="Explicitly skip Level 1")
+    parser.add_argument("--lam", type=float, default=0.1, help="Keypoint cost penalty weight lambda (default: 0.1)")
+    parser.add_argument("--step-penalty", type=float, default=0.01, help="Per-step penalty c_step (default: 0.01)")
+    parser.add_argument("--log-dir", type=str, default=None, help="Directory for fold L1/L2 logs (defaults to out-dir if --out-dir is set, else results/phase2c)")
     return parser.parse_args()
 
 def assert_and_print_splits(split_file):
@@ -87,8 +90,17 @@ class Tee:
     def close(self):
         self.file.close()
 
+def _resolve_log_dir(args):
+    if args.log_dir:
+        return args.log_dir
+    if args.out_dir:
+        return args.out_dir
+    return os.path.join(ROOT, "results", "phase2c")
+
 def run_level2(args, out_dir, split_file, seed):
-    log_file = os.path.join(ROOT, "results", "phase2c", f"fold{args.fold}_l2.log")
+    log_dir = _resolve_log_dir(args)
+    os.makedirs(log_dir, exist_ok=True)
+    log_file = os.path.join(log_dir, f"fold{args.fold}_l2.log")
     tee = Tee(log_file, sys.stdout)
     orig_stdout = sys.stdout
     sys.stdout = tee
@@ -110,6 +122,8 @@ def _run_level2_impl(args, out_dir, split_file, seed):
     print(f"STARTING STAGE 1: Level 2 Training for Fold {args.fold}")
     print(f"  Obs Mode:        {args.obs_mode}")
     print(f"  Seed:            {seed}")
+    print(f"  Lambda:          {args.lam}")
+    print(f"  Step Penalty:    {args.step_penalty}")
     print(f"  Total Timesteps: {args.l2_timesteps}")
     print(f"  Output Dir:      {out_dir}")
     print("=" * 70)
@@ -124,8 +138,8 @@ def _run_level2_impl(args, out_dir, split_file, seed):
     os.makedirs(log_dir, exist_ok=True)
     os.makedirs(eval_log_dir, exist_ok=True)
 
-    train_env = Monitor(Level2Env(split="train", seed=seed, obs_mode=args.obs_mode, eval_mode=False, split_file=split_file))
-    eval_env = Monitor(Level2Env(split="val", seed=seed + 1, obs_mode=args.obs_mode, eval_mode=False, split_file=split_file))
+    train_env = Monitor(Level2Env(split="train", lam=args.lam, step_penalty=args.step_penalty, seed=seed, obs_mode=args.obs_mode, eval_mode=False, split_file=split_file))
+    eval_env = Monitor(Level2Env(split="val", lam=args.lam, step_penalty=args.step_penalty, seed=seed + 1, obs_mode=args.obs_mode, eval_mode=False, split_file=split_file))
 
     # Identical PPO hyperparameters as Seed 0
     model = PPO(
@@ -171,7 +185,9 @@ def _run_level2_impl(args, out_dir, split_file, seed):
     return l2_best
 
 def run_level1(args, out_dir, split_file, seed, l2_best_path):
-    log_file = os.path.join(ROOT, "results", "phase2c", f"fold{args.fold}_l1.log")
+    log_dir = _resolve_log_dir(args)
+    os.makedirs(log_dir, exist_ok=True)
+    log_file = os.path.join(log_dir, f"fold{args.fold}_l1.log")
     tee = Tee(log_file, sys.stdout)
     orig_stdout = sys.stdout
     sys.stdout = tee
@@ -193,6 +209,8 @@ def _run_level1_impl(args, out_dir, split_file, seed, l2_best_path):
     print(f"STARTING STAGE 2: Level 1 Training for Fold {args.fold}")
     print(f"  Obs Mode:        {args.obs_mode}")
     print(f"  Seed:            {seed}")
+    print(f"  Lambda:          {args.lam}")
+    print(f"  Step Penalty:    {args.step_penalty}")
     print(f"  Total Timesteps: {args.l1_timesteps}")
     print(f"  Frozen L2 Model: {l2_best_path}")
     print(f"  Output Dir:      {out_dir}")
@@ -208,8 +226,8 @@ def _run_level1_impl(args, out_dir, split_file, seed, l2_best_path):
     os.makedirs(log_dir, exist_ok=True)
     os.makedirs(eval_log_dir, exist_ok=True)
 
-    train_env = Monitor(Level1Env(split="train", seed=seed, l2_model_path=l2_best_path, obs_mode=args.obs_mode, split_file=split_file))
-    eval_env = Monitor(Level1Env(split="val", seed=seed + 100, l2_model_path=l2_best_path, obs_mode=args.obs_mode, split_file=split_file))
+    train_env = Monitor(Level1Env(split="train", lam=args.lam, step_penalty=args.step_penalty, seed=seed, l2_model_path=l2_best_path, obs_mode=args.obs_mode, split_file=split_file))
+    eval_env = Monitor(Level1Env(split="val", lam=args.lam, step_penalty=args.step_penalty, seed=seed + 100, l2_model_path=l2_best_path, obs_mode=args.obs_mode, split_file=split_file))
 
     # Identical PPO hyperparameters as Seed 0
     model = PPO(

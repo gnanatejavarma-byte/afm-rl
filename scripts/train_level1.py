@@ -29,6 +29,10 @@ def parse_args():
                         help="Evaluation frequency in timesteps")
     parser.add_argument("--split-file", type=str, default=None,
                         help="Path to split JSON file (e.g. configs/folds/fold0.json)")
+    parser.add_argument("--lam", type=float, default=0.1,
+                        help="Keypoint cost penalty weight lambda (default: 0.1)")
+    parser.add_argument("--step-penalty", type=float, default=0.01,
+                        help="Per-step penalty c_step (default: 0.01)")
     return parser.parse_args()
 
 def main():
@@ -38,6 +42,8 @@ def main():
     print(f"Process PID:      {os.getpid()}")
     print(f"Observation Mode: {args.obs_mode}")
     print(f"Seed:             {args.seed}")
+    print(f"Lambda:           {args.lam}")
+    print(f"Step Penalty:     {args.step_penalty}")
     print(f"Total Timesteps:  {args.total_timesteps}")
     print(f"Output Directory: {args.out_dir}")
     print(f"Candidate Presets ({len(pu.PRESET_NAMES)}): {pu.PRESET_NAMES}")
@@ -72,8 +78,8 @@ def main():
     os.makedirs(log_dir, exist_ok=True)
     os.makedirs(eval_log_dir, exist_ok=True)
 
-    train_env = Monitor(Level1Env(split="train", seed=args.seed, l2_model_path=l2_path, obs_mode=args.obs_mode, split_file=args.split_file))
-    eval_env = Monitor(Level1Env(split="val", seed=args.seed + 100, l2_model_path=l2_path, obs_mode=args.obs_mode, split_file=args.split_file))
+    train_env = Monitor(Level1Env(split="train", lam=args.lam, step_penalty=args.step_penalty, seed=args.seed, l2_model_path=l2_path, obs_mode=args.obs_mode, split_file=args.split_file))
+    eval_env = Monitor(Level1Env(split="val", lam=args.lam, step_penalty=args.step_penalty, seed=args.seed + 100, l2_model_path=l2_path, obs_mode=args.obs_mode, split_file=args.split_file))
 
     print("\nInitializing PPO Policy for Level 1 (Contextual Bandit)...")
     model = PPO(
