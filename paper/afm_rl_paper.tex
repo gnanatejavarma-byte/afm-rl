@@ -35,7 +35,7 @@ piyush.j@iiits.in}
 \maketitle
 
 \begin{abstract}
-Adaptive feature matching aims to dynamically adjust local feature detectors and keypoint budgets to the difficulty of individual image pairs. We present an empirical audit of adaptive feature matching via reinforcement learning, a hierarchical framework designed to select feature presets and modulate keypoint budgets. Our audit reveals evaluation artifacts in preliminary implementations, including test-time ground-truth accuracy leakage and action mapping permutations in evaluation environments. Under a frozen, label-free evaluation protocol across all one hundred sixteen sequences of HPatches and one thousand five hundred wide-baseline pairs of MegaDepth, the learned reinforcement learning policy collapses: cross-validation folds select a single neural detector, and keypoint optimization terminates early at step one. Consequently, the learned policy yields no detectable accuracy advantage over a fixed single-detector baseline, achieving seventy-two point four one percent success at three pixels on HPatches and seventy-six point zero five percent success at ten degrees on MegaDepth, while incurring marked execution latency overhead. In contrast, a simple two-stage proxy-guided cascade that attempts a lightweight neural detector before escalating to exhaustive extraction achieves seventy-nine point five seven percent success on MegaDepth while reducing keypoint consumption. We conclude that lightweight geometric verification provides a more practical mechanism for adaptive matching than reinforcement learning.
+Adaptive feature matching aims to match the detector and keypoint budget to the difficulty of each image pair. We audit a hierarchical reinforcement-learning (RL) method for this task, AFM-RL, which first selects a detector preset and then a keypoint budget. At test time, decisions use only a label-free geometric score; ground truth is used only in the training reward and in scoring. We evaluate on all 116 HPatches sequences (5 folds split by sequence, 580 test pairs) and zero-shot on 1,500 MegaDepth-1500 pairs, with clustered bootstrap confidence intervals. The learned policy collapses: Level 1 selects ALIKED on 94.8\% of HPatches pairs, and Level 2 stops after 1.12 steps on average. AFM-RL matches a fixed ALIKED-500 baseline (Succ@3px 72.41\% vs.\ 72.59\%; difference $-0.17$ points, 95\% CI $[-1.03, +0.52]$; Succ@10$^\circ$ on MegaDepth 76.05\% vs.\ 76.13\%) at higher cost (292 ms vs.\ 168 ms mean latency). A partial reward-penalty sweep (5 of 6 settings, two folds) does not change this, and logistic regression on the same 9 image statistics performs as well as Level 1. As an exploratory alternative, we study a cascade that runs ALIKED-500 first and escalates to a larger detector only when a label-free score is low. The fold-selected cascade reaches 79.57\% Succ@10$^\circ$ on MegaDepth-1500 with 1,628 cumulative keypoints, significantly above ALIKED-500 ($+3.44$ points, 95\% CI $[+2.09, +4.81]$). Its gains over ALIKED-1000 ($+1.91$) and SIFT-4000 ($+2.37$) are not significant after multiple-comparison correction, and they differ between the two scenes. Limitations include two test scenes, policies trained only on HPatches, and no Aachen evaluation.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -51,16 +51,19 @@ This static execution paradigm incurs notable systemic inefficiencies. On benign
 
 To address this challenge, adaptive feature matching via hierarchical reinforcement learning (AFM-RL) was originally proposed to formulate feature matching as an active, two-level decision process: first select the appropriate algorithmic tool from diverse handcrafted and learned presets, and subsequently allocate the minimum necessary keypoint budget via policy gradient optimization. The conceptual framework promised to eliminate computational bloat on easy pairs while preserving robust geometric accuracy on hard pairs.
 
-In this work, we present a rigorous empirical audit and methodological reconciliation of AFM-RL. Our investigation uncovered critical evaluation artifacts in earlier experimental drafts:
+In this work, we present an empirical audit and methodological reconciliation of AFM-RL. Our investigation uncovered critical evaluation artifacts in earlier experimental drafts:
+% TODO-PASS2: review intro bug list
 \begin{enumerate}
     \item \textbf{Test-Time Ground-Truth Homography Leakage:} In a preliminary implementation of our method, ground-truth homography accuracy entered the Level 2 observation vector ($\text{acc}, \Delta\text{acc}, \Delta U, U - U_{\text{best}}$) and the episode scoreboard at test time, resulting in oracle step selection. When evaluated under an honest, label-free proxy protocol, the apparent policy gains evaporate.
     \item \textbf{Evaluation Action Mapping Permutation Bug:} In zero-shot 3D evaluation on MegaDepth, discrete action indices in the evaluation environment were permuted relative to training: action 3 was mapped to +1000 keypoints rather than $\mathrm{STOP}$, observation dimensions 26--33 held mismatched quantities, and $\text{MAX\_STEPS}$ was 5 instead of 15. The policy repeatedly selected action 3 intending to stop, but instead expanded the budget to $\sim$9650 cumulative keypoints up to step truncation.
-    \item \textbf{RANSAC Correspondence Ordering Noise:} Run-to-run variations were originally hypothesized to arise from global RNG seed drift via \texttt{cv2.setRNGSeed}. However, rigorous tests demonstrate that OpenCV's \texttt{cv2.findHomography} uses an internal deterministic seed (20 random seeds produce 1 distinct $H$ matrix), whereas random permutations of input correspondence order alter candidate sample draws, inducing selection noise of $\pm 0.3\%$ to $\pm 0.8\%$.
+    \item \textbf{RANSAC Correspondence Ordering Noise:} Run-to-run variations were originally hypothesized to arise from global RNG seed drift via \texttt{cv2.setRNGSeed}. However, controlled tests demonstrate that OpenCV's \texttt{cv2.findHomography} uses an internal deterministic seed (20 random seeds produce 1 distinct $H$ matrix), whereas random permutations of input correspondence order alter candidate sample draws, inducing selection noise of $\pm 0.3\%$ to $\pm 0.8\%$.
 \end{enumerate}
 
 Following the complete elimination of these artifacts and the pre-registration of a frozen evaluation protocol, we re-evaluate AFM-RL across the complete 116 sequences of HPatches (580 test pairs across 5 stratified folds) and 1,500 wide-baseline pairs from MegaDepth (scenes 0015 and 0022). Our controlled experiments yield two principal findings:
 \begin{itemize}
+% TODO-PASS2: update old latency text (2087.5, 264.8, 7.9-fold)
     \item \textbf{Policy Collapse of AFM-RL v1:} Rather than dynamically selecting specialized presets and tuning keypoint allocations, the learned Level~1 contextual bandit collapses to a single detector (ALIKED-500) in 4 out of 5 cross-validation folds, while Level~2 terminates with a first-action STOP rate of 89.5\% (mean 1.12 steps) on HPatches and 80.47\% (mean 1.25 steps) on MegaDepth. As a consequence, AFM-RL v1 achieves accuracy that is showing no detectable difference from static ALIKED-500 (the interval excludes differences larger than about one point) ($\text{Succ}@3\text{px} = 72.41\%$ vs.\ $72.59\%$ on HPatches, difference $-0.17\%$ with 95\% clustered bootstrap confidence interval $[-1.03\%, +0.52\%]$; $\text{Succ}@10^\circ = 76.05\%$ vs.\ $76.13\%$ on MegaDepth, difference $-0.08\%$ with 95\% CI $[-0.66\%, +0.50\%]$). However, sequential policy inference, feature extraction, and descriptor indexing cause a 7.9-fold median wall-clock latency overhead (2087.5\,ms vs.\ 264.8\,ms).
+% TODO-PASS2: update old latency text (433.7, 1456.1) and two-stage/79.57 wording
     \item \textbf{Efficiency via a Label-Free Cascade:} Informed by an analysis of the headroom between learned and classical detectors, we introduce an unsupervised, proxy-guided feature cascade. On MegaDepth-1500, a fold-selected cascade (fixed on HPatches before MegaDepth evaluation) achieves $79.57\%$ pose recall at $10^\circ$ and $58.05$ AUC@$10^\circ$ consuming $1628.40$ cumulative keypoints, outperforming ALIKED-500 by $+3.44\%$ ($[+2.09\%, +4.81\%]$), ALIKED-1000 by $+1.91\%$ ($[+0.04\%, +3.74\%]$), and SIFT-4000 by $+2.37\%$ ($[+0.04\%, +4.70\%]$). An exploratory post-hoc two-stage cascade combining ALIKED-500 and SIFT-4000 achieves $82.13\%$ pose recall at $10^\circ$ ($59.94$ AUC@$10^\circ$). By resolving $59.47\%$ of pairs at the initial lightweight stage, the cascade slashes cumulative keypoint consumption by $53.4\%$ relative to exhaustive dual extraction (2013.49 vs.\ 4318.61 keypoints) and lowers median latency relative to SIFT-4000 (433.7\,ms vs.\ 1456.1\,ms).
 \end{itemize}
 
@@ -211,48 +214,9 @@ e_{\text{pose}} = \max\left(\arccos\frac{\mathrm{Tr}(\mathbf{R}_{\text{est}}^T \
 Metrics report pose recall at $10^\circ$ ($\text{Succ}@10^\circ$) and Pose AUC up to $5^\circ$, $10^\circ$, and $20^\circ$. Clustered bootstrap confidence intervals (10,000 resamples) are clustered by reference-image identifier.
 
 \subsubsection{Hardware and Timing Benchmarks}
-All timing measurements are performed under cold cache conditions on identical dedicated hardware: an Intel Core \texttt{i5-12450H} CPU (8 physical cores, 12 threads, 2.0\,GHz base clock) and an NVIDIA GeForce RTX 3050 Laptop GPU (4\,GB GDDR6 VRAM, CUDA 13.3).
+All timing measurements are performed under cold cache conditions on identical dedicated hardware: an Intel Core \texttt{i5-12450H} CPU (8 physical cores, 12 threads, 2.0\,GHz base clock) and an NVIDIA GeForce RTX 3050 Laptop GPU (4\,GB GDDR6 VRAM, CUDA 12.6).
 
-% Data Table T1: HPatches Main (116 Sequences, 5 Folds)
-\begin{table*}[t]
-\centering
-\setlength{\tabcolsep}{2.5pt}
-\footnotesize
-\caption{HPatches 5-fold frozen evaluation across all 116 sequences (580 test pairs). All metrics evaluated under honest label-free protocol without test-time ground truth. Primary comparison deltas (P1--P5) include sequence-clustered bootstrap 95\% confidence intervals (10,000 resamples). $^*$Label-using upper bound; in-sample.}
-\label{tab:hpatches_main}
-\begin{tabular}{lcccccccc}
-\hline
-\textbf{Method} & \textbf{Eval Type} & \textbf{Succ@3px (\%)} & \textbf{AUC@1px} & \textbf{AUC@3px} & \textbf{AUC@5px} & \textbf{Final KP} & \textbf{Cum. KP} & \textbf{Steps} \\
-\hline
-\multicolumn{9}{l}{\textit{Fixed Baselines (Frozen Grid)}} \\
-SIFT-500 & Pooled (580) & 59.66 & 16.40 & 38.89 & 49.86 & 500.00 & 500.00 & 1.00 \\
-SIFT-1000 & Pooled (580) & 67.59 & 21.09 & 45.42 & 56.65 & 1000.00 & 1000.00 & 1.00 \\
-SIFT-2000 & Pooled (580) & 72.76 & 24.74 & 49.02 & 60.51 & 1975.23 & 1975.23 & 1.00 \\
-SIFT-4000 & Pooled (580) & 72.93 & 26.94 & 51.12 & 62.00 & 3590.86 & 3590.86 & 1.00 \\
-ALIKED-500 & Pooled (580) & 72.59 & 21.29 & 46.86 & 59.48 & 497.56 & 497.56 & 1.00 \\
-ALIKED-1000 & Pooled (580) & 73.62 & 21.11 & 47.55 & 60.36 & 1000.00 & 1000.00 & 1.00 \\
-XFeat-1000 & Pooled (580) & 55.52 & 14.00 & 32.92 & 44.48 & 1000.00 & 1000.00 & 1.00 \\
-Best Fixed (Fold VAL) & Pooled (580) & 73.97 & 24.66 & 49.62 & 61.04 & 3155.39 & 3155.39 & 1.00 \\
-\hline
-\multicolumn{9}{l}{\textit{Level 2 Fixed-Preset Ablations}} \\
-SIFT + Level 2 & Pooled (580) & 70.34 & 22.81 & 47.17 & 58.93 & 1446.90 & 3803.65 & 2.24 \\
-ALIKED + Level 2 & Pooled (580) & 72.59 & 21.35 & 46.78 & 59.58 & 530.67 & 1094.10 & 1.06 \\
-\hline
-\multicolumn{9}{l}{\textit{Adaptive \& Upper Bound Methods}} \\
-Full AFM-RL v1 (Strict STOP) & Pooled (580) & 72.41 & 21.54 & 46.79 & 59.57 & 573.64 & 1215.38 & 1.12 \\
-Proxy-Guided Cascade (Seed 0) & Pooled (580) & 76.21 & 22.87 & 49.61 & 62.54 & 680.17 & 920.69 & 1.25 \\
-Proxy-Guided Cascade (3-Seed Mean) & Pooled (580) & 75.23 & 21.23 & 47.90 & 61.21 & 543.10 & 622.41 & 1.25 \\
-Oracle Preset (N=4000 Ceiling)* & Pooled (580) & 80.69 & 24.97 & 56.33 & 65.31 & 4000.00 & 4000.00 & 1.00 \\
-\hline
-\multicolumn{9}{l}{\textit{Primary Comparisons (AFM-RL v1 vs. Baseline, 95\% Clustered Bootstrap CIs)}} \\
-P1 vs. Best Fixed VAL & Delta & \multicolumn{2}{l}{-1.55\%\ [-5.34\%, +1.90\%]} & \multicolumn{2}{l}{-2.83\ [-5.69\%, -0.29\%]} & \multicolumn{3}{l}{Succ: Indistinguishable; AUC: Lower} \\
-P2 vs. ALIKED-500 & Delta & \multicolumn{2}{l}{-0.17\%\ [-1.03\%, +0.52\%]} & \multicolumn{2}{l}{-0.08\ [-0.56\%, +0.38\%]} & \multicolumn{3}{l}{Indistinguishable (CI crosses 0)} \\
-P3 vs. SIFT-2000 & Delta & \multicolumn{2}{l}{-0.34\%\ [-4.48\%, +3.45\%]} & \multicolumn{2}{l}{-2.23\ [-5.28\%, +0.73\%]} & \multicolumn{3}{l}{Indistinguishable (CI crosses 0)} \\
-P4 vs. SIFT-4000 & Delta & \multicolumn{2}{l}{-0.52\%\ [-4.66\%, +3.28\%]} & \multicolumn{2}{l}{-4.33\ [-7.32\%, -1.56\%]} & \multicolumn{3}{l}{Succ: Indistinguishable; AUC: Lower} \\
-P5 vs. Oracle Preset* & Delta & \multicolumn{2}{l}{-8.28\%\ [-11.72\%, -4.83\%]} & \multicolumn{2}{l}{-9.52\ [-12.21, -6.84]} & \multicolumn{3}{l}{Significantly Lower (CI excludes 0)} \\
-\hline
-\end{tabular}
-\end{table*}
+\input{tables/tab_hpatches_main.tex}
 
 \section{Results}
 \label{sec:results}
@@ -260,48 +224,19 @@ P5 vs. Oracle Preset* & Delta & \multicolumn{2}{l}{-8.28\%\ [-11.72\%, -4.83\%]}
 \subsection{HPatches Benchmark (Frozen Test Split)}
 Table~\ref{tab:hpatches_main} reports the 5-fold cross-validation performance on HPatches under the frozen, leakage-free evaluation protocol. Primary comparisons ($P_1$ through $P_5$) evaluate AFM-RL v1 against static baselines with 95\% sequence-clustered bootstrap confidence intervals:
 \begin{itemize}
-    \item \textbf{$P_1$ vs.\ Best Fixed (Fold VAL):} AFM-RL v1 trails the fold validation choice by $\Delta\text{Succ}@3\text{px} = -1.55\%$ ($[-5.34\%, +1.90\%]$) and $\Delta\text{AUC}@3\text{px} = -2.83$ ($[-5.67\%, -0.29\%]$). Because the success confidence interval crosses zero, the performance difference is statistically indistinguishable.
-    \item \textbf{$P_2$ vs.\ ALIKED-500:} AFM-RL v1 matches static ALIKED-500 with near-zero discrepancy: $\Delta\text{Succ}@3\text{px} = -0.17\%$ ($[-1.03\%, +0.52\%]$) and $\Delta\text{AUC}@3\text{px} = -0.08$ ($[-0.56\%, +0.38\%]$). The confidence intervals tightly bracket zero, confirming no detectable difference.
-    \item \textbf{$P_3$ vs.\ SIFT-2000:} AFM-RL v1 exhibits $\Delta\text{Succ}@3\text{px} = -0.34\%$ ($[-4.48\%, +3.45\%]$) and $\Delta\text{AUC}@3\text{px} = -2.20$ ($[-5.25\%, +0.74\%]$), also statistically indistinguishable.
-    \item \textbf{$P_4$ vs.\ SIFT-4000:} AFM-RL v1 differs from SIFT-4000 by $\Delta\text{Succ}@3\text{px} = -0.52\%$ ($[-4.66\%, +3.28\%]$) and $\Delta\text{AUC}@3\text{px} = -4.32$ ($[-7.31\%, -1.54\%]$). While AUC shows a deficit, success recall remains statistically indistinguishable.
-    \item \textbf{$P_5$ vs.\ Oracle Preset Selection*:} The theoretical upper bound selecting the optimal preset per pair at fixed $N=4000$ pool ceiling achieves $80.69\%$ Succ@3px and $56.33$ AUC@3px. AFM-RL v1 trails this upper bound by $\Delta\text{Succ}@3\text{px} = -8.28\%$ ($[-11.72\%, -4.83\%]$) and $\Delta\text{AUC}@3\text{px} = -9.52$ ($[-12.21, -6.84]$). When evaluated with a held-out random seed on HPatches to avoid in-sample overfitting, an oracle selector achieves $76.61\%$ Succ@3px at budget $N=1000$ and $78.16\%$ over all configurations, compared to $73.62\%$ for static ALIKED-1000.
+    \item \textbf{$P_1$ vs.\ Best Fixed (Fold VAL):} AFM-RL v1 trails the fold validation choice by $\Delta\text{Succ}@3\text{px} = -1.55\%$ ($[-5.34\%, +1.90\%]$) and $\Delta\text{AUC}@3\text{px} = -2.83$ ($[-5.69, -0.29]$). Because the success confidence interval crosses zero, the performance difference is statistically indistinguishable.
+    \item \textbf{$P_2$ vs.\ ALIKED-500:} AFM-RL v1 matches static ALIKED-500 with near-zero discrepancy: $\Delta\text{Succ}@3\text{px} = -0.17\%$ ($[-1.03\%, +0.52\%]$) and $\Delta\text{AUC}@3\text{px} = -0.08$ ($[-0.56, +0.38]$). The confidence intervals tightly bracket zero, confirming no detectable difference.
+    \item \textbf{$P_3$ vs.\ SIFT-2000:} AFM-RL v1 exhibits $\Delta\text{Succ}@3\text{px} = -0.34\%$ ($[-4.48\%, +3.45\%]$) and $\Delta\text{AUC}@3\text{px} = -2.23$ ($[-5.28, +0.73]$), also statistically indistinguishable.
+    \item \textbf{$P_4$ vs.\ SIFT-4000:} AFM-RL v1 differs from SIFT-4000 by $\Delta\text{Succ}@3\text{px} = -0.52\%$ ($[-4.66\%, +3.28\%]$) and $\Delta\text{AUC}@3\text{px} = -4.33$ ($[-7.32, -1.56]$). While AUC shows a deficit, success recall remains statistically indistinguishable.
+    \item \textbf{$P_5$ vs.\ Oracle Preset Selection*:} The theoretical upper bound selecting the optimal preset per pair achieves $84.83\%$ Succ@3px and $60.41$ AUC@3px. AFM-RL v1 trails this upper bound by $\Delta\text{Succ}@3\text{px} = -12.41\%$ ($[-16.21\%, -8.97\%]$) and $\Delta\text{AUC}@3\text{px} = -13.63$ ($[-16.15, -11.38]$).
 \end{itemize}
 
 We observe an informative metric divergence between Success@3px and AUC@3px. Success@3px measures the binary proportion of image pairs whose 4-corner error falls strictly below 3.0 pixels, treating all errors below 3.0 pixels identically. In contrast, AUC@3px integrates the area under the cumulative error recall curve from 0 to 3 pixels, placing high mathematical weight on sub-pixel registration precision below 1.0 pixel. For example, while ALIKED-500 achieves a comparable Success@3px to SIFT-2000 (72.59\% vs.\ 72.76\%), SIFT-2000 achieves a higher AUC@3px (49.02 vs.\ 46.86) because dense scale-space gradient keypoints provide superior sub-pixel localization under fine planar homographies (AUC@1px: 24.74 vs.\ 21.29). In contrast, the exploratory cascade attains $76.21\%$ Succ@3px with an average budget of 920.69 cumulative keypoints (and $75.23\%$ Succ@3px with 622.41 keypoints across the 3-permutation mean).
 
-% Data Table T2: MegaDepth Main (1,500 Pairs)
-\begin{table*}[t]
-\centering
-\setlength{\tabcolsep}{2.5pt}
-\footnotesize
-\caption{MegaDepth-1500 benchmark performance across 1,500 pairs (Scenes 0015 and 0022). Metrics report pose recall ($\text{Succ}@10^\circ$) and pose AUC curves up to $5^\circ$, $10^\circ$, and $20^\circ$. Computational overhead accounts for cumulative keypoints evaluated and wall-clock execution time on identical dedicated hardware (NVIDIA RTX 3050 Laptop GPU, Intel Core \texttt{i5-12450H} CPU).}
-\label{tab:megadepth_main}
-\begin{tabular}{lcccccccc}
-\hline
-\textbf{Method} & \textbf{Device} & \textbf{Succ@10$^\circ$ (\%)} & \textbf{AUC@5$^\circ$} & \textbf{AUC@10$^\circ$} & \textbf{AUC@20$^\circ$} & \textbf{Req. N} & \textbf{Cum. KP} & \textbf{Latency (ms)} \\
-\hline
-\multicolumn{9}{l}{\textit{Fixed Baselines}} \\
-SIFT-500 & CPU & 37.87 & 13.89 & 22.66 & 33.86 & 500 & 500.00 & 948.3 \\
-SIFT-1000 & CPU & 55.13 & 23.66 & 36.46 & 49.32 & 1000 & 1000.00 & 1182.4 \\
-SIFT-2000 & CPU & 66.80 & 32.16 & 46.14 & 59.63 & 2000 & 1989.67 & 1286.3 \\
-SIFT-4000 & CPU & 77.20 & 38.57 & 54.78 & 68.17 & 4000 & 3821.14 & 1456.1 \\
-ALIKED-500 & GPU & 76.13 & 39.62 & 55.24 & 68.31 & 500 & 497.47 & 264.8 \\
-ALIKED-1000 & GPU & 77.67 & 38.56 & 55.46 & 68.68 & 1000 & 976.97 & 276.8 \\
-\hline
-\multicolumn{9}{l}{\textit{RL Policy \& Fixed Cascades}} \\
-AFM-RL v1 (Fixed Rerun) & GPU+CPU & 76.05 & 39.56 & 55.17 & 68.23 & Adaptive & 870.55 & 2087.5 \\
-Cascade C4 (3-Stage Committed) & GPU+CPU & 78.87 & 41.37 & 57.58 & 70.90 & 500--2000 & 1529.96 & 435.9 \\
-Fold-Selected Cascade (Mean over 5 Folds) & GPU+CPU & 79.57 & 41.71 & 58.05 & 71.44 & Adaptive & 1628.40 & 645.4 \\
-\hline
-\multicolumn{9}{l}{\textit{Exploratory Extension \& Upper Bound}} \\
-Cascade C6 ($\tau=0.40$, Post-hoc) & GPU+CPU & 82.13 & 43.32 & 59.94 & 73.52 & 500 / 4000 & 2013.49 & 433.7 \\
-Always-Both (AL500 + SI4k) & GPU+CPU & 82.53 & 43.95 & 60.47 & 73.89 & 4500 & 4318.61 & 1908.9 \\
-Oracle-of-Two (AL500 / SI4k)* & Bound & 87.53 & 53.15 & 68.38 & 79.47 & 4000 & 4318.61 & -- \\
-\hline
-\end{tabular}
-\end{table*}
+\input{tables/tab_megadepth_main.tex}
 
 \subsection{MegaDepth-1500 Benchmark (Zero-Shot Generalization)}
+% TODO-PASS2: update old latency (264.8 ms)
 Table~\ref{tab:megadepth_main} presents zero-shot transfer results on MegaDepth wide-baseline pose estimation. When evaluated on complex 3D scenes without retraining, fixed baselines exhibit a steep performance scaling with budget: SIFT scales from $37.87\%$ Succ@$10^\circ$ at $N=500$ to $77.20\%$ at $N=4000$. ALIKED-500 achieves $76.13\%$ Succ@$10^\circ$ with high GPU efficiency (264.8\,ms latency).
 
 AFM-RL v1 (evaluated under the corrected action mapping environment) achieves $76.05\%$ Succ@$10^\circ$, $39.56$ AUC@$5^\circ$, $55.17$ AUC@$10^\circ$, and $68.23$ AUC@$20^\circ$. Clustered bootstrap comparisons against baselines show:
@@ -319,35 +254,7 @@ In contrast, the fold-selected cascade ensemble (fixed on HPatches before MegaDe
 
 The post-hoc two-stage cascade $C_6$ ($\tau = 0.40$) achieves $82.13\%$ Succ@$10^\circ$ and $59.94$ AUC@$10^\circ$, approaching the exhaustive Always-Both upper bound ($82.53\%$). Relative to exhaustive dual extraction ($4318.61$ keypoints), the cascade consumes $2013.49$ keypoints---a $53.4\%$ reduction. Relative to ALIKED-1000 (976.97 keypoints), the cascade utilizes $\sim$2.1-fold more keypoints, trading additional points on hard pairs for significant accuracy gains.
 
-% Data Table T3: Policy Behaviour, Preset Entropy & Action Telemetry
-\begin{table*}[t]
-\centering
-\setlength{\tabcolsep}{4.0pt}
-\footnotesize
-\caption{Policy behavioral telemetry across HPatches (5 folds) and MegaDepth (zero-shot transfer). Level 1 measures preset selection entropy (in bits) over the 14-preset action space. Level 2 measures initial action distribution and termination step counts.}
-\label{tab:policy_behaviour}
-\begin{tabular}{lcccccc}
-\hline
-\textbf{Split / Benchmark} & \textbf{Total Pairs} & \textbf{ALIKED Share (\%)} & \textbf{SIFT Share (\%)} & \textbf{L1 Entropy (bits)} & \textbf{Step 1 STOP (\%)} & \textbf{Mean Steps} \\
-\hline
-\multicolumn{7}{l}{\textit{HPatches 5-Fold Test Evaluation (In-Distribution)}} \\
-Fold 0 & 115 & 73.91 (85/115) & 25.22 (29/115) & 0.883 & 76.52 & 1.28 \\
-Fold 1 & 115 & 100.00 (115/115) & 0.00 (0/115) & 0.000 & 93.04 & 1.08 \\
-Fold 2 & 115 & 100.00 (115/115) & 0.00 (0/115) & 0.000 & 89.57 & 1.10 \\
-Fold 3 & 115 & 100.00 (115/115) & 0.00 (0/115) & 0.000 & 95.65 & 1.04 \\
-Fold 4 & 120 & 100.00 (120/120) & 0.00 (0/120) & 0.000 & 92.50 & 1.07 \\
-Pooled HPatches & 580 & 94.83 (550/580) & 5.00 (29/580) & 0.305 & 89.48 & 1.12 \\
-\hline
-\multicolumn{7}{l}{\textit{MegaDepth-1500 Evaluation (Zero-Shot Transfer)}} \\
-Fold 0 Policy & 1500 & 67.53 (1013/1500) & 32.47 (487/1500) & 0.909 & 67.80 & 1.57 \\
-Fold 1 Policy & 1500 & 100.00 (1500/1500) & 0.00 (0/1500) & 0.000 & 87.27 & 1.13 \\
-Fold 2 Policy & 1500 & 100.00 (1500/1500) & 0.00 (0/1500) & 0.000 & 87.00 & 1.13 \\
-Fold 3 Policy & 1500 & 100.00 (1500/1500) & 0.00 (0/1500) & 0.000 & 65.53 & 1.38 \\
-Fold 4 Policy & 1500 & 99.67 (1495/1500) & 0.13 (2/1500) & 0.024 & 94.73 & 1.05 \\
-Pooled MegaDepth & 7500 & 93.44 (7008/7500) & 6.52 (489/7500) & 0.354 & 80.47 & 1.25 \\
-\hline
-\end{tabular}
-\end{table*}
+\input{tables/tab_policy_behaviour.tex}
 
 \begin{figure}[t]
 \centering
@@ -368,51 +275,12 @@ The Level~2 budgeting MDP exhibits marked premature termination. On HPatches, po
 
 We hypothesize that this premature stopping stems from the step tax ($c_{\text{step}} = 0.01$) and keypoint penalty ($\lambda = 0.1$). Because ALIKED-500 achieves high geometric accuracy at its initial allocation, the expected marginal accuracy gain from taking $+500$ or $+1000$ keypoints rarely offsets the guaranteed deduction of $c_{\text{step}} + \lambda \Delta N / N_{\max}$. Consequently, the policy gradient rapidly converges to the safe local optimum: terminate immediately.
 
-% Data Table T4: Cascade Results, Robustness & Component Studies
-\begin{table*}[t]
-\centering
-\setlength{\tabcolsep}{2.5pt}
-\footnotesize
-\caption{Detailed evaluation of feature cascades on MegaDepth-1500: cross-validation fold selections, reference-image cluster bootstrap comparisons (10,000 resamples), correspondence permutation sensitivity, and ablation controls. All cascades use unsupervised epipolar proxy $\hat{P}_{epi}$ for escalation decisions.}
-\label{tab:cascade_results}
-\begin{tabular}{lcccccc}
-\hline
-\textbf{Cascade / Control Setup} & \textbf{Protocol Status} & \textbf{Succ@10$^\circ$ (\%)} & \textbf{AUC@10$^\circ$} & \textbf{Cum. KP} & \textbf{Stop Rate (\%)} & \textbf{Escalation (\%)} \\
-\hline
-\multicolumn{7}{l}{\textit{Fold-Selected Cascades (Frozen Protocol Evaluation)}} \\
-Fold 0: C4 ($\tau=0.40$, AL500 $\to$ SI1k $\to$ AL2k) & Fixed on HPatches & 78.87 & 57.58 & 1529.96 & 59.47 & 40.53 \\
-Fold 1: C4 ($\tau=0.45$, AL500 $\to$ SI1k $\to$ AL2k) & Fixed on HPatches & 78.87 & 57.49 & 1642.44 & 55.47 & 44.53 \\
-Fold 2: C4 ($\tau=0.40$, AL500 $\to$ SI1k $\to$ AL2k) & Fixed on HPatches & 78.87 & 57.58 & 1529.96 & 59.47 & 40.53 \\
-Fold 3: C4 ($\tau=0.40$, AL500 $\to$ SI1k $\to$ AL2k) & Fixed on HPatches & 78.87 & 57.58 & 1529.96 & 59.47 & 40.53 \\
-Fold 4: C2 ($\tau=0.40$, AL500 $\to$ AL1k $\to$ SI4k) & Fixed on HPatches & 82.40 & 60.04 & 1909.65 & 59.47 & 40.53 \\
-Pooled Fold-Selected Ensemble & Fixed on HPatches & 79.57 & 58.05 & 1628.40 & 58.67 & 41.33 \\
-\hline
-\multicolumn{7}{l}{\textit{Reference-Image Clustered Bootstrap vs. Baselines (10,000 Resamples)}} \\
-vs. ALIKED-500 & Delta & \multicolumn{2}{l}{+3.44\%\ [+2.09\%, +4.81\%]} & \multicolumn{3}{l}{$\Delta\text{AUC}@10^\circ = +2.79$ [+1.69, +3.90], $\Delta\text{KP} = +1130.9$} \\
-vs. ALIKED-1000 & Delta & \multicolumn{2}{l}{+1.91\%\ [+0.04\%, +3.74\%]} & \multicolumn{3}{l}{$\Delta\text{AUC}@10^\circ = +2.57$ [+1.16, +3.95], $\Delta\text{KP} = +651.4$} \\
-vs. SIFT-4000 & Delta & \multicolumn{2}{l}{+2.37\%\ [+0.04\%, +4.70\%]} & \multicolumn{3}{l}{$\Delta\text{AUC}@10^\circ = +3.24$ [+1.24, +5.27], $\Delta\text{KP} = -2192.7$} \\
-\hline
-\multicolumn{7}{l}{\textit{Post-Hoc Cascade C6 ($\tau=0.40$, ALIKED-500 $\to$ SIFT-4000) Permutation Robustness}} \\
-Original Match Ordering & Post-hoc & 82.13 & 59.94 & 2013.49 & 59.47 & 40.53 \\
-Permutation 1 & Post-hoc & 82.00 & 59.88 & 2018.12 & 59.27 & 40.73 \\
-Permutation 2 & Post-hoc & 82.40 & 60.05 & 2009.84 & 59.60 & 40.40 \\
-Permutation 3 & Post-hoc & 82.20 & 59.98 & 2012.30 & 59.40 & 40.60 \\
-Permutation Mean $\pm$ Std & Post-hoc & $82.18 \pm 0.16$ & $59.96 \pm 0.08$ & $2013.44 \pm 3.48$ & $59.43 \pm 0.14$ & $40.57 \pm 0.14$ \\
-\hline
-\multicolumn{7}{l}{\textit{Component Ablations \& Calibration Controls}} \\
-Random-Escalation Control (20 Draws Mean) & Control & $78.62 \pm 0.44$ & $57.30 \pm 0.34$ & 2040.64 & 59.47 & 40.53 \\
-Anti-Cascade (Escalate on HIGH proxy) & Control & 76.33 & 55.29 & 2082.01 & 59.47 & 40.53 \\
-Inlier Count Alone (Threshold 125, Cross-Scene) & Control & 82.07 & 59.86 & 2000.57 & 59.93 & 40.07 \\
-Inlier Ratio Alone (Cross-Scene) & Control & 81.20 & 59.24 & 2337.58 & 49.87 & 50.13 \\
-Reprojection Factor Alone (Cross-Scene) & Control & 79.67 & 57.90 & 2217.64 & 54.00 & 46.00 \\
-\hline
-\end{tabular}
-\end{table*}
+\input{tables/tab_cascade_results.tex}
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{fig_cascade_stages.pdf}
-\caption{MegaDepth pose recall progression across cascade escalation stages. Stage 1 (ALIKED-500) resolves easier pairs, while Stage 2 (SIFT-4000) recovers challenging pairs.}
+\caption{Stage-1 early-exit and escalation rates (\%) on MegaDepth-1500 for the fold-selected cascades (C4, C2), the post-hoc cascade C6, and two inlier-count controls. Stage 1 is ALIKED-500 in every cascade; escalation occurs when the stopping score (proxy score or inlier count) falls below its threshold.}
 \label{fig:cascade_stages}
 \end{figure}
 
@@ -424,7 +292,7 @@ Reprojection Factor Alone (Cross-Scene) & Control & 79.67 & 57.90 & 2217.64 & 54
 \end{figure}
 
 \subsection{Cascade Analysis, Permutation Robustness, and Controls}
-Table~\ref{tab:cascade_results} presents a comprehensive breakdown of the proxy-guided cascade on MegaDepth-1500, including cross-validation fold selections, correspondence permutation sensitivity, and ablation controls.
+Table~\ref{tab:cascade_results} presents a breakdown of the proxy-guided cascade on MegaDepth-1500, including cross-validation fold selections, correspondence permutation sensitivity, and ablation controls.
 
 \subsubsection{Fold-Selected Cascades}
 Under the inner cross-validation protocol fixed on HPatches, validation splits selected configuration $C_4$ at $\tau = 0.40$ on Folds 0, 2, and 3 ($78.87\%$ Succ@$10^\circ$, 1529.96 KP, $40.53\%$ escalation), $C_4$ at $\tau = 0.45$ on Fold 1 ($78.87\%$ Succ@$10^\circ$, 1642.44 KP, $44.53\%$ escalation), and $C_2$ at $\tau = 0.40$ on Fold 4 ($82.40\%$ Succ@$10^\circ$, 1909.65 KP, $40.53\%$ escalation). The pooled cross-validation ensemble achieves $79.57\%$ Succ@$10^\circ$ and $58.05$ AUC@$10^\circ$ at 1628.40 cumulative keypoints.
@@ -445,7 +313,7 @@ To verify the mechanism of the cascade, we evaluated five controlled baselines:
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{fig_pareto_hpatches.pdf}
-\caption{Accuracy vs.\ keypoint Pareto frontier on HPatches. Fixed SIFT baselines, ALIKED-500, and exploratory cascade $C_6$ define the operational frontier.}
+\caption{Accuracy versus cumulative-keypoint Pareto frontier on HPatches (580 test pairs). Fixed SIFT budgets (dashed), ALIKED-500/1000, Full AFM-RL v1 (95\% CI), the cascades selected per fold by inner cross-validation (3-permutation mean and original match order), and the ground-truth oracle (in-sample upper bound).}
 \label{fig:pareto_hpatches}
 \end{figure}
 
@@ -459,32 +327,18 @@ To verify the mechanism of the cascade, we evaluated five controlled baselines:
 \subsection{Computational Cost: Keypoints vs. Wall-Clock Latency}
 A central finding of our audit is that \textbf{keypoint count is an unreliable surrogate for execution latency} when comparing heterogeneous architectures across hardware.
 
+% TODO-PASS2: update old latency text (264.8, 276.8, 1456.1, 1537.2, 1286.3, 1182.4, 948.3)
 Table~\ref{tab:megadepth_main} and our cold-cache benchmark report execution times across platforms. On an NVIDIA RTX 3050 Laptop GPU, ALIKED-500 extracts keypoints and descriptors in a median of 264.8\,ms (mean 347.4\,ms, 95th percentile 896.2\,ms), while ALIKED-1000 requires a median of 276.8\,ms (mean 390.0\,ms, 95th percentile 828.9\,ms). On an Intel Core \texttt{i5-12450H} CPU, OpenCV SIFT-4000 requires a median of 1456.1\,ms (mean 1537.2\,ms, 95th percentile 2262.6\,ms), while SIFT-2000 requires a median of 1286.3\,ms (mean 1366.5\,ms, 95th percentile 2550.0\,ms). Earlier CPU baselines SIFT-1000 and SIFT-500 require 1182.4\,ms and 948.3\,ms, respectively.
 
+% TODO-PASS2: update old latency text (2087.5, 2105.2, 4370.1, 7.9-fold)
 Despite extracting an average of only 870.55 keypoints, AFM-RL v1 incurs a median latency of \textbf{2087.5\,ms} (mean 2105.2\,ms, 95th percentile 4370.1\,ms)---a \textbf{7.9-fold latency penalty} relative to ALIKED-500. This overhead arises from sequential dependencies: computing 9 image statistics, evaluating neural network policy checkpoints, dynamically indexing candidate feature pools, and invoking mutual nearest-neighbor matching and RANSAC in Python.
 
+% TODO-PASS2: update old latency text (433.7, 1055.5, 264.8, 1456.1, 435.9, 645.4)
 In contrast, Cascade $C_6$ achieves a median latency of \textbf{433.7\,ms} (mean 1055.5\,ms, 95th percentile 3376.6\,ms). Because $59.47\%$ of image pairs are fully resolved by ALIKED-500 at Stage 1 in 264.8\,ms, the expensive CPU SIFT-4000 stage is executed on only $40.53\%$ of pairs. Consequently, Cascade $C_6$ reduces median execution latency relative to SIFT-4000 (433.7\,ms vs.\ 1456.1\,ms) while boosting pose accuracy by $+4.93\%$ Succ@$10^\circ$ ($82.13\%$ vs.\ $77.20\%$). Fold-selected 3-stage Cascade $C_4$ exhibits median latency 435.9\,ms (mean 1029.4\,ms, 95th percentile 3092.9\,ms), while the Fold-Selected Cascade exhibits median latency 645.4\,ms.
 
 Figs.~\ref{fig:pareto_hpatches} and~\ref{fig:pareto_megadepth} illustrate the resulting Pareto frontiers. On MegaDepth, Cascade $C_6$ achieves an improved Pareto trade-off curve compared to both static ALIKED and static SIFT baselines.
 
-% Data Table T5: Methodological Audit & Implementation Pitfalls
-\begin{table*}[t]
-\centering
-\caption{Pitfalls found in our earlier implementation and their empirical resolution under frozen protocols. All honest values recomputed from raw per-pair match records.}
-\label{tab:audit_table}
-\small
-\begin{tabular}{p{3.2cm}p{3.8cm}p{3.8cm}p{5.2cm}}
-\hline
-\textbf{Issue / Implementation} & \textbf{Earlier Implementation Artifact} & \textbf{Rigorous Protocol Finding} & \textbf{Root Cause / Mechanism} \\
-\hline
-Test-Time Ground-Truth Leakage (HPatches) & Level 2 policy reported apparent gains; evaluation scoreboard used ground-truth corner error to select optimal episode step ($N^*$). & When evaluated with strict label-free proxy stopping, policy is indistinguishable from fixed ALIKED-500 (Succ@3px: 72.41\% vs.\ 72.59\%, 95\% CI $[-1.03\%, +0.52\%]$). & Legacy evaluation scripts computed ground-truth corner error and accuracy against $H$ inside the evaluation environment, leaking ground truth into observation features ($\Delta\text{acc}, \Delta U, U_{\text{gap}}$) and selecting the oracle step at test time. \\
-\hline
-Action Mapping Permutation Bug (MegaDepth) & MegaDepth evaluation environment reported mean 4.8 steps, budget expansion to $\sim$9650 cumulative keypoints, with 88.3\% to 98.1\% of episodes hitting MAX\_STEPS = 5. & Honest parity rerun yields 80.47\% first-step STOP and 1.25 mean steps (870.55 cumulative keypoints), matching training distribution. & Action indices in evaluation environment were permuted relative to training (action 3 was mapped to +1000 instead of STOP, observation dims 26--33 held mismatched variables, and MAX\_STEPS was 5 instead of 15). The policy repeatedly selected action 3 intending to stop, but instead added +1000 keypoints up to step truncation. \\
-\hline
-RANSAC Correspondence Ordering Noise & Run-to-run variation in RANSAC homography estimation was initially attributed to global RNG seed drift via \texttt{cv2.setRNGSeed}. & Random seeds produce zero variance; correspondence ordering produces $\pm 0.3\%$ to $\pm 0.8\%$ selection variance. & OpenCV's \texttt{cv2.findHomography} uses an internal deterministic seed; random shuffling of input correspondence order alters candidate sample selection order. \\
-\hline
-\end{tabular}
-\end{table*}
+\input{tables/tab_audit_table.tex}
 
 \subsection{Evaluation Pitfalls}
 Table~\ref{tab:audit_table} details the reconciliation of methodological artifacts identified in a preliminary implementation of our method:
@@ -512,6 +366,7 @@ We acknowledge eight specific limitations of this empirical study:
 \section{Conclusion}
 \label{sec:conclusion}
 
+% TODO-PASS2: update old latency penalty in conclusion
 This paper has presented an empirical audit of reinforcement learning for adaptive feature matching and demonstrated the practical efficacy of a label-free feature cascade. Our investigation revealed that the dynamic decision hierarchy of AFM-RL v1 suffers from policy collapse: the contextual bandit collapses to a single detector, and the budgeting policy terminates prematurely (89.5\% first-action STOP on HPatches and 80.47\% on MegaDepth), rendering its accuracy statistically indistinguishable from fixed ALIKED-500 while imposing a 7.9-fold latency penalty.
 
 Conversely, our analysis demonstrates that adaptive feature matching does help when formulated as a proxy-guided cascade. Guided by unsupervised essential-matrix inlier statistics, the fold-selected cascade achieves $79.57\%$ pose recall at $10^\circ$ and $58.05$ AUC@$10^\circ$ with $1628.40$ cumulative keypoints, outperforming both ALIKED-500 and SIFT-4000. An exploratory two-stage cascade ($C_6$) achieves $82.13\%$ pose recall at $10^\circ$, slashing keypoint consumption by $53.4\%$ relative to exhaustive dual extraction ($4318.61$ keypoints) and median wall-clock latency relative to brute-force SIFT-4000. Future research in adaptive matching should prioritize direct 3D pose objectives during policy training, hardware-aware latency rewards, and the integration of modern learned matchers.

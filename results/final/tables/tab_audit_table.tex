@@ -7,7 +7,7 @@
 \small
 \begin{tabular}{p{3.2cm}p{3.8cm}p{3.8cm}p{5.2cm}}
 \hline
-\textbf{Issue / Implementation} & \textbf{Earlier Implementation Artifact} & \textbf{Rigorous Protocol Finding} & \textbf{Root Cause / Mechanism} \\
+\textbf{Issue / Implementation} & \textbf{Earlier Implementation Artifact} & \textbf{Revised Protocol Finding} & \textbf{Root Cause / Mechanism} \\
 \hline
 Test-Time Ground-Truth Leakage (HPatches) & Level 2 policy reported apparent gains; evaluation scoreboard used ground-truth corner error to select optimal episode step ($N^*$). & Under strict label-free proxy stopping, policy matches fixed ALIKED-500 (Succ@3px: 72.41\% vs.\ 72.59\%, $\Delta$ = -0.17\% [-1.03\%, +0.52\%]). & Legacy evaluation scripts leaked ground-truth corner error into observation features ($\Delta\text{acc}, \Delta U, U_{\text{gap}}$) and oracle step selection. \\
 \hline

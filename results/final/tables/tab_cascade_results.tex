@@ -2,9 +2,11 @@
 % Generated programmatically by results/final/regenerate_tables.py
 \begin{table*}[t]
 \centering
-\caption{Detailed evaluation of feature cascades on MegaDepth-1500: cross-validation fold selections, reference-image cluster bootstrap comparisons, correspondence permutation sensitivity, and calibrated component controls from \texttt{d\_controls\_v2\_summary.csv}.}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Cascade evaluation on MegaDepth-1500: fold-selected cascades, reference-image cluster bootstrap comparisons, correspondence-permutation sensitivity, and component controls.}
 \label{tab:cascade_results}
-\small
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{lcccccc}
 \hline
 \textbf{Cascade / Control Setup} & \textbf{Protocol Status} & \textbf{Succ@10$^\circ$ (\%)} & \textbf{AUC@10$^\circ$} & \textbf{Cum. KP} & \textbf{Stop Rate (\%)} & \textbf{Escalation (\%)} \\
@@ -38,6 +40,7 @@ Inlier count only (fixed 125, overall) & Control & 82.33 & 60.32 & 3180.48 & 28.
 Inlier Ratio Alone (Cross-Scene) & Control & 81.20 & 59.24 & 2337.58 & 49.87 & 50.13 \\
 Reprojection Factor Alone (Cross-Scene) & Control & 79.67 & 57.90 & 2217.64 & 54.00 & 46.00 \\
 \hline
-\end{tabular}
+\end{tabular}%
+}
 \par\vspace{2pt}\footnotesize $^\ddagger$C6 permutation row uses 5 match-order permutations across all 1,500 pairs.
 \end{table*}
