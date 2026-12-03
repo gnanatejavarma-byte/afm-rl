@@ -44,6 +44,7 @@ def aggregate(args):
     print(f"Loaded {len(df)} total rows across {df['fold'].nunique()} fold(s): {df['fold'].unique().tolist()}")
 
     # 1. Summary across all evaluated methods
+    cum_kp_col = "cum_kp_corrected" if "cum_kp_corrected" in df.columns else "cum_kp"
     methods = df["method"].unique()
     summary_rows = []
 
@@ -55,7 +56,7 @@ def aggregate(args):
         auc3 = auc(sub["corner_err"], 3.0) * 100.0
         auc5 = auc(sub["corner_err"], 5.0) * 100.0
         final_kp = sub["final_kp"].mean()
-        cum_kp = sub["cum_kp"].mean()
+        cum_kp = sub[cum_kp_col].mean()
         steps = sub["steps"].mean()
 
         # Per-fold statistics (if multiple folds)
@@ -149,7 +150,7 @@ def aggregate(args):
     if len(l2_methods) > 0:
         sub_l2 = df[df["method"].isin(l2_methods)]
         g_l2 = sub_l2.groupby(["fold", "seq", "k"]).agg({
-            "success": "mean", "final_kp": "mean", "cum_kp": "mean", "steps": "mean", "corner_err": "mean"
+            "success": "mean", "final_kp": "mean", cum_kp_col: "mean", "steps": "mean", "corner_err": "mean"
         }).reset_index()
 
         avg_l2_row = {
@@ -160,7 +161,7 @@ def aggregate(args):
             "AUC@3px": auc(g_l2["corner_err"], 3.0) * 100.0,
             "AUC@5px": auc(g_l2["corner_err"], 5.0) * 100.0,
             "Final_KP": g_l2["final_kp"].mean(),
-            "Cum_KP": g_l2["cum_kp"].mean(),
+            "Cum_KP": g_l2[cum_kp_col].mean(),
             "Mean_Steps": g_l2["steps"].mean(),
             "N_Pairs": len(g_l2),
         }

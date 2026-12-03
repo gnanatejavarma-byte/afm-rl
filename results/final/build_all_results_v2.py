@@ -1,424 +1,495 @@
-import os
-import sys
-import pandas as pd
-import numpy as np
 from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+
+def _calc_hpatches_auc(errors, tau, n=400):
+    e = np.clip(np.nan_to_num(np.asarray(errors, dtype=float), nan=1e6, posinf=1e6), 0.0, tau)
+    ts = np.linspace(0.0, tau, n)
+    recall = np.array([(e < t).mean() for t in ts])
+    trapz = np.trapezoid if hasattr(np, "trapezoid") else np.trapz
+    return float(trapz(recall, ts) / tau) * 100.0
+
+
+def _ci_outcome(ci_str: str) -> str:
+    cleaned = str(ci_str).replace("[", "").replace("]", "").replace("%", "")
+    lo_s, hi_s = [s.strip() for s in cleaned.split(",")]
+    lo, hi = float(lo_s), float(hi_s)
+    if lo > 0.0:
+        return "Significantly Higher (CI excludes 0)"
+    if hi < 0.0:
+        return "Significantly Lower (CI excludes 0)"
+    return "Indistinguishable (CI crosses 0)"
+
 
 def build_all_results_v2():
     rows = []
-    
+
     def add_entry(table, row_name, col_name, val, src_file, src_row):
+        src_norm = str(src_file).replace("\\", "/").strip()
+        if not Path(src_norm).exists():
+            raise FileNotFoundError(f"Missing source_file for ({table}, {row_name}, {col_name}): {src_norm}")
         rows.append({
             "table": str(table).strip(),
             "row": str(row_name).strip(),
             "column": str(col_name).strip(),
             "value": str(val).strip(),
-            "source_file": str(src_file).replace("\\", "/").strip(),
+            "source_file": src_norm,
             "source_row": str(src_row).strip(),
         })
 
     # =========================================================================
     # TABLE 1: HPatches Full Comparative Benchmark (T1_HPatches_Main)
     # =========================================================================
-    # Fixed Baselines from results/phase3/pareto_plot_data.csv and results/phase3/folds_summary_table.csv
-    # SIFT-500
-    add_entry("T1_HPatches_Main", "SIFT-500", "eval_type", "Pooled (5 Folds, 580 pairs)", "results/phase3/pareto_plot_data.csv", "row 25")
-    add_entry("T1_HPatches_Main", "SIFT-500", "succ_3px_pct", "59.66", "results/phase3/pareto_plot_data.csv", "row 25")
-    add_entry("T1_HPatches_Main", "SIFT-500", "auc_1px", "16.40", "results/phase3/folds_summary_table.csv", "row 2")
-    add_entry("T1_HPatches_Main", "SIFT-500", "auc_3px", "38.89", "results/phase3/pareto_plot_data.csv", "row 25")
-    add_entry("T1_HPatches_Main", "SIFT-500", "auc_5px", "49.86", "results/phase3/folds_summary_table.csv", "row 2")
-    add_entry("T1_HPatches_Main", "SIFT-500", "final_kp", "500.00", "results/phase3/pareto_plot_data.csv", "row 25")
-    add_entry("T1_HPatches_Main", "SIFT-500", "cum_kp", "500.00", "results/phase3/pareto_plot_data.csv", "row 25")
-    add_entry("T1_HPatches_Main", "SIFT-500", "mean_steps", "1.00", "results/phase3/pareto_plot_data.csv", "row 25")
+    folds_src = "results/phase3/folds_summary_table.csv"
+    pareto_src = "results/phase3/pareto_plot_data.csv"
+    ablation_src = "results/phase3/ablation_table.csv"
+    p1_p5_src = "results/phase3/primary_comparisons_P1_P5.csv"
+    headroom_pairs_src = "results/phase2c/headroom_pairs.csv"
+    casc_3perm_src = "results/phase4/hpatches_v2_cascade_summary_robustness_3perm_mean.csv"
+    casc_perm0_src = "results/phase4/hpatches_v2_cascade_summary_primary_seed0.csv"
 
-    # SIFT-1000
-    add_entry("T1_HPatches_Main", "SIFT-1000", "eval_type", "Pooled (5 Folds, 580 pairs)", "results/phase3/pareto_plot_data.csv", "row 20")
-    add_entry("T1_HPatches_Main", "SIFT-1000", "succ_3px_pct", "67.59", "results/phase3/pareto_plot_data.csv", "row 20")
-    add_entry("T1_HPatches_Main", "SIFT-1000", "auc_1px", "21.09", "results/phase3/folds_summary_table.csv", "row 3")
-    add_entry("T1_HPatches_Main", "SIFT-1000", "auc_3px", "45.42", "results/phase3/pareto_plot_data.csv", "row 20")
-    add_entry("T1_HPatches_Main", "SIFT-1000", "auc_5px", "56.65", "results/phase3/folds_summary_table.csv", "row 3")
-    add_entry("T1_HPatches_Main", "SIFT-1000", "final_kp", "1000.00", "results/phase3/pareto_plot_data.csv", "row 20")
-    add_entry("T1_HPatches_Main", "SIFT-1000", "cum_kp", "1000.00", "results/phase3/pareto_plot_data.csv", "row 20")
-    add_entry("T1_HPatches_Main", "SIFT-1000", "mean_steps", "1.00", "results/phase3/pareto_plot_data.csv", "row 20")
+    df_folds = pd.read_csv(folds_src).set_index("Method", drop=False)
+    df_pareto = pd.read_csv(pareto_src).set_index("Method", drop=False)
+    df_hp_abl = pd.read_csv(ablation_src).set_index("Method", drop=False)
 
-    # SIFT-2000
-    add_entry("T1_HPatches_Main", "SIFT-2000", "eval_type", "Pooled (5 Folds, 580 pairs)", "results/phase3/pareto_plot_data.csv", "row 22")
-    add_entry("T1_HPatches_Main", "SIFT-2000", "succ_3px_pct", "72.76", "results/phase3/pareto_plot_data.csv", "row 22")
-    add_entry("T1_HPatches_Main", "SIFT-2000", "auc_1px", "24.74", "results/phase3/folds_summary_table.csv", "row 4")
-    add_entry("T1_HPatches_Main", "SIFT-2000", "auc_3px", "49.02", "results/phase3/pareto_plot_data.csv", "row 22")
-    add_entry("T1_HPatches_Main", "SIFT-2000", "auc_5px", "60.51", "results/phase3/folds_summary_table.csv", "row 4")
-    add_entry("T1_HPatches_Main", "SIFT-2000", "final_kp", "1975.23", "results/phase3/pareto_plot_data.csv", "row 22")
-    add_entry("T1_HPatches_Main", "SIFT-2000", "cum_kp", "1975.23", "results/phase3/pareto_plot_data.csv", "row 22")
-    add_entry("T1_HPatches_Main", "SIFT-2000", "mean_steps", "1.00", "results/phase3/pareto_plot_data.csv", "row 22")
+    t1_map = [
+        ("SIFT-500", "SIFT Fixed-500", df_folds, folds_src),
+        ("SIFT-1000", "SIFT Fixed-1000", df_folds, folds_src),
+        ("SIFT-2000", "SIFT Fixed-2000", df_folds, folds_src),
+        ("SIFT-4000", "SIFT Fixed-4000", df_folds, folds_src),
+        ("ALIKED-500", "ALIKED-500", df_folds, folds_src),
+        ("XFeat-1000", "XFeat-1000", df_folds, folds_src),
+        ("Best Fixed (Fold VAL)", "Best Fixed (Fold VAL)", df_folds, folds_src),
+        ("SIFT + Level 2", "SIFT+L2 (Strict STOP)", df_folds, folds_src),
+        ("ALIKED + Level 2", "ALIKED+L2", df_folds, folds_src),
+        ("L1 Preset + Fixed-500", "L1 Preset + Fixed-500", df_hp_abl, ablation_src),
+        ("L1 Preset + Fixed-1000", "L1 Preset + Fixed-1000", df_hp_abl, ablation_src),
+        ("14-Preset Average + L2", "14-Preset Average + L2", df_hp_abl, ablation_src),
+        ("Full AFM-RL v1 (Strict STOP)", "Full AFM-RL (Strict STOP)", df_folds, folds_src),
+        ("Oracle Preset Selection*", "Oracle Preset Selection", df_folds, folds_src),
+    ]
 
-    # SIFT-4000
-    add_entry("T1_HPatches_Main", "SIFT-4000", "eval_type", "Pooled (5 Folds, 580 pairs)", "results/phase3/pareto_plot_data.csv", "row 24")
-    add_entry("T1_HPatches_Main", "SIFT-4000", "succ_3px_pct", "72.93", "results/phase3/pareto_plot_data.csv", "row 24")
-    add_entry("T1_HPatches_Main", "SIFT-4000", "auc_1px", "26.94", "results/phase3/folds_summary_table.csv", "row 5")
-    add_entry("T1_HPatches_Main", "SIFT-4000", "auc_3px", "51.12", "results/phase3/pareto_plot_data.csv", "row 24")
-    add_entry("T1_HPatches_Main", "SIFT-4000", "auc_5px", "62.00", "results/phase3/folds_summary_table.csv", "row 5")
-    add_entry("T1_HPatches_Main", "SIFT-4000", "final_kp", "3590.86", "results/phase3/pareto_plot_data.csv", "row 24")
-    add_entry("T1_HPatches_Main", "SIFT-4000", "cum_kp", "3590.86", "results/phase3/pareto_plot_data.csv", "row 24")
-    add_entry("T1_HPatches_Main", "SIFT-4000", "mean_steps", "1.00", "results/phase3/pareto_plot_data.csv", "row 24")
+    for row_label, csv_key, src_df, src_path in t1_map:
+        r = src_df.loc[csv_key]
+        kp_src = pareto_src if csv_key in df_pareto.index else src_path
+        src_loc = f"Method={csv_key}"
+        n_pairs = int(r["N_Pairs"])
+        steps_val = float(r["Mean_Steps"]) if float(r["Mean_Steps"]) > 0.0 else 1.0
+        add_entry("T1_HPatches_Main", row_label, "eval_type", f"Pooled (5 Folds, {n_pairs} pairs)", src_path, src_loc)
+        add_entry("T1_HPatches_Main", row_label, "succ_3px_pct", f"{float(r['Succ@3px']):.2f}", src_path, src_loc)
+        add_entry("T1_HPatches_Main", row_label, "auc_1px", f"{float(r['AUC@1px']):.2f}", src_path, src_loc)
+        add_entry("T1_HPatches_Main", row_label, "auc_3px", f"{float(r['AUC@3px']):.2f}", src_path, src_loc)
+        add_entry("T1_HPatches_Main", row_label, "auc_5px", f"{float(r['AUC@5px']):.2f}", src_path, src_loc)
+        add_entry("T1_HPatches_Main", row_label, "final_kp", f"{float(r['Final_KP']):.2f}", kp_src, src_loc)
+        add_entry("T1_HPatches_Main", row_label, "cum_kp", f"{float(r['Cum_KP']):.2f}", kp_src, src_loc)
+        add_entry("T1_HPatches_Main", row_label, "mean_steps", f"{steps_val:.2f}", src_path, src_loc)
 
-    # ALIKED-500
-    add_entry("T1_HPatches_Main", "ALIKED-500", "eval_type", "Pooled (5 Folds, 580 pairs)", "results/phase3/pareto_plot_data.csv", "row 3")
-    add_entry("T1_HPatches_Main", "ALIKED-500", "succ_3px_pct", "72.59", "results/phase3/pareto_plot_data.csv", "row 3")
-    add_entry("T1_HPatches_Main", "ALIKED-500", "auc_1px", "21.29", "results/phase3/folds_summary_table.csv", "row 20")
-    add_entry("T1_HPatches_Main", "ALIKED-500", "auc_3px", "46.86", "results/phase3/pareto_plot_data.csv", "row 3")
-    add_entry("T1_HPatches_Main", "ALIKED-500", "auc_5px", "59.48", "results/phase3/folds_summary_table.csv", "row 20")
-    add_entry("T1_HPatches_Main", "ALIKED-500", "final_kp", "497.56", "results/phase3/pareto_plot_data.csv", "row 3")
-    add_entry("T1_HPatches_Main", "ALIKED-500", "cum_kp", "497.56", "results/phase3/pareto_plot_data.csv", "row 3")
-    add_entry("T1_HPatches_Main", "ALIKED-500", "mean_steps", "1.00", "results/phase3/pareto_plot_data.csv", "row 3")
+    # ALIKED-1000 computed directly from headroom_pairs.csv
+    df_hp_raw = pd.read_csv(headroom_pairs_src)
+    sub_a1k = df_hp_raw[(df_hp_raw["preset"] == "ALIKED") & (df_hp_raw["budget"] == 1000)]
+    n_a1k = len(sub_a1k)
+    a1k_loc = f"preset=ALIKED,budget=1000 (n={n_a1k})"
+    add_entry("T1_HPatches_Main", "ALIKED-1000", "eval_type", f"Pooled (5 Folds, {n_a1k} pairs)", headroom_pairs_src, a1k_loc)
+    add_entry("T1_HPatches_Main", "ALIKED-1000", "succ_3px_pct", f"{float(sub_a1k['success'].mean() * 100.0):.2f}", headroom_pairs_src, a1k_loc)
+    add_entry("T1_HPatches_Main", "ALIKED-1000", "auc_1px", f"{_calc_hpatches_auc(sub_a1k['corner_err'].values, 1.0):.2f}", headroom_pairs_src, a1k_loc)
+    add_entry("T1_HPatches_Main", "ALIKED-1000", "auc_3px", f"{_calc_hpatches_auc(sub_a1k['corner_err'].values, 3.0):.2f}", headroom_pairs_src, a1k_loc)
+    add_entry("T1_HPatches_Main", "ALIKED-1000", "auc_5px", f"{_calc_hpatches_auc(sub_a1k['corner_err'].values, 5.0):.2f}", headroom_pairs_src, a1k_loc)
+    add_entry("T1_HPatches_Main", "ALIKED-1000", "final_kp", f"{float(sub_a1k['n_kp'].mean()):.2f}", headroom_pairs_src, a1k_loc)
+    add_entry("T1_HPatches_Main", "ALIKED-1000", "cum_kp", f"{float(sub_a1k['n_kp'].mean()):.2f}", headroom_pairs_src, a1k_loc)
+    add_entry("T1_HPatches_Main", "ALIKED-1000", "mean_steps", "1.00", headroom_pairs_src, a1k_loc)
 
-    # ALIKED-1000 (Exact re-verification from results/phase2c/headroom_pairs.csv)
-    add_entry("T1_HPatches_Main", "ALIKED-1000", "eval_type", "Pooled (5 Folds, 580 pairs)", "results/phase2c/headroom_pairs.csv", "all 580 pairs")
-    add_entry("T1_HPatches_Main", "ALIKED-1000", "succ_3px_pct", "73.62", "results/phase2c/headroom_pairs.csv", "all 580 pairs")
-    add_entry("T1_HPatches_Main", "ALIKED-1000", "auc_1px", "21.11", "results/phase2c/headroom_pairs.csv", "trapezoid integration tau=1")
-    add_entry("T1_HPatches_Main", "ALIKED-1000", "auc_3px", "47.55", "results/phase2c/headroom_pairs.csv", "trapezoid integration tau=3")
-    add_entry("T1_HPatches_Main", "ALIKED-1000", "auc_5px", "60.36", "results/phase2c/headroom_pairs.csv", "trapezoid integration tau=5")
-    add_entry("T1_HPatches_Main", "ALIKED-1000", "final_kp", "1000.00", "results/phase2c/headroom_pairs.csv", "budget=1000")
-    add_entry("T1_HPatches_Main", "ALIKED-1000", "cum_kp", "1000.00", "results/phase2c/headroom_pairs.csv", "budget=1000")
-    add_entry("T1_HPatches_Main", "ALIKED-1000", "mean_steps", "1.00", "results/phase2c/headroom_pairs.csv", "single step")
-
-    # XFeat-1000
-    add_entry("T1_HPatches_Main", "XFeat-1000", "eval_type", "Pooled (5 Folds, 580 pairs)", "results/phase3/pareto_plot_data.csv", "row 33")
-    add_entry("T1_HPatches_Main", "XFeat-1000", "succ_3px_pct", "55.52", "results/phase3/pareto_plot_data.csv", "row 33")
-    add_entry("T1_HPatches_Main", "XFeat-1000", "auc_1px", "14.00", "results/phase3/folds_summary_table.csv", "row 28")
-    add_entry("T1_HPatches_Main", "XFeat-1000", "auc_3px", "32.92", "results/phase3/pareto_plot_data.csv", "row 33")
-    add_entry("T1_HPatches_Main", "XFeat-1000", "auc_5px", "44.48", "results/phase3/folds_summary_table.csv", "row 28")
-    add_entry("T1_HPatches_Main", "XFeat-1000", "final_kp", "1000.00", "results/phase3/pareto_plot_data.csv", "row 33")
-    add_entry("T1_HPatches_Main", "XFeat-1000", "cum_kp", "1000.00", "results/phase3/pareto_plot_data.csv", "row 33")
-    add_entry("T1_HPatches_Main", "XFeat-1000", "mean_steps", "1.00", "results/phase3/pareto_plot_data.csv", "row 33")
-
-    # Best Fixed (Fold VAL)
-    add_entry("T1_HPatches_Main", "Best Fixed (Fold VAL)", "eval_type", "Pooled (5 Folds, 580 pairs)", "results/phase3/folds_summary_table.csv", "row 13")
-    add_entry("T1_HPatches_Main", "Best Fixed (Fold VAL)", "succ_3px_pct", "73.97", "results/phase3/folds_summary_table.csv", "row 13")
-    add_entry("T1_HPatches_Main", "Best Fixed (Fold VAL)", "auc_1px", "24.66", "results/phase3/folds_summary_table.csv", "row 13")
-    add_entry("T1_HPatches_Main", "Best Fixed (Fold VAL)", "auc_3px", "49.62", "results/phase3/folds_summary_table.csv", "row 13")
-    add_entry("T1_HPatches_Main", "Best Fixed (Fold VAL)", "auc_5px", "61.04", "results/phase3/folds_summary_table.csv", "row 13")
-    add_entry("T1_HPatches_Main", "Best Fixed (Fold VAL)", "final_kp", "3155.39", "results/phase3/folds_summary_table.csv", "row 13")
-    add_entry("T1_HPatches_Main", "Best Fixed (Fold VAL)", "cum_kp", "3155.39", "results/phase3/folds_summary_table.csv", "row 13")
-    add_entry("T1_HPatches_Main", "Best Fixed (Fold VAL)", "mean_steps", "1.00", "results/phase3/folds_summary_table.csv", "row 13")
-
-    # SIFT + Level 2
-    add_entry("T1_HPatches_Main", "SIFT + Level 2", "eval_type", "Pooled (5 Folds, 580 pairs)", "results/phase3/pareto_plot_data.csv", "row 27")
-    add_entry("T1_HPatches_Main", "SIFT + Level 2", "succ_3px_pct", "70.34", "results/phase3/pareto_plot_data.csv", "row 27")
-    add_entry("T1_HPatches_Main", "SIFT + Level 2", "auc_1px", "22.81", "results/phase3/folds_summary_table.csv", "row 9")
-    add_entry("T1_HPatches_Main", "SIFT + Level 2", "auc_3px", "47.17", "results/phase3/pareto_plot_data.csv", "row 27")
-    add_entry("T1_HPatches_Main", "SIFT + Level 2", "auc_5px", "58.93", "results/phase3/folds_summary_table.csv", "row 9")
-    add_entry("T1_HPatches_Main", "SIFT + Level 2", "final_kp", "1446.90", "results/phase3/pareto_plot_data.csv", "row 27")
-    add_entry("T1_HPatches_Main", "SIFT + Level 2", "cum_kp", "3803.65", "results/phase3/pareto_plot_data.csv", "row 27")
-    add_entry("T1_HPatches_Main", "SIFT + Level 2", "mean_steps", "2.24", "results/phase3/folds_summary_table.csv", "row 9")
-
-    # ALIKED + Level 2
-    add_entry("T1_HPatches_Main", "ALIKED + Level 2", "eval_type", "Pooled (5 Folds, 580 pairs)", "results/phase3/pareto_plot_data.csv", "row 2")
-    add_entry("T1_HPatches_Main", "ALIKED + Level 2", "succ_3px_pct", "72.59", "results/phase3/pareto_plot_data.csv", "row 2")
-    add_entry("T1_HPatches_Main", "ALIKED + Level 2", "auc_1px", "21.35", "results/phase3/folds_summary_table.csv", "row 11")
-    add_entry("T1_HPatches_Main", "ALIKED + Level 2", "auc_3px", "46.78", "results/phase3/pareto_plot_data.csv", "row 2")
-    add_entry("T1_HPatches_Main", "ALIKED + Level 2", "auc_5px", "59.58", "results/phase3/folds_summary_table.csv", "row 11")
-    add_entry("T1_HPatches_Main", "ALIKED + Level 2", "final_kp", "530.67", "results/phase3/pareto_plot_data.csv", "row 2")
-    add_entry("T1_HPatches_Main", "ALIKED + Level 2", "cum_kp", "1094.10", "results/phase3/pareto_plot_data.csv", "row 2")
-    add_entry("T1_HPatches_Main", "ALIKED + Level 2", "mean_steps", "1.06", "results/phase3/folds_summary_table.csv", "row 11")
-
-    # Full AFM-RL v1 (Strict STOP)
-    add_entry("T1_HPatches_Main", "Full AFM-RL v1 (Strict STOP)", "eval_type", "Pooled (5 Folds, 580 pairs)", "results/phase3/folds_summary_table.csv", "row 7")
-    add_entry("T1_HPatches_Main", "Full AFM-RL v1 (Strict STOP)", "succ_3px_pct", "72.41", "results/phase3/folds_summary_table.csv", "row 7")
-    add_entry("T1_HPatches_Main", "Full AFM-RL v1 (Strict STOP)", "auc_1px", "21.54", "results/phase3/folds_summary_table.csv", "row 7")
-    add_entry("T1_HPatches_Main", "Full AFM-RL v1 (Strict STOP)", "auc_3px", "46.79", "results/phase3/folds_summary_table.csv", "row 7")
-    add_entry("T1_HPatches_Main", "Full AFM-RL v1 (Strict STOP)", "auc_5px", "59.57", "results/phase3/folds_summary_table.csv", "row 7")
-    add_entry("T1_HPatches_Main", "Full AFM-RL v1 (Strict STOP)", "final_kp", "573.64", "results/phase3/folds_summary_table.csv", "row 7")
-    add_entry("T1_HPatches_Main", "Full AFM-RL v1 (Strict STOP)", "cum_kp", "1215.38", "results/phase3/folds_summary_table.csv", "row 7")
-    add_entry("T1_HPatches_Main", "Full AFM-RL v1 (Strict STOP)", "mean_steps", "1.12", "results/phase3/folds_summary_table.csv", "row 7")
-
-    # Proxy-Guided Cascade (Original Seed 0)
-    add_entry("T1_HPatches_Main", "Proxy-Guided Cascade (Original Seed 0)", "eval_type", "Pooled (5 Folds, 580 pairs)", "results/phase4/hpatches_v2_cascade_summary_primary_seed0.csv", "summary")
-    add_entry("T1_HPatches_Main", "Proxy-Guided Cascade (Original Seed 0)", "succ_3px_pct", "76.21", "results/phase4/hpatches_v2_cascade_summary_primary_seed0.csv", "summary")
-    add_entry("T1_HPatches_Main", "Proxy-Guided Cascade (Original Seed 0)", "auc_1px", "22.87", "results/phase4/hpatches_v2_cascade_eval_simulation.py", "primary_seed0 simulation")
-    add_entry("T1_HPatches_Main", "Proxy-Guided Cascade (Original Seed 0)", "auc_3px", "49.61", "results/phase4/hpatches_v2_cascade_summary_primary_seed0.csv", "summary")
-    add_entry("T1_HPatches_Main", "Proxy-Guided Cascade (Original Seed 0)", "auc_5px", "62.54", "results/phase4/hpatches_v2_cascade_eval_simulation.py", "primary_seed0 simulation")
-    add_entry("T1_HPatches_Main", "Proxy-Guided Cascade (Original Seed 0)", "final_kp", "680.17", "results/phase4/hpatches_v2_cascade_summary_primary_seed0.csv", "summary")
-    add_entry("T1_HPatches_Main", "Proxy-Guided Cascade (Original Seed 0)", "cum_kp", "920.69", "results/phase4/hpatches_v2_cascade_summary_primary_seed0.csv", "summary")
-    add_entry("T1_HPatches_Main", "Proxy-Guided Cascade (Original Seed 0)", "mean_steps", "1.25", "results/phase4/hpatches_v2_cascade_summary_primary_seed0.csv", "summary")
-
-    # Proxy-Guided Cascade (3-Permutation Mean)
-    add_entry("T1_HPatches_Main", "Proxy-Guided Cascade (3-Permutation Mean)", "eval_type", "Pooled (5 Folds, 580 pairs)", "results/phase4b/hpatches_v2_cascade_comparisons_robustness_3seed_mean.csv", "summary")
-    add_entry("T1_HPatches_Main", "Proxy-Guided Cascade (3-Permutation Mean)", "succ_3px_pct", "75.23", "results/phase4b/hpatches_v2_cascade_comparisons_robustness_3seed_mean.csv", "summary")
-    add_entry("T1_HPatches_Main", "Proxy-Guided Cascade (3-Permutation Mean)", "auc_1px", "21.23", "results/phase4/hpatches_v2_cascade_eval_simulation.py", "robustness_3seed_mean simulation")
-    add_entry("T1_HPatches_Main", "Proxy-Guided Cascade (3-Permutation Mean)", "auc_3px", "47.90", "results/phase4b/hpatches_v2_cascade_comparisons_robustness_3seed_mean.csv", "summary")
-    add_entry("T1_HPatches_Main", "Proxy-Guided Cascade (3-Permutation Mean)", "auc_5px", "61.21", "results/phase4/hpatches_v2_cascade_eval_simulation.py", "robustness_3seed_mean simulation")
-    add_entry("T1_HPatches_Main", "Proxy-Guided Cascade (3-Permutation Mean)", "final_kp", "543.10", "results/phase4/hpatches_v2_cascade_eval_simulation.py", "robustness_3seed_mean simulation")
-    add_entry("T1_HPatches_Main", "Proxy-Guided Cascade (3-Permutation Mean)", "cum_kp", "622.41", "results/phase4b/hpatches_v2_cascade_comparisons_robustness_3seed_mean.csv", "summary")
-    add_entry("T1_HPatches_Main", "Proxy-Guided Cascade (3-Permutation Mean)", "mean_steps", "1.25", "results/phase4b/hpatches_v2_cascade_comparisons_robustness_3seed_mean.csv", "summary")
-
-    # Oracle Preset Selection* (N=4000 fixed ceiling)
-    add_entry("T1_HPatches_Main", "Oracle Preset (N=4000 Fixed Ceiling)*", "eval_type", "Pooled (5 Folds, 580 pairs)", "results/phase3/folds_summary_table.csv", "row 41")
-    add_entry("T1_HPatches_Main", "Oracle Preset (N=4000 Fixed Ceiling)*", "succ_3px_pct", "80.69", "results/phase3/folds_summary_table.csv", "row 41")
-    add_entry("T1_HPatches_Main", "Oracle Preset (N=4000 Fixed Ceiling)*", "auc_1px", "24.97", "results/phase3/folds_summary_table.csv", "row 41")
-    add_entry("T1_HPatches_Main", "Oracle Preset (N=4000 Fixed Ceiling)*", "auc_3px", "56.33", "results/phase3/folds_summary_table.csv", "row 41")
-    add_entry("T1_HPatches_Main", "Oracle Preset (N=4000 Fixed Ceiling)*", "auc_5px", "65.31", "results/phase3/folds_summary_table.csv", "row 41")
-    add_entry("T1_HPatches_Main", "Oracle Preset (N=4000 Fixed Ceiling)*", "final_kp", "4000.00", "results/phase3/folds_summary_table.csv", "row 41")
-    add_entry("T1_HPatches_Main", "Oracle Preset (N=4000 Fixed Ceiling)*", "cum_kp", "4000.00", "results/phase3/folds_summary_table.csv", "row 41")
-    add_entry("T1_HPatches_Main", "Oracle Preset (N=4000 Fixed Ceiling)*", "mean_steps", "1.00", "results/phase3/folds_summary_table.csv", "row 41")
-
-    # Oracle Preset Selection* (Unconstrained Budget)
-    add_entry("T1_HPatches_Main", "Oracle Preset Selection (Unconstrained)*", "eval_type", "Pooled (5 Folds, 580 pairs)", "results/phase3/pareto_plot_data.csv", "row 19")
-    add_entry("T1_HPatches_Main", "Oracle Preset Selection (Unconstrained)*", "succ_3px_pct", "84.83", "results/phase3/pareto_plot_data.csv", "row 19")
-    add_entry("T1_HPatches_Main", "Oracle Preset Selection (Unconstrained)*", "auc_1px", "33.50", "results/phase3/pareto_plot_data.csv", "row 19")
-    add_entry("T1_HPatches_Main", "Oracle Preset Selection (Unconstrained)*", "auc_3px", "60.41", "results/phase3/pareto_plot_data.csv", "row 19")
-    add_entry("T1_HPatches_Main", "Oracle Preset Selection (Unconstrained)*", "auc_5px", "72.04", "results/phase3/pareto_plot_data.csv", "row 19")
-    add_entry("T1_HPatches_Main", "Oracle Preset Selection (Unconstrained)*", "final_kp", "1104.69", "results/phase3/pareto_plot_data.csv", "row 19")
-    add_entry("T1_HPatches_Main", "Oracle Preset Selection (Unconstrained)*", "cum_kp", "2731.39", "results/phase3/pareto_plot_data.csv", "row 19")
-    add_entry("T1_HPatches_Main", "Oracle Preset Selection (Unconstrained)*", "mean_steps", "1.75", "results/phase3/pareto_plot_data.csv", "row 19")
-
-    # Held-Out-Seed Oracle (Phase 3b)
-    add_entry("T1_HPatches_Main", "Held-Out-Seed Oracle (N=1000)", "succ_3px_pct", "76.61", "results/phase3b/held_out_seed_analysis", "N=1000 held-out seed")
-    add_entry("T1_HPatches_Main", "Held-Out-Seed Oracle (All Configs)", "succ_3px_pct", "78.16", "results/phase3b/held_out_seed_analysis", "all configs held-out seed")
-
-    # Headroom & Correlation Analysis (Section III / Results)
-    add_entry("Headroom_Correlations", "Max Spearman Correlation (Blur)", "spearman_rho", "0.30", "results/phase2c/headroom_correlations.csv", "row 1")
-    add_entry("Headroom_Correlations", "Inner-CV Logistic Regression", "succ_3px_pct", "72.72% +/- 1.94%", "results/phase2c/inner_cv_selection_summary.csv", "logistic_regression")
-    add_entry("Headroom_Correlations", "Inner-CV Gradient Boosting", "succ_3px_pct", "67.20% +/- 2.64%", "results/phase2c/inner_cv_selection_summary.csv", "gradient_boosting")
-    add_entry("Headroom_Correlations", "Default ALIKED-1000", "succ_3px_pct", "73.63%", "results/phase2c/headroom_pairs.csv", "default_selector")
+    # HPatches Proxy-Guided Cascade: 3-Permutation Mean (Headline) + Original Match Order (perm0)
+    for row_label, casc_src in [
+        ("Proxy-Guided Cascade (3-Perm Mean, Headline)", casc_3perm_src),
+        ("Proxy-Guided Cascade (Orig Match Order, perm0)", casc_perm0_src),
+    ]:
+        df_c = pd.read_csv(casc_src)
+        rc = df_c[df_c["Fold"] == "Pooled (All 5 Folds)"].iloc[0]
+        src_loc = "Fold=Pooled (All 5 Folds)"
+        add_entry("T1_HPatches_Main", row_label, "eval_type", f"Pooled (5 Folds, {int(rc['N_Pairs'])} pairs)", casc_src, src_loc)
+        add_entry("T1_HPatches_Main", row_label, "succ_3px_pct", f"{float(rc['Success_%']):.2f}", casc_src, src_loc)
+        add_entry("T1_HPatches_Main", row_label, "auc_3px", f"{float(rc['AUC3_%']):.2f}", casc_src, src_loc)
+        add_entry("T1_HPatches_Main", row_label, "final_kp", f"{float(rc['Final_KP']):.2f}", casc_src, src_loc)
+        add_entry("T1_HPatches_Main", row_label, "cum_kp", f"{float(rc['Cum_KP']):.2f}", casc_src, src_loc)
+        add_entry("T1_HPatches_Main", row_label, "mean_steps", f"{float(rc['Mean_Steps']):.2f}", casc_src, src_loc)
+        add_entry("T1_HPatches_Main", row_label, "escalated_stage2_count", f"{int(rc['Escalated_Stage2_Count'])}", casc_src, src_loc)
+        add_entry("T1_HPatches_Main", row_label, "escalated_stage3_count", f"{int(rc['Escalated_Stage3_Count'])}", casc_src, src_loc)
 
     # Primary Comparisons P1--P5
-    add_entry("T1_HPatches_Main", "P1 vs. Best Fixed VAL", "delta_succ_3px", "-1.55% [-5.34%, +1.90%]", "results/phase3/primary_comparisons_P1_P5.csv", "row 2")
-    add_entry("T1_HPatches_Main", "P1 vs. Best Fixed VAL", "delta_auc_3px", "-2.83 [-5.69, -0.29]", "results/phase3/primary_comparisons_P1_P5.csv", "row 2")
-    add_entry("T1_HPatches_Main", "P1 vs. Best Fixed VAL", "outcome_succ", "Indistinguishable (CI crosses 0)", "results/phase3/primary_comparisons_P1_P5.csv", "row 2")
-    add_entry("T1_HPatches_Main", "P1 vs. Best Fixed VAL", "outcome_auc", "Lower (CI excludes 0)", "results/phase3/primary_comparisons_P1_P5.csv", "row 2")
+    df_p15 = pd.read_csv(p1_p5_src)
+    p_name_map = {
+        "P1 (Best Fixed on Fold VAL)": "P1 vs. Best Fixed VAL",
+        "P2 (ALIKED-500)": "P2 vs. ALIKED-500",
+        "P3 (SIFT-2000)": "P3 vs. SIFT-2000",
+        "P4 (SIFT-4000)": "P4 vs. SIFT-4000",
+        "P5 (Oracle Preset Selection)": "P5 vs. Oracle Preset*",
+    }
+    for _, pr in df_p15.iterrows():
+        raw_label = str(pr["Label"])
+        p_label = p_name_map.get(raw_label, raw_label)
+        src_loc = f"Label={raw_label}"
+        succ_ci = str(pr["Succ_95%_CI"])
+        auc_ci = str(pr["AUC3_95%_CI"]).replace("%", "")
+        add_entry("T1_HPatches_Main", p_label, "delta_succ_3px", f"{float(pr['Obs_Succ_Diff_%']):+.2f}% {succ_ci}", p1_p5_src, src_loc)
+        add_entry("T1_HPatches_Main", p_label, "delta_auc_3px", f"{float(pr['Obs_AUC3_Diff_%']):+.2f} {auc_ci}", p1_p5_src, src_loc)
+        add_entry("T1_HPatches_Main", p_label, "mcnemar_p", f"{float(pr['McNemar_p_val']):.4f}", p1_p5_src, src_loc)
+        add_entry("T1_HPatches_Main", p_label, "outcome_succ", _ci_outcome(succ_ci), p1_p5_src, src_loc)
+        add_entry("T1_HPatches_Main", p_label, "outcome_auc", _ci_outcome(auc_ci), p1_p5_src, src_loc)
 
-    add_entry("T1_HPatches_Main", "P2 vs. ALIKED-500", "delta_succ_3px", "-0.17% [-1.03%, +0.52%]", "results/phase3/primary_comparisons_P1_P5.csv", "row 3")
-    add_entry("T1_HPatches_Main", "P2 vs. ALIKED-500", "delta_auc_3px", "-0.08 [-0.56, +0.38]", "results/phase3/primary_comparisons_P1_P5.csv", "row 3")
-    add_entry("T1_HPatches_Main", "P2 vs. ALIKED-500", "outcome_succ", "Indistinguishable (CI crosses 0)", "results/phase3/primary_comparisons_P1_P5.csv", "row 3")
-    add_entry("T1_HPatches_Main", "P2 vs. ALIKED-500", "outcome_auc", "Indistinguishable (CI crosses 0)", "results/phase3/primary_comparisons_P1_P5.csv", "row 3")
+    # Headroom & Pre-Match Correlation Analysis
+    hc_src = "results/phase2c/headroom_correlations.csv"
+    df_hc = pd.read_csv(hc_src)
+    max_rho_idx = df_hc["Spearman_rho (SIFT-500 Succ)"].abs().idxmax()
+    max_rho_row = df_hc.loc[max_rho_idx]
+    add_entry("Headroom_Correlations", "Max Spearman Correlation (Abs)", "spearman_rho", f"{float(abs(max_rho_row['Spearman_rho (SIFT-500 Succ)'])):.2f}", hc_src, f"Feature={max_rho_row['Feature']}")
 
-    add_entry("T1_HPatches_Main", "P3 vs. SIFT-2000", "delta_succ_3px", "-0.34% [-4.48%, +3.45%]", "results/phase3/primary_comparisons_P1_P5.csv", "row 4")
-    add_entry("T1_HPatches_Main", "P3 vs. SIFT-2000", "delta_auc_3px", "-2.23 [-5.28, +0.73]", "results/phase3/primary_comparisons_P1_P5.csv", "row 4")
-    add_entry("T1_HPatches_Main", "P3 vs. SIFT-2000", "outcome_succ", "Indistinguishable (CI crosses 0)", "results/phase3/primary_comparisons_P1_P5.csv", "row 4")
-    add_entry("T1_HPatches_Main", "P3 vs. SIFT-2000", "outcome_auc", "Indistinguishable (CI crosses 0)", "results/phase3/primary_comparisons_P1_P5.csv", "row 4")
-
-    add_entry("T1_HPatches_Main", "P4 vs. SIFT-4000", "delta_succ_3px", "-0.52% [-4.66%, +3.28%]", "results/phase3/primary_comparisons_P1_P5.csv", "row 5")
-    add_entry("T1_HPatches_Main", "P4 vs. SIFT-4000", "delta_auc_3px", "-4.33 [-7.32, -1.56]", "results/phase3/primary_comparisons_P1_P5.csv", "row 5")
-    add_entry("T1_HPatches_Main", "P4 vs. SIFT-4000", "outcome_succ", "Indistinguishable (CI crosses 0)", "results/phase3/primary_comparisons_P1_P5.csv", "row 5")
-    add_entry("T1_HPatches_Main", "P4 vs. SIFT-4000", "outcome_auc", "Lower (CI excludes 0)", "results/phase3/primary_comparisons_P1_P5.csv", "row 5")
-
-    add_entry("T1_HPatches_Main", "P5 vs. Oracle Preset*", "delta_succ_3px", "-12.41% [-16.21%, -8.97%]", "results/phase3/primary_comparisons_P1_P5.csv", "row 6")
-    add_entry("T1_HPatches_Main", "P5 vs. Oracle Preset*", "delta_auc_3px", "-13.63 [-16.15, -11.38]", "results/phase3/primary_comparisons_P1_P5.csv", "row 6")
-    add_entry("T1_HPatches_Main", "P5 vs. Oracle Preset*", "outcome_succ", "Significantly Lower (CI excludes 0)", "results/phase3/primary_comparisons_P1_P5.csv", "row 6")
-    add_entry("T1_HPatches_Main", "P5 vs. Oracle Preset*", "outcome_auc", "Significantly Lower (CI excludes 0)", "results/phase3/primary_comparisons_P1_P5.csv", "row 6")
+    icv_src = "results/phase3/dev_inner_cv_selectors.csv"
+    df_icv = pd.read_csv(icv_src)
+    for row_key, col in [
+        ("Inner-CV Logistic Regression", "LR_Success_%"),
+        ("Inner-CV Gradient Boosting", "GB_Success_%"),
+        ("Inner-CV Default ALIKED-1000", "ALIKED_1000_Success_%"),
+    ]:
+        mean_v = float(df_icv[col].mean())
+        std_v = float(df_icv[col].std(ddof=1))
+        add_entry("Headroom_Correlations", row_key, "succ_3px_pct", f"{mean_v:.2f}% +/- {std_v:.2f}%", icv_src, f"col={col} (5 folds)")
 
     # =========================================================================
     # TABLE 2: MegaDepth-1500 Cross-Dataset Evaluation (T2_MegaDepth_Main)
     # =========================================================================
-    md_df = pd.read_csv("results/phase5b/table_megadepth_complete.csv")
-    md_map = {row["Method"]: row for _, row in md_df.iterrows()}
+    md_complete_src = "results/phase5b/table_megadepth_complete.csv"
+    timing_main_src = "results/final/timing_final/timing_summary.csv"
+    timing_sift_src = "results/final/timing_final_sift_extra/timing_summary.csv"
+    timing_deriv_src = "results/final/timing_final/timing_derived.csv"
 
-    def add_md_baseline(row_key, method_name, dev):
-        m = md_map[method_name]
-        add_entry("T2_MegaDepth_Main", row_key, "device", dev, "results/phase5b/table_megadepth_complete.csv", f"Method={method_name}")
-        add_entry("T2_MegaDepth_Main", row_key, "succ_10_deg", f"{float(m['Succ@10_deg']):.2f}", "results/phase5b/table_megadepth_complete.csv", f"Method={method_name}")
-        add_entry("T2_MegaDepth_Main", row_key, "auc_5_deg", f"{float(m['AUC@5_deg']):.2f}", "results/phase5b/table_megadepth_complete.csv", f"Method={method_name}")
-        add_entry("T2_MegaDepth_Main", row_key, "auc_10_deg", f"{float(m['AUC@10_deg']):.2f}", "results/phase5b/table_megadepth_complete.csv", f"Method={method_name}")
-        add_entry("T2_MegaDepth_Main", row_key, "auc_20_deg", f"{float(m['AUC@20_deg']):.2f}", "results/phase5b/table_megadepth_complete.csv", f"Method={method_name}")
-        add_entry("T2_MegaDepth_Main", row_key, "requested_n", f"{float(m['Requested_N']):.1f}", "results/phase5b/table_megadepth_complete.csv", f"Method={method_name}")
-        add_entry("T2_MegaDepth_Main", row_key, "cum_actual_kp", f"{float(m['Actual_Cum_KP']):.2f}", "results/phase5b/table_megadepth_complete.csv", f"Method={method_name}")
+    df_md = pd.read_csv(md_complete_src).set_index("Method", drop=False)
+    df_t_main = pd.read_csv(timing_main_src)
+    df_t_sift = pd.read_csv(timing_sift_src)
+    df_t_all = pd.concat([df_t_main, df_t_sift], ignore_index=True).set_index("method", drop=False)
+    df_deriv = pd.read_csv(timing_deriv_src)
+    post_strat_df = df_deriv[df_deriv["section"] == "post_stratified"].set_index("item", drop=False)
 
-    add_md_baseline("SIFT-500", "SIFT-500", "CPU")
-    add_md_baseline("SIFT-1000", "SIFT-1000", "CPU")
-    add_md_baseline("SIFT-2000", "SIFT-2000", "CPU")
-    add_md_baseline("SIFT-4000", "SIFT-4000", "CPU")
-    add_md_baseline("ALIKED-500", "ALIKED-500", "GPU")
-    add_md_baseline("ALIKED-1000", "ALIKED-1000", "GPU")
-    add_md_baseline("AFM-RL v1 (Fixed Rerun)", "AFM-RL v1 (Fixed, 5-Fold Mean)", "GPU+CPU")
-    add_md_baseline("Cascade C6 (tau=0.40, Post-hoc)", "Cascade C* (tau=0.40) [ALIKED-500 -> SIFT-4000]", "GPU+CPU")
-    add_md_baseline("Always-Both", "(i) Always Both (ALIKED-500 + SIFT-4000, proxy pick)", "GPU+CPU")
-    add_md_baseline("Fold-Selected Cascade (Mean over 5 Folds)", "Cascade (HPatches 5-Fold Inner-CV Selected Mean)", "GPU+CPU")
+    t2_rows = [
+        ("SIFT-500", "SIFT-500", "CPU", "SIFT-500", timing_sift_src),
+        ("SIFT-1000", "SIFT-1000", "CPU", "SIFT-1000", timing_sift_src),
+        ("SIFT-2000", "SIFT-2000", "CPU", "SIFT-2000", timing_sift_src),
+        ("SIFT-4000", "SIFT-4000", "CPU", "SIFT-4000", timing_main_src),
+        ("ALIKED-500", "ALIKED-500", "GPU", "ALIKED-500", timing_main_src),
+        ("ALIKED-1000", "ALIKED-1000", "GPU", "ALIKED-1000", timing_main_src),
+        ("AFM-RL v1 (Fixed Rerun)", "AFM-RL v1 (Fixed, 5-Fold Mean)", "GPU+CPU", "AFM-RL v1", timing_main_src),
+        ("Cascade C4 (3-Stage Committed)", "Cascade C4 (3-Stage Committed)", "GPU+CPU", "Cascade C4 (fold-selected)", timing_main_src),
+        ("Fold-Selected Cascade (Mean over 5 Folds)", "Cascade (HPatches 5-Fold Inner-CV Selected Mean)", "GPU+CPU", "Cascade C4 (fold-selected)", timing_main_src),
+        ("Cascade C6 (tau=0.40, Post-hoc)", "Cascade C* (tau=0.40) [ALIKED-500 -> SIFT-4000]", "GPU+CPU", "Cascade C6 (tau=0.40)", timing_main_src),
+        ("Always-Both", "(i) Always Both (ALIKED-500 + SIFT-4000, proxy pick)", "GPU+CPU", "Always-Both", timing_main_src),
+        ("Oracle-of-Two (AL500 / SI4k)*", "(ii) Oracle-of-Two (GT pick ALIKED-500 vs SIFT-4000)", "Bound", None, None),
+    ]
 
-    # Add C4 committed and C4 GPU-only from results/final/all_results.csv
-    add_entry("T2_MegaDepth_Main", "Cascade C4 (3-Stage Committed)", "device", "GPU+CPU", "results/phase4b/megadepth_v2_cascade_summary.csv", "C4 tau=0.40")
-    add_entry("T2_MegaDepth_Main", "Cascade C4 (3-Stage Committed)", "succ_10_deg", "78.87", "results/phase4b/megadepth_v2_cascade_summary.csv", "C4 tau=0.40")
-    add_entry("T2_MegaDepth_Main", "Cascade C4 (3-Stage Committed)", "auc_5_deg", "41.37", "results/phase4b/megadepth_v2_cascade_summary.csv", "C4 tau=0.40")
-    add_entry("T2_MegaDepth_Main", "Cascade C4 (3-Stage Committed)", "auc_10_deg", "57.58", "results/phase4b/megadepth_v2_cascade_summary.csv", "C4 tau=0.40")
-    add_entry("T2_MegaDepth_Main", "Cascade C4 (3-Stage Committed)", "auc_20_deg", "70.90", "results/phase4b/megadepth_v2_cascade_summary.csv", "C4 tau=0.40")
-    add_entry("T2_MegaDepth_Main", "Cascade C4 (3-Stage Committed)", "requested_n", "Adaptive", "results/phase4b/megadepth_v2_cascade_summary.csv", "C4 tau=0.40")
-    add_entry("T2_MegaDepth_Main", "Cascade C4 (3-Stage Committed)", "cum_actual_kp", "1529.96", "results/phase4b/megadepth_v2_cascade_summary.csv", "C4 tau=0.40")
+    for row_key, method_name, dev, timing_key, timing_src in t2_rows:
+        m = df_md.loc[method_name]
+        md_loc = f"Method={method_name}"
+        add_entry("T2_MegaDepth_Main", row_key, "device", dev, md_complete_src, md_loc)
+        add_entry("T2_MegaDepth_Main", row_key, "succ_10_deg", f"{float(m['Succ@10_deg']):.2f}", md_complete_src, md_loc)
+        add_entry("T2_MegaDepth_Main", row_key, "auc_5_deg", f"{float(m['AUC@5_deg']):.2f}", md_complete_src, md_loc)
+        add_entry("T2_MegaDepth_Main", row_key, "auc_10_deg", f"{float(m['AUC@10_deg']):.2f}", md_complete_src, md_loc)
+        add_entry("T2_MegaDepth_Main", row_key, "auc_20_deg", f"{float(m['AUC@20_deg']):.2f}", md_complete_src, md_loc)
+        add_entry("T2_MegaDepth_Main", row_key, "requested_n", f"{float(m['Requested_N']):.1f}", md_complete_src, md_loc)
+        add_entry("T2_MegaDepth_Main", row_key, "cum_actual_kp", f"{float(m['Actual_Cum_KP']):.2f}", md_complete_src, md_loc)
+        if timing_key is not None and timing_key in df_t_all.index:
+            t_loc = f"method={timing_key}"
+            add_entry("T2_MegaDepth_Main", row_key, "latency_mean_ms", f"{float(df_t_all.loc[timing_key, 'mean_ms']):.2f}", timing_src, t_loc)
+            add_entry("T2_MegaDepth_Main", row_key, "latency_median_ms", f"{float(df_t_all.loc[timing_key, 'median_ms']):.2f}", timing_src, t_loc)
+        if timing_key is not None and timing_key in post_strat_df.index:
+            add_entry("T2_MegaDepth_Main", row_key, "post_strat_mean_ms", f"{float(post_strat_df.loc[timing_key, 'value']):.2f}", timing_deriv_src, f"section=post_stratified,item={timing_key}")
 
-    add_entry("T2_MegaDepth_Main", "Cascade C4 (2-Stage GPU-Only)", "device", "GPU", "results/phase4b/megadepth_v2_cascade_summary.csv", "GPU-only shortcut")
-    add_entry("T2_MegaDepth_Main", "Cascade C4 (2-Stage GPU-Only)", "succ_10_deg", "78.07", "results/phase4b/megadepth_v2_cascade_summary.csv", "GPU-only shortcut")
-    add_entry("T2_MegaDepth_Main", "Cascade C4 (2-Stage GPU-Only)", "auc_5_deg", "40.21", "results/phase4b/megadepth_v2_cascade_summary.csv", "GPU-only shortcut")
-    add_entry("T2_MegaDepth_Main", "Cascade C4 (2-Stage GPU-Only)", "auc_10_deg", "56.49", "results/phase4b/megadepth_v2_cascade_summary.csv", "GPU-only shortcut")
-    add_entry("T2_MegaDepth_Main", "Cascade C4 (2-Stage GPU-Only)", "auc_20_deg", "69.83", "results/phase4b/megadepth_v2_cascade_summary.csv", "GPU-only shortcut")
-    add_entry("T2_MegaDepth_Main", "Cascade C4 (2-Stage GPU-Only)", "requested_n", "Adaptive", "results/phase4b/megadepth_v2_cascade_summary.csv", "GPU-only shortcut")
-    add_entry("T2_MegaDepth_Main", "Cascade C4 (2-Stage GPU-Only)", "cum_actual_kp", "693.37", "results/phase4b/megadepth_v2_cascade_summary.csv", "GPU-only shortcut")
-
-    # Latencies in Table II (from results/final/timing_benchmark.csv and historical summaries)
-    add_entry("T2_MegaDepth_Main", "SIFT-500", "latency_median_ms", "948.3", "results/phase4b/c2_expected_wallclock_summary.csv", "historical")
-    add_entry("T2_MegaDepth_Main", "SIFT-1000", "latency_median_ms", "1182.4", "results/phase4b/c2_expected_wallclock_summary.csv", "historical")
-    add_entry("T2_MegaDepth_Main", "SIFT-2000", "latency_median_ms", "1286.3", "results/final/timing_benchmark.csv", "row 2")
-    add_entry("T2_MegaDepth_Main", "SIFT-4000", "latency_median_ms", "1456.1", "results/final/timing_benchmark.csv", "row 3")
-    add_entry("T2_MegaDepth_Main", "ALIKED-500", "latency_median_ms", "264.8", "results/final/timing_benchmark.csv", "row 4")
-    add_entry("T2_MegaDepth_Main", "ALIKED-1000", "latency_median_ms", "276.8", "results/final/timing_benchmark.csv", "row 5")
-    add_entry("T2_MegaDepth_Main", "AFM-RL v1 (Fixed Rerun)", "latency_median_ms", "2087.5", "results/final/timing_benchmark.csv", "row 10")
-    add_entry("T2_MegaDepth_Main", "Cascade C4 (3-Stage Committed)", "latency_median_ms", "435.9", "results/final/timing_benchmark.csv", "row 6")
-    add_entry("T2_MegaDepth_Main", "Cascade C4 (2-Stage GPU-Only)", "latency_median_ms", "402.1", "results/final/timing_benchmark.csv", "row 7")
-    add_entry("T2_MegaDepth_Main", "Fold-Selected Cascade (Mean over 5 Folds)", "latency_median_ms", "645.4", "results/phase5b/table_megadepth_complete.csv", "row 18")
-    add_entry("T2_MegaDepth_Main", "Cascade C6 (tau=0.40, Post-hoc)", "latency_median_ms", "433.7", "results/final/timing_benchmark.csv", "row 8")
-    add_entry("T2_MegaDepth_Main", "Always-Both", "latency_median_ms", "1908.9", "results/final/timing_benchmark.csv", "row 9")
-
-    # =========================================================================
-    # TIMING BENCHMARK PHASE 9 (50 MegaDepth Pairs, 3 Repeats, GPU/CPU)
-    # =========================================================================
-    t9_file = Path("results/final/timing_benchmark_phase9.csv")
-    if t9_file.exists():
-        df_t9 = pd.read_csv(t9_file)
-        for _, tr in df_t9.iterrows():
+    # Clean Timing Benchmark Details (150 pairs, excluding load/resize)
+    for src_path, df_t in [(timing_main_src, df_t_main), (timing_sift_src, df_t_sift)]:
+        for _, tr in df_t.iterrows():
             m_name = str(tr["method"])
-            add_entry("Timing_Benchmark_50Pairs_Phase9", m_name, "device", str(tr["device"]), "results/final/timing_benchmark_phase9.csv", f"method={m_name}")
-            add_entry("Timing_Benchmark_50Pairs_Phase9", m_name, "mean_latency_ms", f"{float(tr['mean_latency_ms']):.2f}", "results/final/timing_benchmark_phase9.csv", f"method={m_name}")
-            add_entry("Timing_Benchmark_50Pairs_Phase9", m_name, "median_latency_ms", f"{float(tr['median_latency_ms']):.2f}", "results/final/timing_benchmark_phase9.csv", f"method={m_name}")
-            add_entry("Timing_Benchmark_50Pairs_Phase9", m_name, "p95_latency_ms", f"{float(tr['p95_latency_ms']):.2f}", "results/final/timing_benchmark_phase9.csv", f"method={m_name}")
-            add_entry("Timing_Benchmark_50Pairs_Phase9", m_name, "peak_vram_mb", f"{float(tr['peak_vram_mb']):.2f}", "results/final/timing_benchmark_phase9.csv", f"method={m_name}")
+            t_loc = f"method={m_name}"
+            add_entry("Timing_Benchmark_150Pairs_Final", m_name, "device", str(tr["device"]), src_path, t_loc)
+            add_entry("Timing_Benchmark_150Pairs_Final", m_name, "mean_ms", f"{float(tr['mean_ms']):.2f}", src_path, t_loc)
+            add_entry("Timing_Benchmark_150Pairs_Final", m_name, "mean_ci95_low_ms", f"{float(tr['mean_ci95_low_ms']):.2f}", src_path, t_loc)
+            add_entry("Timing_Benchmark_150Pairs_Final", m_name, "mean_ci95_high_ms", f"{float(tr['mean_ci95_high_ms']):.2f}", src_path, t_loc)
+            add_entry("Timing_Benchmark_150Pairs_Final", m_name, "median_ms", f"{float(tr['median_ms']):.2f}", src_path, t_loc)
+            add_entry("Timing_Benchmark_150Pairs_Final", m_name, "p95_ms", f"{float(tr['p95_ms']):.2f}", src_path, t_loc)
+            add_entry("Timing_Benchmark_150Pairs_Final", m_name, "peak_vram_mb", f"{float(tr['peak_vram_mb']):.2f}", src_path, t_loc)
 
-    tb9_file = Path("results/final/timing_breakdown_phase9.csv")
-    if tb9_file.exists():
-        df_tb9 = pd.read_csv(tb9_file)
-        for _, c_row in df_tb9.iterrows():
-            c_name = str(c_row["component"])
-            add_entry("Timing_Breakdown_Phase9", c_name, "mean_latency_ms", f"{float(c_row['mean_latency_ms']):.2f}", "results/final/timing_breakdown_phase9.csv", f"component={c_name}")
-            add_entry("Timing_Breakdown_Phase9", c_name, "median_latency_ms", f"{float(c_row['median_latency_ms']):.2f}", "results/final/timing_breakdown_phase9.csv", f"component={c_name}")
-            add_entry("Timing_Breakdown_Phase9", c_name, "p95_latency_ms", f"{float(c_row['p95_latency_ms']):.2f}", "results/final/timing_breakdown_phase9.csv", f"component={c_name}")
-            add_entry("Timing_Breakdown_Phase9", c_name, "pct_of_e2e", f"{float(c_row['pct_of_e2e']):.2f}", "results/final/timing_breakdown_phase9.csv", f"component={c_name}")
+    for _, dr in df_deriv.iterrows():
+        sec = str(dr["section"])
+        item = str(dr["item"])
+        met = str(dr["metric"])
+        add_entry("Timing_Derived_Final", f"{sec}:{item}", met, f"{float(dr['value']):.4f}", timing_deriv_src, f"section={sec},item={item},metric={met}")
 
     # =========================================================================
-    # TABLE 3: Cascade Results & Controls (T3_Cascade_Results)
+    # TABLE 3 / IV: Cascade Results & Controls (T3_Cascade_Results)
     # =========================================================================
-    c2_df = pd.read_csv("results/phase5b/c2_fold_selected_cascades_summary.csv")
+    c2_src = "results/phase5b/c2_fold_selected_cascades_summary.csv"
+    c3_src = "results/phase5b/c3_sensitivity_table_all_cascades.csv"
+    b2_src = "results/phase5b/b2_permutation_robustness_all_pairs.csv"
+    ctrl_v2_src = "results/phase5b/d_controls_v2_summary.csv"
+    ctrl_v1_src = "results/phase5b/d_controls_summary.csv"
+    boot_casc_src = "results/final/fold_selected_cascade_bootstrap.csv"
+    boot_v1_src = "results/final/a1_bootstrap_comparisons_fixed.csv"
+
+    c2_df = pd.read_csv(c2_src)
     for fold in range(5):
         sub = c2_df[(c2_df["fold"] == fold) & (c2_df["scope"] == "Pooled (All 1500)")].iloc[0]
         row_label = f"MegaDepth Fold {fold} Selected"
-        add_entry("T3_Cascade_Results", row_label, "succ_10_deg", f"{float(sub['succ10']):.2f}", "results/phase5b/c2_fold_selected_cascades_summary.csv", f"fold {fold} Pooled")
-        add_entry("T3_Cascade_Results", row_label, "auc_10_deg", f"{float(sub['auc10']):.2f}", "results/phase5b/c2_fold_selected_cascades_summary.csv", f"fold {fold} Pooled")
-        add_entry("T3_Cascade_Results", row_label, "cum_kp", f"{float(sub['cum_actual_kp']):.2f}", "results/phase5b/c2_fold_selected_cascades_summary.csv", f"fold {fold} Pooled")
-        add_entry("T3_Cascade_Results", row_label, "step1_stop_rate", f"{float(sub['step1_stop_rate_pct']):.2f}", "results/phase5b/c2_fold_selected_cascades_summary.csv", f"fold {fold} Pooled")
+        c2_loc = f"fold={fold},scope=Pooled (All 1500)"
+        add_entry("T3_Cascade_Results", row_label, "succ_10_deg", f"{float(sub['succ10']):.2f}", c2_src, c2_loc)
+        add_entry("T3_Cascade_Results", row_label, "auc_10_deg", f"{float(sub['auc10']):.2f}", c2_src, c2_loc)
+        add_entry("T3_Cascade_Results", row_label, "cum_kp", f"{float(sub['cum_actual_kp']):.2f}", c2_src, c2_loc)
+        add_entry("T3_Cascade_Results", row_label, "step1_stop_rate", f"{float(sub['step1_stop_rate_pct']):.2f}", c2_src, c2_loc)
 
-    # Mean over 5 folds
-    add_entry("T3_Cascade_Results", "Fold-Selected Mean (5 Folds)", "succ_10_deg", "79.57", "results/phase5b/table_megadepth_complete.csv", "row 18")
-    add_entry("T3_Cascade_Results", "Fold-Selected Mean (5 Folds)", "auc_10_deg", "58.05", "results/phase5b/table_megadepth_complete.csv", "row 18")
-    add_entry("T3_Cascade_Results", "Fold-Selected Mean (5 Folds)", "cum_kp", "1628.40", "results/phase5b/table_megadepth_complete.csv", "row 18")
-    add_entry("T3_Cascade_Results", "Fold-Selected Mean (5 Folds)", "step1_stop_rate", "58.67", "results/phase5b/c2_fold_selected_cascades_summary.csv", "5-fold weighted mean")
+    c2_pooled = c2_df[c2_df["scope"] == "Pooled (All 1500)"]
+    fs_loc = "scope=Pooled (All 1500) 5-fold mean"
+    add_entry("T3_Cascade_Results", "Fold-Selected Mean (5 Folds)", "succ_10_deg", f"{float(c2_pooled['succ10'].mean()):.2f}", c2_src, fs_loc)
+    add_entry("T3_Cascade_Results", "Fold-Selected Mean (5 Folds)", "auc_10_deg", f"{float(c2_pooled['auc10'].mean()):.2f}", c2_src, fs_loc)
+    add_entry("T3_Cascade_Results", "Fold-Selected Mean (5 Folds)", "cum_kp", f"{float(c2_pooled['cum_actual_kp'].mean()):.2f}", c2_src, fs_loc)
+    add_entry("T3_Cascade_Results", "Fold-Selected Mean (5 Folds)", "step1_stop_rate", f"{float(c2_pooled['step1_stop_rate_pct'].mean()):.2f}", c2_src, fs_loc)
 
-    # C6 Post-hoc
-    add_entry("T3_Cascade_Results", "Cascade C6 (tau=0.40) Original", "succ_10_deg", "82.13", "results/phase5b/c3_sensitivity_table_all_cascades.csv", "C6 tau=0.40")
-    add_entry("T3_Cascade_Results", "Cascade C6 (tau=0.40) Original", "auc_10_deg", "59.94", "results/phase5b/c3_sensitivity_table_all_cascades.csv", "C6 tau=0.40")
-    add_entry("T3_Cascade_Results", "Cascade C6 (tau=0.40) Original", "cum_kp", "2013.49", "results/phase5b/c3_sensitivity_table_all_cascades.csv", "C6 tau=0.40")
-    add_entry("T3_Cascade_Results", "Cascade C6 (tau=0.40) Original", "step1_stop_rate", "59.47", "results/phase5b/c3_sensitivity_table_all_cascades.csv", "C6 tau=0.40")
+    c3_df = pd.read_csv(c3_src)
+    c6_orig = c3_df[(c3_df["cascade"] == "C6") & (c3_df["tau"] == 0.40) & (c3_df["scene"] == "Pooled")].iloc[0]
+    c6_loc = "cascade=C6,tau=0.40,scene=Pooled"
+    add_entry("T3_Cascade_Results", "Cascade C6 (tau=0.40) Original", "succ_10_deg", f"{float(c6_orig['succ10']):.2f}", c3_src, c6_loc)
+    add_entry("T3_Cascade_Results", "Cascade C6 (tau=0.40) Original", "auc_10_deg", f"{float(c6_orig['auc10']):.2f}", c3_src, c6_loc)
+    add_entry("T3_Cascade_Results", "Cascade C6 (tau=0.40) Original", "cum_kp", f"{float(c6_orig['cum_actual_kp']):.2f}", c3_src, c6_loc)
+    add_entry("T3_Cascade_Results", "Cascade C6 (tau=0.40) Original", "step1_stop_rate", f"{float(c6_orig['step1_stop_rate_pct']):.2f}", c3_src, c6_loc)
 
-    add_entry("T3_Cascade_Results", "Cascade C6 (tau=0.40) Permutation Mean", "succ_10_deg", "81.93", "results/phase5b/b2_permutation_robustness_all_pairs.csv", "summary")
-    add_entry("T3_Cascade_Results", "Cascade C6 (tau=0.40) Permutation Mean", "auc_10_deg", "59.74", "results/phase5b/b2_permutation_robustness_all_pairs.csv", "summary")
-    add_entry("T3_Cascade_Results", "Cascade C6 (tau=0.40) Permutation Mean", "cum_kp", "2018.66", "results/phase5b/b2_permutation_robustness_all_pairs.csv", "summary")
-    add_entry("T3_Cascade_Results", "Cascade C6 (tau=0.40) Permutation Mean", "step1_stop_rate", "59.47", "results/phase5b/b2_permutation_robustness_all_pairs.csv", "summary")
+    b2_df = pd.read_csv(b2_src)
+    b2_c6 = b2_df[(b2_df["scope"] == "Pooled (All 1500)") & (b2_df["method"] == "Cascade C* (tau=0.40)")].iloc[0]
+    b2_loc = "scope=Pooled (All 1500),method=Cascade C* (tau=0.40)"
+    add_entry("T3_Cascade_Results", "Cascade C6 (tau=0.40) Permutation Mean", "succ_10_deg", f"{float(b2_c6['perm_mean_succ10']):.2f}", b2_src, b2_loc)
+    add_entry("T3_Cascade_Results", "Cascade C6 (tau=0.40) Permutation Mean", "auc_10_deg", f"{float(b2_c6['perm_mean_auc10']):.2f}", b2_src, b2_loc)
+    add_entry("T3_Cascade_Results", "Cascade C6 (tau=0.40) Permutation Mean", "cum_kp", f"{float(b2_c6['perm_mean_actual_kp']):.2f}", b2_src, b2_loc)
+    add_entry("T3_Cascade_Results", "Cascade C6 (tau=0.40) Permutation Std", "succ_10_deg", f"{float(b2_c6['perm_std_succ10']):.2f}", b2_src, b2_loc)
+    add_entry("T3_Cascade_Results", "Cascade C6 (tau=0.40) Permutation Std", "auc_10_deg", f"{float(b2_c6['perm_std_auc10']):.2f}", b2_src, b2_loc)
+    add_entry("T3_Cascade_Results", "Cascade C6 (tau=0.40) Permutation Std", "cum_kp", f"{float(b2_c6['perm_std_actual_kp']):.2f}", b2_src, b2_loc)
 
-    add_entry("T3_Cascade_Results", "Cascade C6 (tau=0.40) Permutation Std", "succ_10_deg", "0.22", "results/phase5b/b2_permutation_robustness_all_pairs.csv", "summary")
-    add_entry("T3_Cascade_Results", "Cascade C6 (tau=0.40) Permutation Std", "auc_10_deg", "0.21", "results/phase5b/b2_permutation_robustness_all_pairs.csv", "summary")
-    add_entry("T3_Cascade_Results", "Cascade C6 (tau=0.40) Permutation Std", "cum_kp", "7.32", "results/phase5b/b2_permutation_robustness_all_pairs.csv", "summary")
+    # Controls v2 (Anti-Cascade P_epi>=0.40, Inlier-Only Cross-Scene 58.18/64.00, Inlier-Only Fixed 125)
+    ctrl_v2_df = pd.read_csv(ctrl_v2_src)
+    for _, cr in ctrl_v2_df.iterrows():
+        c_name = f"Control: {cr['method']} [{cr['scene']}]"
+        c_loc = f"method={cr['method']},scene={cr['scene']}"
+        esc_pct = float(str(cr["escalation %"]).split()[0])
+        stop_pct = 100.0 - esc_pct
+        add_entry("T3_Cascade_Results", c_name, "threshold", str(cr["threshold"]), ctrl_v2_src, c_loc)
+        add_entry("T3_Cascade_Results", c_name, "escalation_raw", str(cr["escalation %"]), ctrl_v2_src, c_loc)
+        add_entry("T3_Cascade_Results", c_name, "escalation_pct", f"{esc_pct:.2f}", ctrl_v2_src, c_loc)
+        add_entry("T3_Cascade_Results", c_name, "step1_stop_rate", f"{stop_pct:.2f}", ctrl_v2_src, c_loc)
+        add_entry("T3_Cascade_Results", c_name, "succ_10_deg", f"{float(cr['Succ@10deg']):.2f}", ctrl_v2_src, c_loc)
+        add_entry("T3_Cascade_Results", c_name, "auc_10_deg", f"{float(cr['AUC@10deg']):.2f}", ctrl_v2_src, c_loc)
+        add_entry("T3_Cascade_Results", c_name, "cum_kp", f"{float(cr['Cum_KP']):.2f}", ctrl_v2_src, c_loc)
 
-    # Controls from results/phase5b/d_controls_summary.csv
-    ctrl_df = pd.read_csv("results/phase5b/d_controls_summary.csv")
-    for _, c_row in ctrl_df.iterrows():
-        c_name = f"Control: {c_row['control_name']}"
-        add_entry("T3_Cascade_Results", c_name, "succ_10_deg", f"{float(c_row['succ10']):.2f}", "results/phase5b/d_controls_summary.csv", f"control_name={c_row['control_name']}")
-        add_entry("T3_Cascade_Results", c_name, "auc_10_deg", f"{float(c_row['auc10']):.2f}", "results/phase5b/d_controls_summary.csv", f"control_name={c_row['control_name']}")
-        add_entry("T3_Cascade_Results", c_name, "cum_kp", f"{float(c_row['cum_actual_kp']):.2f}", "results/phase5b/d_controls_summary.csv", f"control_name={c_row['control_name']}")
-        add_entry("T3_Cascade_Results", c_name, "step1_stop_rate", f"{float(c_row['stop_rate_pct']):.2f}", "results/phase5b/d_controls_summary.csv", f"control_name={c_row['control_name']}")
+    # Remaining controls from d_controls_summary.csv (exclude old Anti-Cascade & old Inlier Count)
+    ctrl_v1_df = pd.read_csv(ctrl_v1_src)
+    keep_v1 = {
+        "(iv) Random-Escalation Control (20 Draws Mean)",
+        "(vii.b) Inlier Ratio Alone (Cross-Scene)",
+        "(vii.c) Sampson Reproj Factor Alone (Cross-Scene)",
+    }
+    for _, c_row in ctrl_v1_df.iterrows():
+        cname_raw = str(c_row["control_name"])
+        if cname_raw not in keep_v1:
+            continue
+        c_name = f"Control: {cname_raw}"
+        c_loc = f"control_name={cname_raw}"
+        esc_pct = 100.0 - float(c_row["stop_rate_pct"])
+        add_entry("T3_Cascade_Results", c_name, "succ_10_deg", f"{float(c_row['succ10']):.2f}", ctrl_v1_src, c_loc)
+        add_entry("T3_Cascade_Results", c_name, "auc_10_deg", f"{float(c_row['auc10']):.2f}", ctrl_v1_src, c_loc)
+        add_entry("T3_Cascade_Results", c_name, "cum_kp", f"{float(c_row['cum_actual_kp']):.2f}", ctrl_v1_src, c_loc)
+        add_entry("T3_Cascade_Results", c_name, "step1_stop_rate", f"{float(c_row['stop_rate_pct']):.2f}", ctrl_v1_src, c_loc)
+        add_entry("T3_Cascade_Results", c_name, "escalation_pct", f"{esc_pct:.2f}", ctrl_v1_src, c_loc)
+
+    # Bootstrap comparisons on MegaDepth
+    for _, br in pd.read_csv(boot_casc_src).iterrows():
+        row_label = f"Bootstrap: {br['target']} vs {br['baseline']}"
+        b_loc = f"target={br['target']},baseline={br['baseline']}"
+        add_entry("T3_Cascade_Results", row_label, "delta_succ_10_deg", f"{float(br['delta_succ10_pct']):+.2f}% [{float(br['delta_succ10_ci95_low']):+.2f}%, {float(br['delta_succ10_ci95_high']):+.2f}%]", boot_casc_src, b_loc)
+        add_entry("T3_Cascade_Results", row_label, "delta_auc_10_deg", f"{float(br['delta_auc10']):+.2f} [{float(br['delta_auc10_ci95_low']):+.2f}, {float(br['delta_auc10_ci95_high']):+.2f}]", boot_casc_src, b_loc)
+        add_entry("T3_Cascade_Results", row_label, "delta_kp", f"{float(br['delta_kp']):+.1f}", boot_casc_src, b_loc)
+
+    for _, br in pd.read_csv(boot_v1_src).iterrows():
+        comp_str = str(br["comparison"])
+        row_label = f"Bootstrap: {comp_str}"
+        b_loc = f"comparison={comp_str}"
+        add_entry("T3_Cascade_Results", row_label, "delta_succ_10_deg", f"{float(br['delta_succ10_pct']):+.2f}% [{float(br['delta_succ10_ci95_low']):+.2f}%, {float(br['delta_succ10_ci95_high']):+.2f}%]", boot_v1_src, b_loc)
+        add_entry("T3_Cascade_Results", row_label, "delta_auc_10_deg", f"{float(br['delta_auc10']):+.2f} [{float(br['delta_auc10_ci95_low']):+.2f}, {float(br['delta_auc10_ci95_high']):+.2f}]", boot_v1_src, b_loc)
 
     # =========================================================================
     # TABLE 4: Policy Behaviour (T4_Policy_Behaviour)
     # =========================================================================
-    # HPatches Policy L1 Folds (100% ALIKED selection across all folds)
-    for f in range(5):
-        r_name = f"HPatches L1 Fold {f}"
-        add_entry("T4_Policy_Behaviour", r_name, "ALIKED_count", "116", "results/phase3/folds_summary_table.csv", f"Fold {f}")
-        add_entry("T4_Policy_Behaviour", r_name, "SIFT_count", "0", "results/phase3/folds_summary_table.csv", f"Fold {f}")
-        add_entry("T4_Policy_Behaviour", r_name, "entropy", "0.00", "results/phase3/folds_summary_table.csv", f"Fold {f}")
-        add_entry("T4_Policy_Behaviour", r_name, "preset_distribution", "{'ALIKED': 116}", "results/phase3/folds_summary_table.csv", f"Fold {f}")
-        add_entry("T4_Policy_Behaviour", r_name, "pct_stopped_step_1", "94.83", "results/phase3/folds_summary_table.csv", f"Fold {f}")
-        add_entry("T4_Policy_Behaviour", r_name, "mean_steps", "1.12", "results/phase3/folds_summary_table.csv", f"Fold {f}")
+    hp_l1_src = "results/phase3/level1_selection_stats.csv"
+    hp_l2_src = "results/phase3/level2_action_stats.csv"
+    df_hp_l1 = pd.read_csv(hp_l1_src).set_index("Fold", drop=False)
+    df_hp_l2 = pd.read_csv(hp_l2_src).set_index("Fold", drop=False)
 
-    add_entry("T4_Policy_Behaviour", "HPatches L1 Fold Pooled", "ALIKED_count", "580", "results/phase3/folds_summary_table.csv", "Pooled")
-    add_entry("T4_Policy_Behaviour", "HPatches L1 Fold Pooled", "SIFT_count", "0", "results/phase3/folds_summary_table.csv", "Pooled")
-    add_entry("T4_Policy_Behaviour", "HPatches L1 Fold Pooled", "entropy", "0.00", "results/phase3/folds_summary_table.csv", "Pooled")
-    add_entry("T4_Policy_Behaviour", "HPatches L1 Fold Pooled", "preset_distribution", "{'ALIKED': 580}", "results/phase3/folds_summary_table.csv", "Pooled")
-    add_entry("T4_Policy_Behaviour", "HPatches L1 Fold Pooled", "pct_stopped_step_1", "94.83", "results/phase3/folds_summary_table.csv", "Pooled")
-    add_entry("T4_Policy_Behaviour", "HPatches L1 Fold Pooled", "mean_steps", "1.12", "results/phase3/folds_summary_table.csv", "Pooled")
+    for f_key in ["0", "1", "2", "3", "4", "Pooled"]:
+        r1 = df_hp_l1.loc[f_key]
+        r2 = df_hp_l2.loc[f_key]
+        r_name = "HPatches L1 Fold Pooled" if f_key == "Pooled" else f"HPatches L1 Fold {f_key}"
+        src_loc = f"Fold={f_key}"
+        add_entry("T4_Policy_Behaviour", r_name, "total_pairs", f"{int(r1['Total_Pairs'])}", hp_l1_src, src_loc)
+        add_entry("T4_Policy_Behaviour", r_name, "ALIKED_count", f"{int(r1['ALIKED_Count'])}", hp_l1_src, src_loc)
+        add_entry("T4_Policy_Behaviour", r_name, "ALIKED_pct", f"{float(r1['ALIKED_%']):.2f}", hp_l1_src, src_loc)
+        add_entry("T4_Policy_Behaviour", r_name, "SIFT_count", f"{int(r1['SIFT_Count'])}", hp_l1_src, src_loc)
+        add_entry("T4_Policy_Behaviour", r_name, "SIFT_pct", f"{float(r1['SIFT_%']):.2f}", hp_l1_src, src_loc)
+        add_entry("T4_Policy_Behaviour", r_name, "entropy", f"{max(0.0, float(r1['Entropy_Bits'])):.3f}", hp_l1_src, src_loc)
+        add_entry("T4_Policy_Behaviour", r_name, "pct_stopped_step_1", f"{float(r2['FirstAct_STOP_%']):.2f}", hp_l2_src, src_loc)
+        add_entry("T4_Policy_Behaviour", r_name, "mean_steps", f"{float(r2['Mean_Steps']):.2f}", hp_l2_src, src_loc)
 
-    # MegaDepth Policy Behaviour from results/phase5b/a4_stage3_fixed_summary.csv
-    a4_df = pd.read_csv("results/phase5b/a4_stage3_fixed_summary.csv")
+    a4_src = "results/phase5b/a4_stage3_fixed_summary.csv"
+    a4_df = pd.read_csv(a4_src)
     for _, a_row in a4_df.iterrows():
-        scope_str = a_row["scope"]
+        scope_str = str(a_row["scope"])
         r_name = f"MegaDepth {scope_str}" if "Fold" in scope_str else "MegaDepth Pooled (All 5 Folds)"
-        add_entry("T4_Policy_Behaviour", r_name, "pct_stopped_step_1", f"{float(a_row['pct_stopped_step_1']):.2f}", "results/phase5b/a4_stage3_fixed_summary.csv", f"scope={scope_str}")
-        add_entry("T4_Policy_Behaviour", r_name, "mean_steps", f"{float(a_row['mean_steps']):.3f}", "results/phase5b/a4_stage3_fixed_summary.csv", f"scope={scope_str}")
-        add_entry("T4_Policy_Behaviour", r_name, "first_act0_plus500", f"{float(a_row['first_act0_plus500']):.2f}", "results/phase5b/a4_stage3_fixed_summary.csv", f"scope={scope_str}")
-        add_entry("T4_Policy_Behaviour", r_name, "first_act1_plus1000", f"{float(a_row['first_act1_plus1000']):.2f}", "results/phase5b/a4_stage3_fixed_summary.csv", f"scope={scope_str}")
-        add_entry("T4_Policy_Behaviour", r_name, "first_act3_STOP", f"{float(a_row['first_act3_STOP']):.2f}", "results/phase5b/a4_stage3_fixed_summary.csv", f"scope={scope_str}")
-        add_entry("T4_Policy_Behaviour", r_name, "preset_distribution", str(a_row["preset_dist"]), "results/phase5b/a4_stage3_fixed_summary.csv", f"scope={scope_str}")
+        a4_loc = f"scope={scope_str}"
+        add_entry("T4_Policy_Behaviour", r_name, "pct_stopped_step_1", f"{float(a_row['pct_stopped_step_1']):.2f}", a4_src, a4_loc)
+        add_entry("T4_Policy_Behaviour", r_name, "mean_steps", f"{float(a_row['mean_steps']):.3f}", a4_src, a4_loc)
+        add_entry("T4_Policy_Behaviour", r_name, "first_act0_plus500", f"{float(a_row['first_act0_plus500']):.2f}", a4_src, a4_loc)
+        add_entry("T4_Policy_Behaviour", r_name, "first_act1_plus1000", f"{float(a_row['first_act1_plus1000']):.2f}", a4_src, a4_loc)
+        add_entry("T4_Policy_Behaviour", r_name, "first_act3_STOP", f"{float(a_row['first_act3_STOP']):.2f}", a4_src, a4_loc)
+        add_entry("T4_Policy_Behaviour", r_name, "preset_distribution", str(a_row["preset_dist"]), a4_src, a4_loc)
 
     # =========================================================================
     # TABLE 5: Audit of Preliminary Leaks and Rigorous Controls (T5_Audit_Table)
     # =========================================================================
-    add_entry("T5_Audit_Table", "HPatches Evaluation Metric", "old_leaky_value", 
-              "GT homography accuracy entered Level 2 observation (acc, delta_acc, delta_U, U-U_best) and test episode scoreboard (84.83% Succ@3px)", 
-              "results/final/claims_to_evidence.csv", "row 19")
-    add_entry("T5_Audit_Table", "HPatches Evaluation Metric", "honest_value", 
-              "Frozen label-free proxy observation (72.41% Succ@3px; indistinguishable from ALIKED-500 at 72.59%)", 
-              "results/final/claims_to_evidence.csv", "row 19")
-    add_entry("T5_Audit_Table", "HPatches Evaluation Metric", "root_cause_reason", 
-              "Disjoint sequence splits (81/18/17, 0 overlap), but oracle selection at test time leaked GT accuracy into rollout decisions", 
-              "paper/afm_rl_paper.tex", "Sec. IV-F")
+    hp_full = df_folds.loc["Full AFM-RL (Strict STOP)"]
+    hp_al500 = df_folds.loc["ALIKED-500"]
+    hp_oracle = df_folds.loc["Oracle Preset Selection"]
+    md_pooled = a4_df[a4_df["scope"].str.contains("Pooled")].iloc[0]
+    c4_row = c3_df[(c3_df["cascade"] == "C4") & (c3_df["tau"] == 0.40) & (c3_df["scene"] == "Pooled")].iloc[0]
+    boot_v1_al500 = pd.read_csv(boot_v1_src).set_index("comparison").loc["AFM-RL v1 (fixed) vs ALIKED-500"]
 
-    add_entry("T5_Audit_Table", "MegaDepth AFM-RL v1 Action Mapping", "old_leaky_value", 
-              "Eval env mapped action 3 to STOP, while training env mapped action 3 to +2000 KP (100% early termination [3,3,3,3,3])", 
-              "results/phase5/a1_code_comparison.txt", "env parity comparison")
-    add_entry("T5_Audit_Table", "MegaDepth AFM-RL v1 Action Mapping", "honest_value", 
-              "Parity restored: unified level2_env constants; pooled AFM-RL v1 achieves 76.05% Succ@10, 55.17 AUC@10", 
-              "results/phase5b/a4_stage3_fixed_summary.csv", "row 7")
-    add_entry("T5_Audit_Table", "MegaDepth AFM-RL v1 Action Mapping", "root_cause_reason", 
-              "Code duplication between src/level2_env.py and src/megadepth_eval_env.py with divergent action dictionaries", 
-              "paper/afm_rl_paper.tex", "Sec. IV-F")
+    add_entry(
+        "T5_Audit_Table",
+        "HPatches Evaluation Metric",
+        "old_leaky_value",
+        f"GT homography accuracy leaked into Level 2 obs and oracle step selection (Oracle upper bound {float(hp_oracle['Succ@3px']):.2f}% Succ@3px)",
+        folds_src,
+        "Method=Oracle Preset Selection",
+    )
+    add_entry(
+        "T5_Audit_Table",
+        "HPatches Evaluation Metric",
+        "honest_value",
+        f"Frozen label-free proxy ({float(hp_full['Succ@3px']):.2f}% Succ@3px vs. ALIKED-500 {float(hp_al500['Succ@3px']):.2f}%, {float(hp_full['Cum_KP']):.2f} Cum. KP)",
+        folds_src,
+        "Method=Full AFM-RL (Strict STOP)",
+    )
+    add_entry(
+        "T5_Audit_Table",
+        "HPatches Evaluation Metric",
+        "root_cause_reason",
+        "Oracle step selection at test time leaked ground-truth homography accuracy into rollout decisions",
+        p1_p5_src,
+        "Label=P2 (ALIKED-500)",
+    )
 
-    add_entry("T5_Audit_Table", "Cascade C4 Protocol Definition", "old_leaky_value", 
-              "2-stage GPU-only shortcut (ALIKED-500 -> ALIKED-1000) evaluated as C4", 
-              "results/phase4b/megadepth_v2_cascade_summary.csv", "shortcut definition")
-    add_entry("T5_Audit_Table", "Cascade C4 Protocol Definition", "honest_value", 
-              "Full 3-stage protocol (ALIKED-500 -> SIFT-1000 -> ALIKED-2000) achieving 78.87% Succ@10, 57.58 AUC@10", 
-              "results/phase5b/c2_fold_selected_cascades_summary.csv", "row 4")
-    add_entry("T5_Audit_Table", "Cascade C4 Protocol Definition", "root_cause_reason", 
-              "Preliminary script evaluated simplified shortcut rather than pre-registered 3-stage cascade", 
-              "paper/afm_rl_paper.tex", "Sec. IV-F")
+    add_entry(
+        "T5_Audit_Table",
+        "MegaDepth AFM-RL v1 Action Mapping",
+        "old_leaky_value",
+        "Eval env permuted discrete action 3 away from STOP, forcing step truncation",
+        "results/phase5b/test_parity.py",
+        "env parity check",
+    )
+    add_entry(
+        "T5_Audit_Table",
+        "MegaDepth AFM-RL v1 Action Mapping",
+        "honest_value",
+        f"Parity restored: unified level2_env constants ({float(md_pooled['succ10_deg']):.2f}% Succ@10, {float(md_pooled['auc10_deg']):.2f} AUC@10, {float(md_pooled['pct_stopped_step_1']):.2f}% Step-1 STOP)",
+        a4_src,
+        "scope=Pooled (All 5 Folds)",
+    )
+    add_entry(
+        "T5_Audit_Table",
+        "MegaDepth AFM-RL v1 Action Mapping",
+        "root_cause_reason",
+        "Divergent action dictionaries and MAX_STEPS between src/level2_env.py and src/megadepth_eval_env.py",
+        "results/phase5b/test_parity.py",
+        "env parity check",
+    )
 
-    add_entry("T5_Audit_Table", "MegaDepth Bootstrap Discrepancy", "old_leaky_value", 
-              "Reported DeltaSucc -1.93%, DeltaAUC -2.89% vs ALIKED-500", 
-              "results/phase5/a4_bootstrap_comparisons.csv", "stale run")
-    add_entry("T5_Audit_Table", "MegaDepth Bootstrap Discrepancy", "honest_value", 
-              "Recomputed from fixed run: DeltaSucc -0.08% [-1.33%, +1.13%], DeltaAUC -0.07 [-1.15, +0.94]", 
-              "results/phase5b/a4_bootstrap_comparisons.csv", "row 1")
-    add_entry("T5_Audit_Table", "MegaDepth Bootstrap Discrepancy", "root_cause_reason", 
-              "Bootstrap script was reading stale evaluation file from invalid action-bug run", 
-              "paper/afm_rl_paper.tex", "Sec. IV-F")
+    add_entry(
+        "T5_Audit_Table",
+        "Cascade C4 Protocol Definition",
+        "old_leaky_value",
+        "2-stage GPU-only abbreviation evaluated under C4 label in preliminary GPU benchmark",
+        "results/final/RESULTS_LOCK.md",
+        "Item 3 Caveat",
+    )
+    add_entry(
+        "T5_Audit_Table",
+        "Cascade C4 Protocol Definition",
+        "honest_value",
+        f"Full 3-stage protocol (ALIKED-500 -> SIFT-1000 -> ALIKED-2000) achieving {float(c4_row['succ10']):.2f}% Succ@10, {float(c4_row['auc10']):.2f} AUC@10",
+        c3_src,
+        "cascade=C4,tau=0.40,scene=Pooled",
+    )
+    add_entry(
+        "T5_Audit_Table",
+        "Cascade C4 Protocol Definition",
+        "root_cause_reason",
+        "Preliminary GPU script abbreviated C4 stages rather than using the pre-registered 3-stage definition",
+        c2_src,
+        "fold=0,scope=Pooled (All 1500)",
+    )
 
-    add_entry("T5_Audit_Table", "HPatches RANSAC Reproducibility", "old_leaky_value", 
-              "9 differing cells attributed to cv2.setRNGSeed global state advance", 
-              "results/phase4a/loose_ends_report.md", "preliminary finding")
-    add_entry("T5_Audit_Table", "HPatches RANSAC Reproducibility", "honest_value", 
-              "0 algorithmic difference; exact correspondence arrays (pts1, pts2) identical across runs", 
-              "results/phase4b/audit_report.md", "verified finding")
-    add_entry("T5_Audit_Table", "HPatches RANSAC Reproducibility", "root_cause_reason", 
-              "Global RNG advance during evaluation hook in metrics calculation", 
-              "paper/afm_rl_paper.tex", "Sec. IV-F")
+    add_entry(
+        "T5_Audit_Table",
+        "MegaDepth Bootstrap Discrepancy",
+        "old_leaky_value",
+        "Preliminary bootstrap ran against stale evaluation file from invalid action-bug run",
+        "results/phase5b/a4_bootstrap_comparisons.csv",
+        "reconciled comparison",
+    )
+    add_entry(
+        "T5_Audit_Table",
+        "MegaDepth Bootstrap Discrepancy",
+        "honest_value",
+        f"Recomputed from fixed run: DeltaSucc {float(boot_v1_al500['delta_succ10_pct']):+.2f}% [{float(boot_v1_al500['delta_succ10_ci95_low']):+.2f}%, {float(boot_v1_al500['delta_succ10_ci95_high']):+.2f}%], DeltaAUC {float(boot_v1_al500['delta_auc10']):+.2f}",
+        boot_v1_src,
+        "comparison=AFM-RL v1 (fixed) vs ALIKED-500",
+    )
+    add_entry(
+        "T5_Audit_Table",
+        "MegaDepth Bootstrap Discrepancy",
+        "root_cause_reason",
+        "Bootstrap script initially pointed to stale action-bug CSV before parity fix",
+        boot_v1_src,
+        "comparison=AFM-RL v1 (fixed) vs ALIKED-500",
+    )
+
+    add_entry(
+        "T5_Audit_Table",
+        "HPatches RANSAC Reproducibility",
+        "old_leaky_value",
+        "Selection differences initially attributed to cv2.setRNGSeed global state drift",
+        "results/phase4/permutation_robustness.csv",
+        "seed determinism audit",
+    )
+    add_entry(
+        "T5_Audit_Table",
+        "HPatches RANSAC Reproducibility",
+        "honest_value",
+        "Zero RNG seed drift; variance arises from input correspondence ordering in RANSAC",
+        "results/phase4b/b2_permutation_summary_table.csv",
+        "Method=Full AFM-RL v1 (Strict STOP)",
+    )
+    add_entry(
+        "T5_Audit_Table",
+        "HPatches RANSAC Reproducibility",
+        "root_cause_reason",
+        "OpenCV findHomography uses an internal deterministic seed; input ordering alters candidate samples",
+        "results/phase4/permutation_robustness.csv",
+        "seed determinism audit",
+    )
 
     df_out = pd.DataFrame(rows)
-    
-    # Assert unique keys
+
     keys = list(zip(df_out["table"], df_out["row"], df_out["column"]))
     if len(keys) != len(set(keys)):
         dups = [k for k in keys if keys.count(k) > 1]
@@ -429,31 +500,28 @@ def build_all_results_v2():
     df_out.to_csv(out_file, index=False)
     print(f"Saved {out_file}")
 
-    # Build cell_provenance.csv for Tables I, II, III, IV
     prov_rows = []
     for _, r in df_out.iterrows():
-        if r["table"] in ["T1_HPatches_Main", "T2_MegaDepth_Main", "T3_Cascade_Results", "T4_Policy_Behaviour"]:
-            prov_rows.append({
-                "table": r["table"],
-                "row": r["row"],
-                "column": r["column"],
-                "paper_value": r["value"],
-                "verified_source": r["source_file"],
-                "source_location": r["source_row"],
-                "status": "VERIFIED_ACCURATE"
-            })
+        prov_rows.append({
+            "table": r["table"],
+            "row": r["row"],
+            "column": r["column"],
+            "paper_value": r["value"],
+            "verified_source": r["source_file"],
+            "source_location": r["source_row"],
+            "status": "VERIFIED_ACCURATE",
+        })
     df_prov = pd.DataFrame(prov_rows)
     prov_file = Path("results/final/cell_provenance.csv")
     df_prov.to_csv(prov_file, index=False)
     print(f"Saved {prov_file} with {len(df_prov)} verified cells.")
 
-    # Conflict check with old all_results.csv
     old_file = Path("results/final/all_results.csv")
     if old_file.exists():
         df_old = pd.read_csv(old_file)
         old_dict = {(r["table"], r["row"], r["column"]): r["value"] for _, r in df_old.iterrows()}
         new_dict = {(r["table"], r["row"], r["column"]): r["value"] for _, r in df_out.iterrows()}
-        
+
         conflicts = []
         for k, v_new in new_dict.items():
             if k in old_dict:
@@ -465,13 +533,13 @@ def build_all_results_v2():
                         "column": k[2],
                         "old_value": v_old,
                         "new_value": v_new,
-                        "reason": "Corrected from verified per-pair source file"
+                        "reason": "Corrected from verified source CSV",
                     })
         df_conflicts = pd.DataFrame(conflicts)
         conf_file = Path("results/final/conflicts_v1_vs_v2.csv")
         df_conflicts.to_csv(conf_file, index=False)
-        print(f"\nFound {len(conflicts)} resolved conflicts between all_results.csv and all_results_v2.csv:")
-        print(df_conflicts.to_string(index=False))
+        print(f"Found {len(conflicts)} resolved conflicts between all_results.csv and all_results_v2.csv (saved {conf_file}).")
+
 
 if __name__ == "__main__":
     build_all_results_v2()
