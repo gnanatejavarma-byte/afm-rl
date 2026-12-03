@@ -439,6 +439,170 @@ def generate_table5_audit(res):
     print(f"Saved {out_file}")
 
 
+def generate_table6_appendix_ablations():
+    print("Generating Table 6 (Appendix): RL Reward Sweep, Seeds & Classifier Ablations...")
+    df_b4 = pd.read_csv("results/final/extra_analyses/b4_sweep_and_seed_summary.csv")
+    df_b5 = pd.read_csv("results/final/extra_analyses/b5_level1_vs_simple_classifiers.csv")
+    df_b6 = pd.read_csv("results/final/extra_analyses/b6_outer_fold_classifiers.csv")
+
+    def _pm_tex(val):
+        s = str(val).strip()
+        if "±" in s:
+            return f"${s.replace('±', r' \pm ')}$"
+        return s
+
+    b4_lines = []
+    for _, r in df_b4.iterrows():
+        lam_val = r["lam"]
+        step_val = r["step_penalty"]
+        setting_lbl = f"$\\lambda={lam_val},\\ c_{{\\text{{step}}}}={step_val}$"
+        status = str(r["run_status"]).strip()
+        if status == "not run":
+            b4_lines.append(
+                f"{setting_lbl} & Not run & -- & -- & -- & -- & -- \\\\"
+            )
+            continue
+        seed_lbl = "3 seeds" if int(r["n_seeds"]) > 1 else "1 seed"
+        succ_txt = _pm_tex(str(r["Succ@3px mean±std"]).replace(" (1 seed)", ""))
+        auc_txt = _pm_tex(str(r["AUC@3px mean±std"]).replace(" (1 seed)", ""))
+        kp_txt = _pm_tex(r["Cum_KP corrected"])
+        stop_txt = _pm_tex(r["Step1_STOP %"])
+        ci_txt = str(r["delta vs ALIKED-500 with CI"]).strip()
+        b4_lines.append(
+            f"{setting_lbl} & {seed_lbl} & {succ_txt} & {auc_txt} & {kp_txt} & {stop_txt} & {ci_txt} \\\\"
+        )
+
+    b6_lines = []
+    for _, r in df_b6.iterrows():
+        clf = "Logistic Regression" if str(r["classifier"]) == "LogisticRegression" else "Random Forest"
+        base = str(r["baseline"]).replace("Level 1 (L1 Preset + Fixed-1000)", "Level 1 (L1 + Fixed-1000)")
+        d_succ = f"{float(r['delta_succ_3px_pct']):+.2f}\\% [{float(r['delta_succ_ci95_low']):+.2f}, {float(r['delta_succ_ci95_high']):+.2f}]"
+        d_auc = f"{float(r['delta_auc_3px']):+.2f} [{float(r['delta_auc_ci95_low']):+.2f}, {float(r['delta_auc_ci95_high']):+.2f}]"
+        excl = "Yes" if bool(r["succ_ci95_excludes_0"]) else "No"
+        b6_lines.append(
+            f"{clf} & {base} & {float(r['aliked_pick_pct']):.2f} & "
+            f"{float(r['classifier_succ_3px_pct']):.2f} & {float(r['baseline_succ_3px_pct']):.2f} & "
+            f"{d_succ} & {d_auc} & {excl} \\\\"
+        )
+
+    b5_inner = df_b5[(df_b5["eval_split"] == "Inner_CV_TrainVal_GroupKFold") & (df_b5["fold"].astype(str).str.startswith("Mean"))].iloc[0]
+    lr_cv = str(b5_inner["LR_Success_%"]).replace("±", r"\pm")
+    gb_cv = str(b5_inner["GB_Success_%"]).replace("±", r"\pm")
+    ic_cv = str(b5_inner["Inner_Cascade_Success_%"]).replace("±", r"\pm")
+    al_cv = str(b5_inner["ALIKED_1000_Success_%"]).replace("±", r"\pm")
+
+    tex = [
+        r"% Data Table T6 (Appendix B): Reward-Penalty Sweep, Multi-Seed Stability & Classifier Ablations",
+        r"% Generated programmatically by results/final/regenerate_tables.py",
+        r"\begin{table*}[t]",
+        r"\centering",
+        r"\footnotesize",
+        r"\setlength{\tabcolsep}{3pt}",
+        r"\caption{Appendix ablations on HPatches: (a) partial reward-penalty ($\lambda, c_{\text{step}}$) sweep and 3-seed stability on pooled Folds 0--1 ($n=230$ pairs, Full AFM-RL Strict STOP); (b) outer-fold supervised classifiers vs.\ Level~1 and ALIKED-1000 across all 580 test pairs (116 sequence clusters).}",
+        r"\label{tab:app_ablations}",
+        r"\resizebox{\textwidth}{!}{%",
+        r"\begin{tabular}{lcccccc}",
+        r"\hline",
+        r"\multicolumn{7}{l}{\textit{(a) Reward-Penalty Sweep \& 3-Seed Stability on Pooled Folds 0--1 ($n=230$ pairs)}} \\",
+        r"\textbf{Reward Setting} & \textbf{Runs} & \textbf{Succ@3px (\%)} & \textbf{AUC@3px} & \textbf{Cum. KP} & \textbf{Step-1 STOP (\%)} & \textbf{$\Delta$Succ vs.\ ALIKED-500 (95\% CI)} \\",
+        r"\hline",
+        *b4_lines,
+        r"\hline",
+        r"\end{tabular}%",
+        r"}",
+        r"\par\medskip",
+        r"\resizebox{\textwidth}{!}{%",
+        r"\begin{tabular}{llcccccc}",
+        r"\hline",
+        r"\multicolumn{8}{l}{\textit{(b) Supervised Classifiers on 9 Pre-Match Image Statistics vs.\ Level~1 \& ALIKED-1000 (Outer 580 Test Pairs, 116 Clusters)}} \\",
+        r"\textbf{Classifier} & \textbf{Reference Baseline} & \textbf{ALIKED (\%)} & \textbf{Clf. Succ (\%)} & \textbf{Ref. Succ (\%)} & \textbf{$\Delta$Succ@3px (95\% CI)} & \textbf{$\Delta$AUC@3px (95\% CI)} & \textbf{Succ CI $\neq 0$} \\",
+        r"\hline",
+        *b6_lines,
+        r"\hline",
+        f"\\multicolumn{{8}}{{l}}{{\\footnotesize Inner 5-fold GroupKFold Succ@3px (mean $\\pm$ std): LogReg ${lr_cv}\\%$, GradBoost ${gb_cv}\\%$, Inner Cascade ${ic_cv}\\%$, ALIKED-1000 ${al_cv}\\%$.}} \\\\",
+        r"\end{tabular}%",
+        r"}",
+        r"\par\vspace{2pt}\footnotesize Note: Sweep covers Folds 0--1 only; setting $\lambda=0.05,\ c_{\text{step}}=0.0$ was not run. All 3-seed paired bootstrap CIs vs.\ ALIKED-500 and ALIKED-1000 cross zero.",
+        r"\end{table*}",
+    ]
+    out_file = TABLES_DIR / "tab_appendix_ablations.tex"
+    out_file.write_text("\n".join(tex) + "\n", encoding="utf-8")
+    print(f"Saved {out_file}")
+
+
+def generate_table7_appendix_cascade_splits():
+    print("Generating Table 7 (Appendix): HPatches Matched Cascade CIs & MegaDepth Per-Scene Breakdown...")
+    df_b1 = pd.read_csv("results/final/extra_analyses/b1_hpatches_cascade_bootstrap.csv")
+    df_b2 = pd.read_csv("results/final/extra_analyses/b2_megadepth_per_scene_bootstrap.csv", dtype={"scene": str})
+
+    b1_matched = df_b1[df_b1["status"] == "matched"]
+    b1_lines = []
+    for _, r in b1_matched.iterrows():
+        mode = "3-Perm Mean" if "3-perm" in str(r["cascade_mode"]) else "Orig. Order (perm0)"
+        d_succ = f"{float(r['delta_succ_3px_pct']):+.2f}\\% [{float(r['delta_succ_ci95_low']):+.2f}, {float(r['delta_succ_ci95_high']):+.2f}]"
+        d_auc = f"{float(r['delta_auc_3px']):+.2f} [{float(r['delta_auc_ci95_low']):+.2f}, {float(r['delta_auc_ci95_high']):+.2f}]"
+        s_sig = "Yes" if bool(r["succ_ci95_excludes_0"]) else "No"
+        a_sig = "Yes" if bool(r["auc_ci95_excludes_0"]) else "No"
+        b1_lines.append(
+            f"{mode} & {r['baseline']} & {float(r['cascade_succ_3px_pct']):.2f} & "
+            f"{float(r['baseline_succ_3px_pct']):.2f} & {d_succ} & {d_auc} & {s_sig} / {a_sig} \\\\"
+        )
+
+    b2_lines = []
+    for _, r in df_b2.iterrows():
+        meth = (
+            str(r["method"])
+            .replace("Inlier-Only Cross-Scene (64.00/58.18)", "Inlier-Only (Cross)")
+            .replace("(tau=0.40)", r"($\tau=0.40$)")
+        )
+        meth_base = f"{meth} vs.\\ {r['baseline']}"
+        d_succ = f"{float(r['delta_succ10_pct']):+.2f}\\% [{float(r['delta_succ_ci95_low']):+.2f}, {float(r['delta_succ_ci95_high']):+.2f}]"
+        d_auc = f"{float(r['delta_auc10']):+.2f} [{float(r['delta_auc_ci95_low']):+.2f}, {float(r['delta_auc_ci95_high']):+.2f}]"
+        d_kp = f"{float(r['delta_kp']):+.1f} [{float(r['delta_kp_ci95_low']):+.1f}, {float(r['delta_kp_ci95_high']):+.1f}]"
+        b2_lines.append(
+            f"Scene {r['scene']} ({int(r['n_pairs'])}) & {meth_base} & "
+            f"{float(r['method_succ10_pct']):.2f} & {float(r['baseline_succ10_pct']):.2f} & "
+            f"{d_succ} & {d_auc} & {d_kp} \\\\"
+        )
+
+    tex = [
+        r"% Data Table T7 (Appendix C): HPatches Matched-Baseline Cascade CIs & MegaDepth Per-Scene Breakdown",
+        r"% Generated programmatically by results/final/regenerate_tables.py",
+        r"\begin{table*}[t]",
+        r"\centering",
+        r"\footnotesize",
+        r"\setlength{\tabcolsep}{3pt}",
+        r"\caption{Appendix cascade generalization breakdown: (a) HPatches matched-order sequence-clustered bootstrap comparisons (580 pairs, 116 clusters); (b) MegaDepth-1500 per-scene reference-image clustered bootstrap breakdown on Scene 0015 (600 pairs, 350 clusters) and Scene 0022 (900 pairs, 564 clusters).}",
+        r"\label{tab:app_cascade_splits}",
+        r"\resizebox{\textwidth}{!}{%",
+        r"\begin{tabular}{llccccc}",
+        r"\hline",
+        r"\multicolumn{7}{l}{\textit{(a) HPatches Fold-Selected Cascade Matched-Order Bootstrap (580 Pairs, 116 Clusters)}} \\",
+        r"\textbf{Cascade Eval Mode} & \textbf{Matched Baseline} & \textbf{Casc. Succ (\%)} & \textbf{Base. Succ (\%)} & \textbf{$\Delta$Succ@3px (95\% CI)} & \textbf{$\Delta$AUC@3px (95\% CI)} & \textbf{Excl.\ 0 (S/A)} \\",
+        r"\hline",
+        *b1_lines,
+        r"\hline",
+        r"\end{tabular}%",
+        r"}",
+        r"\par\medskip",
+        r"\resizebox{\textwidth}{!}{%",
+        r"\begin{tabular}{llccccc}",
+        r"\hline",
+        r"\multicolumn{7}{l}{\textit{(b) MegaDepth Per-Scene Clustered Bootstrap Breakdown}} \\",
+        r"\textbf{Scene (Pairs)} & \textbf{Cascade vs.\ Baseline} & \textbf{Casc. Succ (\%)} & \textbf{Base. Succ (\%)} & \textbf{$\Delta$Succ@10$^\circ$ (95\% CI)} & \textbf{$\Delta$AUC@10$^\circ$ (95\% CI)} & \textbf{$\Delta$Cum. KP (95\% CI)} \\",
+        r"\hline",
+        *b2_lines,
+        r"\hline",
+        r"\end{tabular}%",
+        r"}",
+        r"\par\vspace{2pt}\footnotesize Note: Panel (a) excludes mixed-permutation pairings so cascade and baseline match orders align.",
+        r"\end{table*}",
+    ]
+    out_file = TABLES_DIR / "tab_appendix_cascade_splits.tex"
+    out_file.write_text("\n".join(tex) + "\n", encoding="utf-8")
+    print(f"Saved {out_file}")
+
+
 def main():
     res = _load_results_lookup()
     generate_table1_hpatches(res)
@@ -446,6 +610,8 @@ def main():
     generate_table3_policy()
     generate_table4_cascades()
     generate_table5_audit(res)
+    generate_table6_appendix_ablations()
+    generate_table7_appendix_cascade_splits()
     print("All tables successfully regenerated!")
 
 

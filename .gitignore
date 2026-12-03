@@ -112,6 +112,9 @@ reports/
 *.snm
 *.vrb
 paper/images_backup/
+paper/afm_rl_paper_before_pass1.tex
+paper/afm_rl_paper_before_pass2a.tex
+paper/afm_rl_paper_before_pass2b.tex
 
 # Operating System files
 .DS_Store
