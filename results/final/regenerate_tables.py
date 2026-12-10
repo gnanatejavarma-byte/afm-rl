@@ -167,9 +167,17 @@ def generate_table2_megadepth(res):
     c6_budgets = [int(x.split("-")[1]) for x in ast.literal_eval(c6_stages)]
     c6_req = f"{c6_budgets[0]} / {c6_budgets[-1]}"
 
-    def md_row(display_label, row_key, req_n_str):
-        mean_lat = res.get(("T2_MegaDepth_Main", row_key, "latency_mean_ms"), "--")
-        med_lat = res.get(("T2_MegaDepth_Main", row_key, "latency_median_ms"), "--")
+    pooled_c_path = Path("results/final/timing_final_c2_extra/pooled_cascade_latency.csv")
+    pooled_c_mean = pooled_c_med = None
+    if pooled_c_path.exists():
+        df_pc = pd.read_csv(pooled_c_path)
+        pc_row = df_pc[df_pc["component"].str.startswith("Pooled 5-Fold Cascade")].iloc[0]
+        pooled_c_mean = f"{float(pc_row['mean_ms']):.2f}"
+        pooled_c_med = f"{float(pc_row['median_ms']):.2f}"
+
+    def md_row(display_label, row_key, req_n_str, mean_override=None, med_override=None):
+        mean_lat = mean_override or res.get(("T2_MegaDepth_Main", row_key, "latency_mean_ms"), "--")
+        med_lat = med_override or res.get(("T2_MegaDepth_Main", row_key, "latency_median_ms"), "--")
         ps_lat = res.get(("T2_MegaDepth_Main", row_key, "post_strat_mean_ms"), "--")
         return (
             f"{display_label} & {g(row_key, 'device')} & "
@@ -217,7 +225,7 @@ def generate_table2_megadepth(res):
         r"\multicolumn{11}{l}{\textit{RL Policy \& Cascades}} \\",
         md_row("AFM-RL v1 (Fixed Rerun)", "AFM-RL v1 (Fixed Rerun)", "Adaptive"),
         md_row("Cascade C4 (3-Stage Committed)", "Cascade C4 (3-Stage Committed)", c4_req),
-        md_row(r"Fold-Selected Cascade (Headline)$^\dagger$", "Fold-Selected Cascade (Mean over 5 Folds)", "Adaptive"),
+        md_row(r"Fold-Selected Cascade (Headline)$^\dagger$", "Fold-Selected Cascade (Mean over 5 Folds)", "Adaptive", mean_override=pooled_c_mean, med_override=pooled_c_med),
         r"\hline",
         r"\multicolumn{11}{l}{\textit{Exploratory Extension \& Upper Bound}} \\",
         md_row(r"Cascade C6 ($\tau=0.40$, Post-hoc)", "Cascade C6 (tau=0.40, Post-hoc)", c6_req),
@@ -229,7 +237,7 @@ def generate_table2_megadepth(res):
         r"\hline",
         r"\end{tabular}%",
         r"}",
-        r"\par\vspace{2pt}\footnotesize $^\dagger$Latency measured for $C_4$, selected in 4 of 5 folds; fold 4 uses $C_2$, not measured. $^\ddagger$LightGlue rows evaluated on CPU only; latency omitted to avoid mixing CPU and GPU timings.",
+        r"\par\vspace{2pt}\footnotesize $^\dagger$Mean/median latency uses 5-fold pooled timing ($0.8\times C_4 + 0.2\times C_2$); post-stratified latency shown for $C_4$. $^\ddagger$LightGlue rows evaluated on CPU only; latency omitted to avoid mixing CPU and GPU timings.",
         r"\end{table*}",
     ]
     out_file = TABLES_DIR / "tab_megadepth_main.tex"

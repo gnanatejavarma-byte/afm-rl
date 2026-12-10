@@ -22,7 +22,7 @@ ALIKED-1000 & GPU & 77.67 & 38.56 & 55.46 & 68.68 & 1000 & 976.97 & 170.89 & 149
 \multicolumn{11}{l}{\textit{RL Policy \& Cascades}} \\
 AFM-RL v1 (Fixed Rerun) & GPU+CPU & 76.05 & 39.56 & 55.17 & 68.23 & Adaptive & 870.55 & 292.05 & 238.94 & -- \\
 Cascade C4 (3-Stage Committed) & GPU+CPU & 78.87 & 41.37 & 57.58 & 70.90 & 500--2000 & 1529.96 & 344.80 & 166.15 & 364.86 \\
-Fold-Selected Cascade (Headline)$^\dagger$ & GPU+CPU & 79.57 & 41.71 & 58.05 & 71.44 & Adaptive & 1628.40 & 344.80 & 166.15 & 364.86 \\
+Fold-Selected Cascade (Headline)$^\dagger$ & GPU+CPU & 79.57 & 41.71 & 58.05 & 71.44 & Adaptive & 1628.40 & 343.39 & 166.67 & 364.86 \\
 \hline
 \multicolumn{11}{l}{\textit{Exploratory Extension \& Upper Bound}} \\
 Cascade C6 ($\tau=0.40$, Post-hoc) & GPU+CPU & 82.13 & 43.32 & 59.94 & 73.52 & 500 / 4000 & 2013.49 & 363.04 & 166.49 & 385.27 \\
@@ -35,5 +35,5 @@ ALIKED-1000 + LightGlue & CPU$^\ddagger$ & 88.40 & 48.59 & 66.00 & 79.37 & 1000 
 \hline
 \end{tabular}%
 }
-\par\vspace{2pt}\footnotesize $^\dagger$Latency measured for $C_4$, selected in 4 of 5 folds; fold 4 uses $C_2$, not measured. $^\ddagger$LightGlue rows evaluated on CPU only; latency omitted to avoid mixing CPU and GPU timings.
+\par\vspace{2pt}\footnotesize $^\dagger$Mean/median latency uses 5-fold pooled timing ($0.8\times C_4 + 0.2\times C_2$); post-stratified latency shown for $C_4$. $^\ddagger$LightGlue rows evaluated on CPU only; latency omitted to avoid mixing CPU and GPU timings.
 \end{table*}
