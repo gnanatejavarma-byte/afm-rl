@@ -1,25 +1,26 @@
-% Data Table T6 (Appendix B): Reward-Penalty Sweep, Multi-Seed Stability & Classifier Ablations
+% Data Table T6 (Appendix B): Reward-Penalty Sweep, Multi-Seed Stability, Classifiers & Joint Ablation
 % Generated programmatically by results/final/regenerate_tables.py
 \begin{table*}[t]
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3pt}
-\caption{Appendix ablations on HPatches: (a) partial reward-penalty ($\lambda, c_{\text{step}}$) sweep and 3-seed stability on pooled Folds 0--1 ($n=230$ pairs, Full AFM-RL Strict STOP); (b) outer-fold supervised classifiers vs.\ Level~1 and ALIKED-1000 across all 580 test pairs (116 sequence clusters).}
+\caption{Appendix ablations on HPatches: (a) full 3$\times$2 reward-penalty ($\lambda, c_{\text{step}}$) sweep on Folds 0--1 ($n=230$) and 3-seed stability on Folds 0--1 and all 5 folds ($n=580$, Full AFM-RL Strict STOP); (b) outer-fold supervised classifiers vs.\ Level~1 and ALIKED-1000 ($n=580$, 116 clusters); (c) joint vs.\ reverse-curriculum training on Folds 0--1 ($n=230$).}
 \label{tab:app_ablations}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lcccccc}
 \hline
-\multicolumn{7}{l}{\textit{(a) Reward-Penalty Sweep \& 3-Seed Stability on Pooled Folds 0--1 ($n=230$ pairs)}} \\
+\multicolumn{7}{l}{\textit{(a) Complete 3$\times$2 Reward-Penalty Sweep (Folds 0--1, $n=230$) \& 3-Seed Stability (Folds 0--1 and Full 5-Fold, $n=580$)}} \\
 \textbf{Reward Setting} & \textbf{Runs} & \textbf{Succ@3px (\%)} & \textbf{AUC@3px} & \textbf{Cum. KP} & \textbf{Step-1 STOP (\%)} & \textbf{$\Delta$Succ vs.\ ALIKED-500 (95\% CI)} \\
 \hline
 $\lambda=0.0,\ c_{\text{step}}=0.0$ & 1 seed & 75.22 & 52.32 & 28098.39 & 0.00 & -3.04 [-7.39, +1.74] \\
 $\lambda=0.0,\ c_{\text{step}}=0.01$ & 1 seed & 75.65 & 52.11 & 2800.15 & 19.13 & -2.61 [-6.96, +1.74] \\
-$\lambda=0.05,\ c_{\text{step}}=0.0$ & Not run & -- & -- & -- & -- & -- \\
+$\lambda=0.05,\ c_{\text{step}}=0.0$ & 1 seed & 72.17 & 49.96 & 9456.93 & 11.74 & -6.09 [-10.43, -1.74] \\
 $\lambda=0.05,\ c_{\text{step}}=0.01$ & 1 seed & 76.52 & 50.65 & 991.02 & 73.91 & -1.74 [-4.35, +0.43] \\
 $\lambda=0.1,\ c_{\text{step}}=0.0$ & 1 seed & 77.83 & 51.97 & 3732.56 & 50.00 & -0.43 [-4.35, +3.48] \\
 $\lambda=0.1,\ c_{\text{step}}=0.0$ & 3 seeds & $77.83  \pm  1.30$ & $51.80  \pm  0.15$ & $10753.06  \pm  13272.03$ & $36.96  \pm  22.22$ & -0.43 [-3.04, +2.17] \\
 $\lambda=0.1,\ c_{\text{step}}=0.01$ & 1 seed & 77.83 & 50.63 & 737.90 & 84.78 & -0.43 [-1.75, +0.87] \\
 $\lambda=0.1,\ c_{\text{step}}=0.01$ & 3 seeds & $77.83  \pm  0.43$ & $50.57  \pm  0.12$ & $823.12  \pm  348.08$ & $79.57  \pm  20.50$ & -0.43 [-2.03, +1.16] \\
+$\lambda=0.1,\ c_{\text{step}}=0.01$ & 3 seeds (5-fold) & $72.30  \pm  0.10$ & $46.79  \pm  0.10$ & $707.60  \pm  109.25$ & $86.72  \pm  6.81$ & -0.29 [-0.98, +0.40] \\
 \hline
 \end{tabular}%
 }
@@ -38,5 +39,18 @@ Random Forest & Level 1 (L1 + Fixed-1000) & 56.38 & 69.66 & 73.10 & -3.45\% [-6.
 \multicolumn{8}{l}{\footnotesize Inner 5-fold GroupKFold Succ@3px (mean $\pm$ std): LogReg $72.72 \pm 1.94\%$, GradBoost $67.20 \pm 2.64\%$, Inner Cascade $75.56 \pm 1.08\%$, ALIKED-1000 $73.63 \pm 1.63\%$.} \\
 \end{tabular}%
 }
-\par\vspace{2pt}\footnotesize Note: Sweep covers Folds 0--1 only; setting $\lambda=0.05,\ c_{\text{step}}=0.0$ was not run. All 3-seed paired bootstrap CIs vs.\ ALIKED-500 and ALIKED-1000 cross zero.
+\par\medskip
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccc}
+\hline
+\multicolumn{8}{l}{\textit{(c) Joint vs.\ Reverse-Curriculum Training Ablation (Folds 0--1, $n=230$ Pairs)}} \\
+\textbf{Training Regime} & \textbf{Succ@3px (\%)} & \textbf{AUC@3px} & \textbf{Cum. KP} & \textbf{Step-1 STOP (\%)} & \textbf{ALIKED (\%)} & \textbf{$\Delta$ vs.\ Curriculum (95\% CI)} & \textbf{$\Delta$ vs.\ ALIKED-500 (95\% CI)} \\
+\hline
+Reverse Curriculum (Baseline) & 77.83 & 50.63 & 737.90 & 84.78 & 86.96 & 0.00 [ref] & -0.43 [-1.75, +0.87] \\
+Joint Training (Alternating 15x) & 77.83 & 51.07 & 818.30 & 79.13 & 82.61 & +0.00 [-1.74, +1.74] & -0.43 [-2.17, +1.30] \\
+ALIKED-500 (Fixed Baseline) & 78.26 & 50.74 & 496.24 & 100.00 & 100.00 & -- & 0.00 [ref] \\
+\hline
+\end{tabular}%
+}
+\par\vspace{2pt}\footnotesize Note: Complete 3$\times$2 sweep and joint ablation cover Folds 0--1 ($n=230$); default 3-seed stability covers both Folds 0--1 ($n=230$) and all 5 folds ($n=580$). All paired bootstrap CIs vs.\ ALIKED-500 and ALIKED-1000 either cross zero or are significantly negative.
 \end{table*}

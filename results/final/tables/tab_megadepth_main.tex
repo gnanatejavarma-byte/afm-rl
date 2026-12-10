@@ -29,7 +29,11 @@ Cascade C6 ($\tau=0.40$, Post-hoc) & GPU+CPU & 82.13 & 43.32 & 59.94 & 73.52 & 5
 Always-Both (AL500 + SI4k) & GPU+CPU & 82.53 & 43.95 & 60.47 & 73.89 & 500 + 4000 & 4318.61 & 627.26 & 595.22 & -- \\
 Oracle-of-Two (AL500 / SI4k)* & Bound & 87.53 & 53.15 & 68.38 & 79.47 & 500 + 4000 & 4318.61 & -- & -- & -- \\
 \hline
+\multicolumn{11}{l}{\textit{Learned-Matcher Reference (LightGlue)}} \\
+ALIKED-500 + LightGlue & CPU$^\ddagger$ & 86.87 & 46.12 & 64.11 & 77.70 & 500 & 497.47 & -- & -- & -- \\
+ALIKED-1000 + LightGlue & CPU$^\ddagger$ & 88.40 & 48.59 & 66.00 & 79.37 & 1000 & 976.97 & -- & -- & -- \\
+\hline
 \end{tabular}%
 }
-\par\vspace{2pt}\footnotesize $^\dagger$Latency measured for $C_4$, selected in 4 of 5 folds; fold 4 uses $C_2$, not measured.
+\par\vspace{2pt}\footnotesize $^\dagger$Latency measured for $C_4$, selected in 4 of 5 folds; fold 4 uses $C_2$, not measured. $^\ddagger$LightGlue rows evaluated on CPU only; latency omitted to avoid mixing CPU and GPU timings.
 \end{table*}

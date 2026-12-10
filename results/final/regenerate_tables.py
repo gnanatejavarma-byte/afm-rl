@@ -82,6 +82,19 @@ def generate_table1_hpatches(res):
             f"\\multicolumn{{3}}{{l}}{{{summary_txt}}} \\\\"
         )
 
+    lg_hp_rows = []
+    lg_sum_path = Path("results/final/extra_analyses/b9_lightglue_summary.csv")
+    if lg_sum_path.exists():
+        df_lg_hp = pd.read_csv(lg_sum_path)
+        df_lg_hp = df_lg_hp[df_lg_hp["dataset"] == "HPatches-580"]
+        for _, r in df_lg_hp.iterrows():
+            kp = float(r["mean_kp"])
+            lg_hp_rows.append(
+                f"{r['method']} & Pooled (580) & {float(r['primary_succ_pct']):.2f} & "
+                f"{float(r['auc1']):.2f} & {float(r['auc3']):.2f} & {float(r['auc5']):.2f} & "
+                f"{kp:.2f} & {kp:.2f} & 1.00 \\\\"
+            )
+
     tex = [
         r"% Data Table T1: HPatches Main",
         r"% Generated programmatically by results/final/regenerate_tables.py",
@@ -119,6 +132,9 @@ def generate_table1_hpatches(res):
         hp_row("Proxy-Guided Cascade (3-Perm Mean, Headline)", "Proxy-Guided Cascade (3-Perm Mean, Headline)", include_auc15=False),
         hp_row("Proxy-Guided Cascade (Orig Match Order, perm0)", "Proxy-Guided Cascade (Orig Match Order, perm0)", include_auc15=False),
         hp_row("Oracle Preset Selection*", "Oracle Preset Selection*"),
+        r"\hline",
+        r"\multicolumn{9}{l}{\textit{Learned-Matcher Baselines (LightGlue)}} \\",
+        *lg_hp_rows,
         r"\hline",
         r"\multicolumn{9}{l}{\textit{Primary Comparisons (AFM-RL v1 vs. Baseline, 95\% Clustered Bootstrap CIs)}} \\",
         *p_lines,
@@ -168,6 +184,19 @@ def generate_table2_megadepth(res):
         req_str = str(int(round(float(df_md.loc[k, "Requested_N"]))))
         fixed_rows.append(md_row(k, k, req_str))
 
+    lg_md_rows = []
+    lg_sum_path = Path("results/final/extra_analyses/b9_lightglue_summary.csv")
+    if lg_sum_path.exists():
+        df_lg_md = pd.read_csv(lg_sum_path)
+        df_lg_md = df_lg_md[df_lg_md["dataset"] == "MegaDepth-1500"]
+        for _, r in df_lg_md.iterrows():
+            req_n_lbl = 500 if "500" in str(r["method"]) else 1000
+            lg_md_rows.append(
+                f"{r['method']} & CPU$^\\ddagger$ & {float(r['primary_succ_pct']):.2f} & "
+                f"{float(r['auc5']):.2f} & {float(r['auc10']):.2f} & {float(r['auc20']):.2f} & "
+                f"{req_n_lbl} & {float(r['mean_kp']):.2f} & -- & -- & -- \\\\"
+            )
+
     tex = [
         r"% Data Table T2: MegaDepth Main",
         r"% Generated programmatically by results/final/regenerate_tables.py",
@@ -195,9 +224,12 @@ def generate_table2_megadepth(res):
         md_row("Always-Both (AL500 + SI4k)", "Always-Both", dual_req),
         md_row("Oracle-of-Two (AL500 / SI4k)*", "Oracle-of-Two (AL500 / SI4k)*", dual_req),
         r"\hline",
+        r"\multicolumn{11}{l}{\textit{Learned-Matcher Reference (LightGlue)}} \\",
+        *lg_md_rows,
+        r"\hline",
         r"\end{tabular}%",
         r"}",
-        r"\par\vspace{2pt}\footnotesize $^\dagger$Latency measured for $C_4$, selected in 4 of 5 folds; fold 4 uses $C_2$, not measured.",
+        r"\par\vspace{2pt}\footnotesize $^\dagger$Latency measured for $C_4$, selected in 4 of 5 folds; fold 4 uses $C_2$, not measured. $^\ddagger$LightGlue rows evaluated on CPU only; latency omitted to avoid mixing CPU and GPU timings.",
         r"\end{table*}",
     ]
     out_file = TABLES_DIR / "tab_megadepth_main.tex"
@@ -462,7 +494,7 @@ def generate_table6_appendix_ablations():
                 f"{setting_lbl} & Not run & -- & -- & -- & -- & -- \\\\"
             )
             continue
-        seed_lbl = "3 seeds" if int(r["n_seeds"]) > 1 else "1 seed"
+        seed_lbl = "3 seeds (5-fold)" if "5-fold" in str(r["config"]) else ("3 seeds" if int(r["n_seeds"]) > 1 else "1 seed")
         succ_txt = _pm_tex(str(r["Succ@3px mean±std"]).replace(" (1 seed)", ""))
         auc_txt = _pm_tex(str(r["AUC@3px mean±std"]).replace(" (1 seed)", ""))
         kp_txt = _pm_tex(r["Cum_KP corrected"])
@@ -491,19 +523,30 @@ def generate_table6_appendix_ablations():
     ic_cv = str(b5_inner["Inner_Cascade_Success_%"]).replace("±", r"\pm")
     al_cv = str(b5_inner["ALIKED_1000_Success_%"]).replace("±", r"\pm")
 
+    b8_lines = []
+    b8_path = Path("results/final/extra_analyses/b8_joint_vs_curriculum.csv")
+    if b8_path.exists():
+        df_b8 = pd.read_csv(b8_path)
+        for _, r in df_b8.iterrows():
+            b8_lines.append(
+                f"{r['training_regime']} & {float(r['succ_3px']):.2f} & {float(r['auc_3px']):.2f} & "
+                f"{float(r['cum_kp_corrected']):.2f} & {float(r['step1_stop_pct']):.2f} & "
+                f"{float(r['aliked_pick_pct']):.2f} & {r['delta_succ_vs_curriculum']} & {r['delta_succ_vs_aliked500']} \\\\"
+            )
+
     tex = [
-        r"% Data Table T6 (Appendix B): Reward-Penalty Sweep, Multi-Seed Stability & Classifier Ablations",
+        r"% Data Table T6 (Appendix B): Reward-Penalty Sweep, Multi-Seed Stability, Classifiers & Joint Ablation",
         r"% Generated programmatically by results/final/regenerate_tables.py",
         r"\begin{table*}[t]",
         r"\centering",
         r"\footnotesize",
         r"\setlength{\tabcolsep}{3pt}",
-        r"\caption{Appendix ablations on HPatches: (a) partial reward-penalty ($\lambda, c_{\text{step}}$) sweep and 3-seed stability on pooled Folds 0--1 ($n=230$ pairs, Full AFM-RL Strict STOP); (b) outer-fold supervised classifiers vs.\ Level~1 and ALIKED-1000 across all 580 test pairs (116 sequence clusters).}",
+        r"\caption{Appendix ablations on HPatches: (a) full 3$\times$2 reward-penalty ($\lambda, c_{\text{step}}$) sweep on Folds 0--1 ($n=230$) and 3-seed stability on Folds 0--1 and all 5 folds ($n=580$, Full AFM-RL Strict STOP); (b) outer-fold supervised classifiers vs.\ Level~1 and ALIKED-1000 ($n=580$, 116 clusters); (c) joint vs.\ reverse-curriculum training on Folds 0--1 ($n=230$).}",
         r"\label{tab:app_ablations}",
         r"\resizebox{\textwidth}{!}{%",
         r"\begin{tabular}{lcccccc}",
         r"\hline",
-        r"\multicolumn{7}{l}{\textit{(a) Reward-Penalty Sweep \& 3-Seed Stability on Pooled Folds 0--1 ($n=230$ pairs)}} \\",
+        r"\multicolumn{7}{l}{\textit{(a) Complete 3$\times$2 Reward-Penalty Sweep (Folds 0--1, $n=230$) \& 3-Seed Stability (Folds 0--1 and Full 5-Fold, $n=580$)}} \\",
         r"\textbf{Reward Setting} & \textbf{Runs} & \textbf{Succ@3px (\%)} & \textbf{AUC@3px} & \textbf{Cum. KP} & \textbf{Step-1 STOP (\%)} & \textbf{$\Delta$Succ vs.\ ALIKED-500 (95\% CI)} \\",
         r"\hline",
         *b4_lines,
@@ -522,7 +565,18 @@ def generate_table6_appendix_ablations():
         f"\\multicolumn{{8}}{{l}}{{\\footnotesize Inner 5-fold GroupKFold Succ@3px (mean $\\pm$ std): LogReg ${lr_cv}\\%$, GradBoost ${gb_cv}\\%$, Inner Cascade ${ic_cv}\\%$, ALIKED-1000 ${al_cv}\\%$.}} \\\\",
         r"\end{tabular}%",
         r"}",
-        r"\par\vspace{2pt}\footnotesize Note: Sweep covers Folds 0--1 only; setting $\lambda=0.05,\ c_{\text{step}}=0.0$ was not run. All 3-seed paired bootstrap CIs vs.\ ALIKED-500 and ALIKED-1000 cross zero.",
+        r"\par\medskip",
+        r"\resizebox{\textwidth}{!}{%",
+        r"\begin{tabular}{lccccccc}",
+        r"\hline",
+        r"\multicolumn{8}{l}{\textit{(c) Joint vs.\ Reverse-Curriculum Training Ablation (Folds 0--1, $n=230$ Pairs)}} \\",
+        r"\textbf{Training Regime} & \textbf{Succ@3px (\%)} & \textbf{AUC@3px} & \textbf{Cum. KP} & \textbf{Step-1 STOP (\%)} & \textbf{ALIKED (\%)} & \textbf{$\Delta$ vs.\ Curriculum (95\% CI)} & \textbf{$\Delta$ vs.\ ALIKED-500 (95\% CI)} \\",
+        r"\hline",
+        *b8_lines,
+        r"\hline",
+        r"\end{tabular}%",
+        r"}",
+        r"\par\vspace{2pt}\footnotesize Note: Complete 3$\times$2 sweep and joint ablation cover Folds 0--1 ($n=230$); default 3-seed stability covers both Folds 0--1 ($n=230$) and all 5 folds ($n=580$). All paired bootstrap CIs vs.\ ALIKED-500 and ALIKED-1000 either cross zero or are significantly negative.",
         r"\end{table*}",
     ]
     out_file = TABLES_DIR / "tab_appendix_ablations.tex"

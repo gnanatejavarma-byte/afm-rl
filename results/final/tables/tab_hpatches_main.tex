@@ -31,6 +31,10 @@ Proxy-Guided Cascade (3-Perm Mean, Headline) & Pooled (580) & 75.23 & -- & 47.90
 Proxy-Guided Cascade (Orig Match Order, perm0) & Pooled (580) & 76.21 & -- & 49.61 & -- & 680.17 & 920.69 & 1.25 \\
 Oracle Preset Selection* & Pooled (580) & 84.83 & 33.50 & 60.41 & 72.04 & 1104.69 & 1626.70 & 1.75 \\
 \hline
+\multicolumn{9}{l}{\textit{Learned-Matcher Baselines (LightGlue)}} \\
+ALIKED-500 + LightGlue & Pooled (580) & 75.69 & 20.55 & 48.46 & 62.09 & 497.56 & 497.56 & 1.00 \\
+ALIKED-1000 + LightGlue & Pooled (580) & 79.31 & 21.63 & 50.85 & 64.18 & 946.34 & 946.34 & 1.00 \\
+\hline
 \multicolumn{9}{l}{\textit{Primary Comparisons (AFM-RL v1 vs. Baseline, 95\% Clustered Bootstrap CIs)}} \\
 P1 vs.\ Best Fixed VAL & Delta & \multicolumn{2}{l}{-1.55\%\ [-5.34\%, +1.90\%]} & \multicolumn{2}{l}{-2.83\ [-5.69, -0.29]} & \multicolumn{3}{l}{Succ: Indistinguishable (CI crosses 0); AUC: Significantly Lower (CI excludes 0)} \\
 P2 vs.\ ALIKED-500 & Delta & \multicolumn{2}{l}{-0.17\%\ [-1.03\%, +0.52\%]} & \multicolumn{2}{l}{-0.08\ [-0.56, +0.38]} & \multicolumn{3}{l}{Indistinguishable (CI crosses 0)} \\

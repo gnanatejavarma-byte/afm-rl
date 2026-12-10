@@ -58,6 +58,10 @@ SIFT_EXTRA_METHOD_DEFS = [
     ("SIFT-2000", "CPU"),
 ]
 
+C2_EXTRA_METHOD_DEFS = [
+    ("Cascade C2 (fold4)", "GPU+CPU"),
+]
+
 
 def _sync_cuda(use_cuda: bool) -> None:
     if use_cuda and torch.cuda.is_available():
@@ -535,36 +539,46 @@ def main() -> None:
     parser.add_argument("--torch-threads", type=int, default=None, help="Optional torch.set_num_threads override")
     parser.add_argument(
         "--methods",
-        choices=["default", "sift_extra"],
+        choices=["default", "sift_extra", "c2_extra"],
         default="default",
-        help="Method suite: 'default' (7 methods -> results/final/timing_final) or 'sift_extra' (SIFT-500/1000/2000 -> results/final/timing_final_sift_extra)",
+        help="Method suite: 'default' (7 methods), 'sift_extra' (SIFT-500/1000/2000), or 'c2_extra' (Cascade C2)",
     )
     parser.add_argument(
         "--out-dir",
         type=str,
         default=None,
-        help="Output directory (default: results/final/timing_final, or results/final/timing_final_sift_extra when --methods sift_extra)",
+        help="Output directory (defaults to timing_final, timing_final_sift_extra, or timing_final_c2_extra)",
     )
     args = parser.parse_args()
 
     default_out = (
         "results/final/timing_final_sift_extra"
         if args.methods == "sift_extra"
-        else "results/final/timing_final"
+        else (
+            "results/final/timing_final_c2_extra"
+            if args.methods == "c2_extra"
+            else "results/final/timing_final"
+        )
     )
     out_dir = Path(args.out_dir if args.out_dir is not None else default_out)
-    if args.methods == "sift_extra" and out_dir.resolve() == Path("results/final/timing_final").resolve():
-        raise ValueError("Refusing to write --methods sift_extra outputs into results/final/timing_final/")
+    if args.methods in ("sift_extra", "c2_extra") and out_dir.resolve() == Path("results/final/timing_final").resolve():
+        raise ValueError(f"Refusing to write --methods {args.methods} outputs into results/final/timing_final/")
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    active_method_defs = SIFT_EXTRA_METHOD_DEFS if args.methods == "sift_extra" else METHOD_DEFS
+    if args.methods == "sift_extra":
+        active_method_defs = SIFT_EXTRA_METHOD_DEFS
+    elif args.methods == "c2_extra":
+        active_method_defs = C2_EXTRA_METHOD_DEFS
+    else:
+        active_method_defs = METHOD_DEFS
 
     env_info = _collect_environment(args.cv2_threads, args.torch_threads)
     device = "cuda" if torch.cuda.is_available() else "cpu"
-    gpu_presets = {"ALIKED"} if (device == "cuda" and args.methods == "default") else set()
+    gpu_presets = {"ALIKED"} if (device == "cuda" and args.methods in ("default", "c2_extra")) else set()
     afm_models = []
-    if args.methods == "default":
+    if args.methods in ("default", "c2_extra"):
         _configure_aliked_gpu(device)
+    if args.methods == "default":
 
         # Load all 5 fold models for AFM-RL v1 (assigned cyclically fold = idx % 5)
         for fold in range(5):
@@ -605,6 +619,20 @@ def main() -> None:
                 ("SIFT-500", "CPU", _time_fixed_method(img0, img1, K0, K1, "SIFT", 500, gpu_presets)),
                 ("SIFT-1000", "CPU", _time_fixed_method(img0, img1, K0, K1, "SIFT", 1000, gpu_presets)),
                 ("SIFT-2000", "CPU", _time_fixed_method(img0, img1, K0, K1, "SIFT", 2000, gpu_presets)),
+            ]
+        elif args.methods == "c2_extra":
+            c2_dev = "GPU+CPU" if device == "cuda" else "CPU"
+            outputs = [
+                (
+                    "Cascade C2 (fold4)",
+                    c2_dev,
+                    _time_cascade(
+                        img0, img1, K0, K1,
+                        [("ALIKED", 500), ("ALIKED", 1000), ("SIFT", 4000)],
+                        tau=0.40,
+                        gpu_presets=gpu_presets,
+                    ),
+                ),
             ]
         else:
             fold = p_idx % 5
