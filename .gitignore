@@ -77,6 +77,32 @@ results/final/*
 !results/final/*.md
 !results/final/tables/
 !results/final/tables/*
+!results/final/timing_final/
+results/final/timing_final/*
+!results/final/timing_final/*.csv
+!results/final/timing_final/timing_environment.json
+!results/final/timing_final_c2_extra/
+results/final/timing_final_c2_extra/*
+!results/final/timing_final_c2_extra/*.csv
+!results/final/timing_final_c2_extra/timing_environment.json
+!results/final/timing_final_sift_extra/
+results/final/timing_final_sift_extra/*
+!results/final/timing_final_sift_extra/*.csv
+!results/final/timing_final_sift_extra/timing_environment.json
+!results/r3_lightglue/
+results/r3_lightglue/*
+!results/r3_lightglue/*.csv
+!results/r3_lightglue/timing_r3/
+results/r3_lightglue/timing_r3/*
+!results/r3_lightglue/timing_r3/*.csv
+!results/r3_lightglue/timing_r3/timing_environment.json
+!results/r3_inlier_cascade/
+results/r3_inlier_cascade/*
+!results/r3_inlier_cascade/*.csv
+!results/r3_inlier_cascade/timing/
+results/r3_inlier_cascade/timing/*
+!results/r3_inlier_cascade/timing/*.csv
+!results/r3_inlier_cascade/timing/timing_environment.json
 
 # Checkpoints ignore (best_model.zip files tracked explicitly in index)
 checkpoints_v2/

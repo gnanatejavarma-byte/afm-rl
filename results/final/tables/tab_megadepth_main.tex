@@ -4,7 +4,7 @@
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3pt}
-\caption{MegaDepth-1500 benchmark performance across Scenes 0015 and 0022. Headline latency reports cold-cache mean wall-clock time (ms) from clean GPU+CPU profiling, alongside median and post-stratified cascade mean latency.}
+\caption{MegaDepth-1500 benchmark performance across Scenes 0015 and 0022. Accuracy and keypoint metrics are evaluated on all 1,500 pairs; cold-cache latency metrics (mean, median, and post-stratified cascade mean in ms) are profiled on the 150-pair timing subset.}
 \label{tab:megadepth_main}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lcccccccccc}
@@ -23,6 +23,8 @@ ALIKED-1000 & GPU & 77.67 & 38.56 & 55.46 & 68.68 & 1000 & 976.97 & 170.89 & 149
 AFM-RL v1 (Fixed Rerun) & GPU+CPU & 76.05 & 39.56 & 55.17 & 68.23 & Adaptive & 870.55 & 292.05 & 238.94 & -- \\
 Cascade C4 (3-Stage Committed) & GPU+CPU & 78.87 & 41.37 & 57.58 & 70.90 & 500--2000 & 1529.96 & 344.80 & 166.15 & 364.86 \\
 Fold-Selected Cascade (Headline)$^\dagger$ & GPU+CPU & 79.57 & 41.71 & 58.05 & 71.44 & Adaptive & 1628.40 & 343.39 & 166.67 & 364.86 \\
+Inlier Cascade (AL500 $\to$ SI4k, $T=189/144$)$^\S$ & GPU+CPU & 82.33 & 43.64 & 60.34 & 73.46 & 500 / 4000 & 3674.03 & 576.30 & 593.88 & 564.57 \\
+\quad Lat.\ $\Delta$ vs.\ ALIKED-1000+LG & Delta & \multicolumn{9}{l}{Paired $\Delta\text{Lat.} = +365.93$ [+336.70, +394.24]\,ms (p95 $= 758.22$\,ms; same-session ALIKED-1000+LG mean $= 210.38$\,ms)} \\
 \hline
 \multicolumn{11}{l}{\textit{Exploratory Extension \& Upper Bound}} \\
 Cascade C6 ($\tau=0.40$, Post-hoc) & GPU+CPU & 82.13 & 43.32 & 59.94 & 73.52 & 500 / 4000 & 2013.49 & 363.04 & 166.49 & 385.27 \\
@@ -30,10 +32,13 @@ Always-Both (AL500 + SI4k) & GPU+CPU & 82.53 & 43.95 & 60.47 & 73.89 & 500 + 400
 Oracle-of-Two (AL500 / SI4k)* & Bound & 87.53 & 53.15 & 68.38 & 79.47 & 500 + 4000 & 4318.61 & -- & -- & -- \\
 \hline
 \multicolumn{11}{l}{\textit{Learned-Matcher Reference (LightGlue)}} \\
-ALIKED-500 + LightGlue & CPU$^\ddagger$ & 86.87 & 46.12 & 64.11 & 77.70 & 500 & 497.47 & -- & -- & -- \\
-ALIKED-1000 + LightGlue & CPU$^\ddagger$ & 88.40 & 48.59 & 66.00 & 79.37 & 1000 & 976.97 & -- & -- & -- \\
+ALIKED-500 + LightGlue & GPU & 86.20 & 46.84 & 63.92 & 77.49 & 500 & 497.47 & 202.80 & 171.86 & -- \\
+ALIKED-1000 + LightGlue & GPU & 88.60 & 48.11 & 65.76 & 79.15 & 1000 & 976.97 & 212.82 & 178.02 & -- \\
+ALIKED-2000 + LightGlue & GPU & 87.73 & 47.82 & 65.37 & 78.66 & 2000 & 1712.52 & 238.50 & 200.69 & -- \\
+Cascade LG (500$\to$2000, $T=9/96$)$^\ddagger$ & GPU & 87.40 & 47.36 & 64.68 & 78.30 & 500 / 2000 & 801.07 & 229.83 & 173.25 & 239.11 \\
+\quad vs.\ ALIKED-1000 + LightGlue & Delta & \multicolumn{2}{l}{-1.20\%\ [-2.71, +0.39]} & \multicolumn{7}{l}{$\Delta\text{AUC}@10^\circ = -1.07$ [-2.37, +0.24], $\Delta\text{KP} = -175.9$, $\Delta\text{Lat.} = +17.01$ [+7.00, +28.03]\,ms} \\
 \hline
 \end{tabular}%
 }
-\par\vspace{2pt}\footnotesize $^\dagger$Mean/median latency uses 5-fold pooled timing ($0.8\times C_4 + 0.2\times C_2$); post-stratified latency shown for $C_4$. $^\ddagger$LightGlue rows evaluated on CPU only; latency omitted to avoid mixing CPU and GPU timings.
+\par\vspace{2pt}\footnotesize $^\dagger$Mean/median latency uses 5-fold pooled timing ($0.8\times C_4 + 0.2\times C_2$); post-stratified latency shown for $C_4$. $^\ddagger$Cascade LG escalates from ALIKED-500+LG to ALIKED-2000+LG when Stage-1 RANSAC inliers $< T$ ($T=9$ on Scene 0015, $T=96$ on Scene 0022, cross-scene tuned); post-stratified latency uses the full 1,500-pair $21.33\%$ escalation rate ($17.33\%$ in the 150-pair timing subset). $^\S$Primary Inlier Cascade ($T=189/144$) post-stratified latency uses the full 1,500-pair $83.67\%$ escalation rate ($86.00\%$ in the 150-pair timing subset).}
 \end{table*}

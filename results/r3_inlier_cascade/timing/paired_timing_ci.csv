@@ -1,0 +1,2 @@
+comparison,n_pairs,mean_diff_ms,ci95_low_ms,ci95_high_ms
+"Inlier Cascade (AL500->SI4k, T=189/144) - ALIKED-1000+LG",150,365.9275200140352,336.6957314381143,394.23728583264165

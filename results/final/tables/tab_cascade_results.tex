@@ -28,10 +28,16 @@ vs.\ SIFT-4000 & Delta & \multicolumn{2}{l}{+2.37\%\ [+0.04\%, +4.70\%]} & \mult
 Original Match Ordering & Post-hoc & 82.13 & 59.94 & 2013.49 & 59.47 & 40.53 \\
 Permutation Mean $\pm$ Std$^\ddagger$ & Post-hoc & $81.63 \pm 0.42$ & $58.57 \pm 0.24$ & $2025.25 \pm 11.10$ & -- & -- \\
 \hline
-\multicolumn{7}{l}{\textit{Component Ablations \& Calibration Controls}} \\
+\multicolumn{7}{l}{\textit{Primary Inlier-Count Cascade (Cross-Scene Accuracy Rule, ALIKED-500 $\to$ SIFT-4000)}} \\
+Inlier-Count Cascade (Primary, $T=189/144$, Overall) & Primary (Cross-Scene) & 82.33 & 60.34 & 3674.03 & 16.33 & 83.67 \\
+\quad Scene 0015 ($T=189$, tuned on 0022) & Primary (Cross-Scene) & 85.50 & 65.97 & 4277.29 & 5.50 & 94.50 \\
+\quad Scene 0022 ($T=144$, tuned on 0015) & Primary (Cross-Scene) & 80.22 & 56.63 & 3271.86 & 23.56 & 76.44 \\
+Always-Escalate (AL500 $\to$ SI4k, max inliers) & Reference & 83.07 & 60.92 & 4318.61 & 0.00 & 100.00 \\
+\hline
+\multicolumn{7}{l}{\textit{Component Ablations \& Post-Hoc Calibration Controls}} \\
 Random-Escalation Control (20 Draws Mean) & Control & $78.62 \pm 0.44$ & $57.30 \pm 0.34$ & 2040.64 & 59.47 & 40.53 \\
 Anti-Cascade (Fixed $\hat{P}_{epi} \ge 0.40$, Overall) & Control & 76.53 & 55.77 & 2802.60 & 40.53 & 59.47 \\
-Inlier count only (cross-scene thresholds: 64.00/58.18 (cross)) & Control & 82.07 & 59.86 & 2000.57 & 59.93 & 40.07 \\
+Inlier count only (post-hoc rate-matched: 64.00/58.18 (cross)) & Control & 82.07 & 59.86 & 2000.57 & 59.93 & 40.07 \\
 \quad Scene 0015 (64.00 (from 0022)) & Control & 85.83 & 65.85 & 2223.96 & 56.83 & 43.17 \\
 \quad Scene 0022 (58.18 (from 0015)) & Control & 79.56 & 55.92 & 1851.65 & 62.00 & 38.00 \\
 Inlier count only (fixed 125, overall) & Control & 82.33 & 60.32 & 3180.48 & 28.93 & 71.07 \\

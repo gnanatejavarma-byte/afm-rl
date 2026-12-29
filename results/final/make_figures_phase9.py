@@ -212,11 +212,18 @@ def make_all_figures():
         ("Cascade C4\n(Folds 0,2,3)", "MegaDepth Fold 0 Selected"),
         ("Cascade C4\n(Fold 1, tau=0.45)", "MegaDepth Fold 1 Selected"),
         ("Cascade C2\n(Fold 4)", "MegaDepth Fold 4 Selected"),
-        ("Inlier Count\n(Cross 58.18/64)", "Control: Inlier-Only (Cross-Scene) [Overall]"),
+        ("Inlier Count\n(Post-hoc 58.18/64)", "Control: Inlier-Only (Cross-Scene) [Overall]"),
         ("Inlier Count\n(Fixed 125)", "Control: Inlier-Only (Fixed 125) [Overall]"),
     ]
     cascades = [lbl for lbl, _ in stage_specs]
     step1_stops = [float(get_val("T3_Cascade_Results", row_key, "step1_stop_rate")) for _, row_key in stage_specs]
+    r3_casc_path = Path("results/r3_lightglue/r3_cascade_summary.csv")
+    if r3_casc_path.exists():
+        df_r3c = pd.read_csv(r3_casc_path)
+        sub_p = df_r3c[df_r3c["method"].str.startswith("Cascade Non-LG (AL500->SI4k) (Pooled")]
+        if len(sub_p) > 0:
+            cascades.insert(4, "Inlier Count\n(Primary T=189/144)")
+            step1_stops.insert(4, 100.0 - float(sub_p.iloc[0]["esc_pct"]))
     escalations = [100.0 - s for s in step1_stops]
 
     x = np.arange(len(cascades))

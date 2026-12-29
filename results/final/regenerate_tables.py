@@ -90,10 +90,26 @@ def generate_table1_hpatches(res):
         for _, r in df_lg_hp.iterrows():
             kp = float(r["mean_kp"])
             lg_hp_rows.append(
-                f"{r['method']} & Pooled (580) & {float(r['primary_succ_pct']):.2f} & "
+                f"{r['method']} (CPU acc. only)$^\\dagger$ & Pooled (580) & {float(r['primary_succ_pct']):.2f} & "
                 f"{float(r['auc1']):.2f} & {float(r['auc3']):.2f} & {float(r['auc5']):.2f} & "
                 f"{kp:.2f} & {kp:.2f} & 1.00 \\\\"
             )
+
+    inlier_hp_rows = []
+    inl_hp_path = Path("results/r3_inlier_cascade/hpatches_inlier_cascade_summary.csv")
+    if inl_hp_path.exists():
+        df_inl_hp = pd.read_csv(inl_hp_path).set_index("mode")
+        for m_key, disp in [
+            ("3-perm mean", r"Inlier-Count Cascade (3-Perm Mean, $T\in\{0,1\}$)"),
+            ("perm0", r"Inlier-Count Cascade (Orig.\ Order, $T\in\{0,1\}$)"),
+        ]:
+            if m_key in df_inl_hp.index:
+                ri = df_inl_hp.loc[m_key]
+                inlier_hp_rows.append(
+                    f"{disp} & Pooled (580) & {float(ri['succ_3px_pct']):.2f} & "
+                    f"{float(ri['auc1']):.2f} & {float(ri['auc3']):.2f} & {float(ri['auc5']):.2f} & "
+                    f"{float(ri['final_kp']):.2f} & {float(ri['cum_kp']):.2f} & {float(ri['mean_steps']):.2f} \\\\"
+                )
 
     tex = [
         r"% Data Table T1: HPatches Main",
@@ -131,6 +147,7 @@ def generate_table1_hpatches(res):
         hp_row("Full AFM-RL v1 (Strict STOP)", "Full AFM-RL v1 (Strict STOP)"),
         hp_row("Proxy-Guided Cascade (3-Perm Mean, Headline)", "Proxy-Guided Cascade (3-Perm Mean, Headline)", include_auc15=False),
         hp_row("Proxy-Guided Cascade (Orig Match Order, perm0)", "Proxy-Guided Cascade (Orig Match Order, perm0)", include_auc15=False),
+        *inlier_hp_rows,
         hp_row("Oracle Preset Selection*", "Oracle Preset Selection*"),
         r"\hline",
         r"\multicolumn{9}{l}{\textit{Learned-Matcher Baselines (LightGlue)}} \\",
@@ -141,6 +158,7 @@ def generate_table1_hpatches(res):
         r"\hline",
         r"\end{tabular}%",
         r"}",
+        r"\par\vspace{2pt}\footnotesize *Oracle Preset Selection chooses the best preset per pair under the learned Level~2 rollout (mean 1.75 steps). $^\dagger$HPatches LightGlue baselines were evaluated on CPU for accuracy reference only (no GPU latency profiled).",
         r"\end{table*}",
     ]
     out_file = TABLES_DIR / "tab_hpatches_main.tex"
@@ -193,17 +211,92 @@ def generate_table2_megadepth(res):
         fixed_rows.append(md_row(k, k, req_str))
 
     lg_md_rows = []
-    lg_sum_path = Path("results/final/extra_analyses/b9_lightglue_summary.csv")
-    if lg_sum_path.exists():
-        df_lg_md = pd.read_csv(lg_sum_path)
-        df_lg_md = df_lg_md[df_lg_md["dataset"] == "MegaDepth-1500"]
-        for _, r in df_lg_md.iterrows():
-            req_n_lbl = 500 if "500" in str(r["method"]) else 1000
+    r3_sum_path = Path("results/r3_lightglue/r3_cascade_summary.csv")
+    r3_tim_path = Path("results/r3_lightglue/timing_r3/timing_summary.csv")
+    r3_boot_path = Path("results/r3_lightglue/r3_cascade_bootstrap.csv")
+    r3_pair_tim_path = Path("results/r3_lightglue/timing_r3/timing_per_pair.csv")
+    if r3_sum_path.exists() and r3_tim_path.exists():
+        df_r3 = pd.read_csv(r3_sum_path).set_index("method")
+        df_r3_t = pd.read_csv(r3_tim_path).set_index("method")
+        lg_specs = [
+            ("ALIKED-500 + LightGlue", "ALIKED-500+LG", "500"),
+            ("ALIKED-1000 + LightGlue", "ALIKED-1000+LG", "1000"),
+            ("ALIKED-2000 + LightGlue", "ALIKED-2000+LG", "2000"),
+        ]
+        for disp, key, req_n in lg_specs:
+            r_acc = df_r3.loc[key]
+            r_tim = df_r3_t.loc[key]
             lg_md_rows.append(
-                f"{r['method']} & CPU$^\\ddagger$ & {float(r['primary_succ_pct']):.2f} & "
-                f"{float(r['auc5']):.2f} & {float(r['auc10']):.2f} & {float(r['auc20']):.2f} & "
-                f"{req_n_lbl} & {float(r['mean_kp']):.2f} & -- & -- & -- \\\\"
+                f"{disp} & GPU & {float(r_acc['succ_10deg_pct']):.2f} & "
+                f"{float(r_acc['auc5']):.2f} & {float(r_acc['auc10']):.2f} & {float(r_acc['auc20']):.2f} & "
+                f"{req_n} & {float(r_acc['cum_kp']):.2f} & "
+                f"{float(r_tim['mean_ms']):.2f} & {float(r_tim['median_ms']):.2f} & -- \\\\"
             )
+        casc_acc_key = [k for k in df_r3.index if k.startswith("Cascade LG (500->2000) (Pooled")][0]
+        r_ca = df_r3.loc[casc_acc_key]
+        r_ct = df_r3_t.loc["Cascade LG (500->2000)"]
+        post_strat_lg = "--"
+        if r3_pair_tim_path.exists():
+            df_pt = pd.read_csv(r3_pair_tim_path)
+            sub_c = df_pt[df_pt["method"] == "Cascade LG (500->2000)"]
+            p_esc = float(r_ca["esc_pct"]) / 100.0
+            m_stop = float(sub_c[sub_c["stage2_ran"] == False]["total_ms"].mean())
+            m_esc = float(sub_c[sub_c["stage2_ran"] == True]["total_ms"].mean())
+            post_strat_lg = f"{(1.0 - p_esc) * m_stop + p_esc * m_esc:.2f}"
+        lg_md_rows.append(
+            f"Cascade LG (500$\\to$2000, $T=9/96$)$^\\ddagger$ & GPU & {float(r_ca['succ_10deg_pct']):.2f} & "
+            f"{float(r_ca['auc5']):.2f} & {float(r_ca['auc10']):.2f} & {float(r_ca['auc20']):.2f} & "
+            f"500 / 2000 & {float(r_ca['cum_kp']):.2f} & "
+            f"{float(r_ct['mean_ms']):.2f} & {float(r_ct['median_ms']):.2f} & {post_strat_lg} \\\\"
+        )
+        if r3_boot_path.exists():
+            br = pd.read_csv(r3_boot_path).iloc[0]
+            lat_delta_str = ""
+            if r3_pair_tim_path.exists():
+                df_pt = pd.read_csv(r3_pair_tim_path)
+                c_ms = df_pt[df_pt["method"] == "Cascade LG (500->2000)"].sort_values("pair_idx")["total_ms"].to_numpy()
+                b_ms = df_pt[df_pt["method"] == "ALIKED-1000+LG"].sort_values("pair_idx")["total_ms"].to_numpy()
+                diff_ms = c_ms - b_ms
+                rng_b = np.random.RandomState(42)
+                boot_m = np.array([rng_b.choice(diff_ms, size=len(diff_ms), replace=True).mean() for _ in range(10000)])
+                l_lo, l_hi = np.percentile(boot_m, [2.5, 97.5])
+                lat_delta_str = f", $\\Delta\\text{{Lat.}} = {diff_ms.mean():+.2f}$ [{l_lo:+.2f}, {l_hi:+.2f}]\\,ms"
+            lg_md_rows.append(
+                f"\\quad vs.\\ ALIKED-1000 + LightGlue & Delta & "
+                f"\\multicolumn{{2}}{{l}}{{{float(br['delta_succ10_pct']):+.2f}\\%\\ [{float(br['succ10_ci95_lo']):+.2f}, {float(br['succ10_ci95_hi']):+.2f}]}} & "
+                f"\\multicolumn{{7}}{{l}}{{$\\Delta\\text{{AUC}}@10^\\circ = {float(br['delta_auc10']):+.2f}$ [{float(br['auc10_ci95_lo']):+.2f}, {float(br['auc10_ci95_hi']):+.2f}], "
+                f"$\\Delta\\text{{KP}} = {float(br['delta_cum_kp']):+.1f}${lat_delta_str}}} \\\\"
+            )
+
+    def _inlier_md_rows():
+        rows_out = []
+        r3_sum_p = Path("results/r3_lightglue/r3_cascade_summary.csv")
+        inl_t_p = Path("results/r3_inlier_cascade/timing/timing_summary.csv")
+        inl_ci_p = Path("results/r3_inlier_cascade/timing/paired_timing_ci.csv")
+        if r3_sum_p.exists() and inl_t_p.exists():
+            df_r3s = pd.read_csv(r3_sum_p).set_index("method")
+            df_it = pd.read_csv(inl_t_p).set_index("method")
+            m_acc = "Cascade Non-LG (AL500->SI4k) (Pooled, T=189/144)"
+            m_tim = "Inlier Cascade (AL500->SI4k, T=189/144)"
+            if m_acc in df_r3s.index and m_tim in df_it.index:
+                ra = df_r3s.loc[m_acc]
+                rt = df_it.loc[m_tim]
+                rows_out.append(
+                    f"Inlier Cascade (AL500 $\\to$ SI4k, $T=189/144$)$^\\S$ & GPU+CPU & "
+                    f"{float(ra['succ_10deg_pct']):.2f} & {float(ra['auc5']):.2f} & "
+                    f"{float(ra['auc10']):.2f} & {float(ra['auc20']):.2f} & "
+                    f"500 / 4000 & {float(ra['cum_kp']):.2f} & "
+                    f"{float(rt['mean_ms']):.2f} & {float(rt['median_ms']):.2f} & {float(rt['post_strat_mean_ms']):.2f} \\\\"
+                )
+                if inl_ci_p.exists():
+                    ci_r = pd.read_csv(inl_ci_p).iloc[0]
+                    rows_out.append(
+                        f"\\quad Lat.\\ $\\Delta$ vs.\\ ALIKED-1000+LG & Delta & "
+                        f"\\multicolumn{{9}}{{l}}{{Paired $\\Delta\\text{{Lat.}} = {float(ci_r['mean_diff_ms']):+.2f}$ "
+                        f"[{float(ci_r['ci95_low_ms']):+.2f}, {float(ci_r['ci95_high_ms']):+.2f}]\\,ms "
+                        f"(p95 $= {float(rt['p95_ms']):.2f}$\\,ms; same-session ALIKED-1000+LG mean $= {float(df_it.loc['ALIKED-1000+LG', 'mean_ms']):.2f}$\\,ms)}} \\\\"
+                    )
+        return rows_out
 
     tex = [
         r"% Data Table T2: MegaDepth Main",
@@ -212,7 +305,7 @@ def generate_table2_megadepth(res):
         r"\centering",
         r"\footnotesize",
         r"\setlength{\tabcolsep}{3pt}",
-        r"\caption{MegaDepth-1500 benchmark performance across Scenes 0015 and 0022. Headline latency reports cold-cache mean wall-clock time (ms) from clean GPU+CPU profiling, alongside median and post-stratified cascade mean latency.}",
+        r"\caption{MegaDepth-1500 benchmark performance across Scenes 0015 and 0022. Accuracy and keypoint metrics are evaluated on all 1,500 pairs; cold-cache latency metrics (mean, median, and post-stratified cascade mean in ms) are profiled on the 150-pair timing subset.}",
         r"\label{tab:megadepth_main}",
         r"\resizebox{\textwidth}{!}{%",
         r"\begin{tabular}{lcccccccccc}",
@@ -226,6 +319,7 @@ def generate_table2_megadepth(res):
         md_row("AFM-RL v1 (Fixed Rerun)", "AFM-RL v1 (Fixed Rerun)", "Adaptive"),
         md_row("Cascade C4 (3-Stage Committed)", "Cascade C4 (3-Stage Committed)", c4_req),
         md_row(r"Fold-Selected Cascade (Headline)$^\dagger$", "Fold-Selected Cascade (Mean over 5 Folds)", "Adaptive", mean_override=pooled_c_mean, med_override=pooled_c_med),
+        *_inlier_md_rows(),
         r"\hline",
         r"\multicolumn{11}{l}{\textit{Exploratory Extension \& Upper Bound}} \\",
         md_row(r"Cascade C6 ($\tau=0.40$, Post-hoc)", "Cascade C6 (tau=0.40, Post-hoc)", c6_req),
@@ -237,7 +331,7 @@ def generate_table2_megadepth(res):
         r"\hline",
         r"\end{tabular}%",
         r"}",
-        r"\par\vspace{2pt}\footnotesize $^\dagger$Mean/median latency uses 5-fold pooled timing ($0.8\times C_4 + 0.2\times C_2$); post-stratified latency shown for $C_4$. $^\ddagger$LightGlue rows evaluated on CPU only; latency omitted to avoid mixing CPU and GPU timings.",
+        r"\par\vspace{2pt}\footnotesize $^\dagger$Mean/median latency uses 5-fold pooled timing ($0.8\times C_4 + 0.2\times C_2$); post-stratified latency shown for $C_4$. $^\ddagger$Cascade LG escalates from ALIKED-500+LG to ALIKED-2000+LG when Stage-1 RANSAC inliers $< T$ ($T=9$ on Scene 0015, $T=96$ on Scene 0022, cross-scene tuned); post-stratified latency uses the full 1,500-pair $21.33\%$ escalation rate ($17.33\%$ in the 150-pair timing subset). $^\S$Primary Inlier Cascade ($T=189/144$) post-stratified latency uses the full 1,500-pair $83.67\%$ escalation rate ($86.00\%$ in the 150-pair timing subset).}",
         r"\end{table*}",
     ]
     out_file = TABLES_DIR / "tab_megadepth_main.tex"
@@ -386,6 +480,27 @@ def generate_table4_cascades():
     r_ratio = df_ctrl_v1.loc["(vii.b) Inlier Ratio Alone (Cross-Scene)"]
     r_reproj = df_ctrl_v1.loc["(vii.c) Sampson Reproj Factor Alone (Cross-Scene)"]
 
+    primary_inlier_lines = []
+    r3_casc_path = Path("results/r3_lightglue/r3_cascade_summary.csv")
+    if r3_casc_path.exists():
+        df_r3c = pd.read_csv(r3_casc_path).set_index("method")
+        spec_list = [
+            ("Inlier-Count Cascade (Primary, $T=189/144$, Overall)", "Cascade Non-LG (AL500->SI4k) (Pooled, T=189/144)", "Primary (Cross-Scene)"),
+            (r"\quad Scene 0015 ($T=189$, tuned on 0022)", "Cascade Non-LG (AL500->SI4k) (Scene 0015, T=189)", "Primary (Cross-Scene)"),
+            (r"\quad Scene 0022 ($T=144$, tuned on 0015)", "Cascade Non-LG (AL500->SI4k) (Scene 0022, T=144)", "Primary (Cross-Scene)"),
+            ("Always-Escalate (AL500 $\\to$ SI4k, max inliers)", "Always-Escalate (AL500->SI4k, max inliers)", "Reference"),
+        ]
+        for disp, m_key, status_lbl in spec_list:
+            if m_key in df_r3c.index:
+                rr = df_r3c.loc[m_key]
+                esc_v = float(rr["esc_pct"]) if pd.notna(rr["esc_pct"]) else 100.0
+                stop_v = 100.0 - esc_v
+                primary_inlier_lines.append(
+                    f"{disp} & {status_lbl} & "
+                    f"{float(rr['succ_10deg_pct']):.2f} & {float(rr['auc10']):.2f} & {float(rr['cum_kp']):.2f} & "
+                    f"{stop_v:.2f} & {esc_v:.2f} \\\\"
+                )
+
     thr_0015 = df_ctrl_v2[(df_ctrl_v2["method"] == "Inlier-Only (Cross-Scene)") & (df_ctrl_v2["scene"] == "0015")].iloc[0]["threshold"]
     thr_0022 = df_ctrl_v2[(df_ctrl_v2["method"] == "Inlier-Only (Cross-Scene)") & (df_ctrl_v2["scene"] == "0022")].iloc[0]["threshold"]
     thr_overall = df_ctrl_v2[(df_ctrl_v2["method"] == "Inlier-Only (Cross-Scene)") & (df_ctrl_v2["scene"] == "Overall")].iloc[0]["threshold"]
@@ -414,10 +529,13 @@ def generate_table4_cascades():
         f"Original Match Ordering & Post-hoc & {float(c6_row['succ10']):.2f} & {float(c6_row['auc10']):.2f} & {float(c6_row['cum_actual_kp']):.2f} & {c6_stop:.2f} & {100.0 - c6_stop:.2f} \\\\",
         f"Permutation Mean $\\pm$ Std$^\\ddagger$ & Post-hoc & ${float(b2_c6['perm_mean_succ10']):.2f} \\pm {float(b2_c6['perm_std_succ10']):.2f}$ & ${float(b2_c6['perm_mean_auc10']):.2f} \\pm {float(b2_c6['perm_std_auc10']):.2f}$ & ${float(b2_c6['perm_mean_actual_kp']):.2f} \\pm {float(b2_c6['perm_std_actual_kp']):.2f}$ & -- & -- \\\\",
         r"\hline",
-        r"\multicolumn{7}{l}{\textit{Component Ablations \& Calibration Controls}} \\",
+        r"\multicolumn{7}{l}{\textit{Primary Inlier-Count Cascade (Cross-Scene Accuracy Rule, ALIKED-500 $\to$ SIFT-4000)}} \\",
+        *primary_inlier_lines,
+        r"\hline",
+        r"\multicolumn{7}{l}{\textit{Component Ablations \& Post-Hoc Calibration Controls}} \\",
         f"Random-Escalation Control (20 Draws Mean) & Control & ${float(r_rand['succ10']):.2f} \\pm {float(r_rand['succ10_std']):.2f}$ & ${float(r_rand['auc10']):.2f} \\pm {float(r_rand['auc10_std']):.2f}$ & {float(r_rand['cum_actual_kp']):.2f} & {float(r_rand['stop_rate_pct']):.2f} & {100.0 - float(r_rand['stop_rate_pct']):.2f} \\\\",
         _v2_row(r"Anti-Cascade (Fixed $\hat{P}_{epi} \ge 0.40$, Overall)", "Anti-Cascade (fixed P_epi>=0.40)", "Overall"),
-        _v2_row(f"Inlier count only (cross-scene thresholds: {thr_overall})", "Inlier-Only (Cross-Scene)", "Overall"),
+        _v2_row(f"Inlier count only (post-hoc rate-matched: {thr_overall})", "Inlier-Only (Cross-Scene)", "Overall"),
         _v2_row(f"\\quad Scene 0015 ({thr_0015})", "Inlier-Only (Cross-Scene)", "0015"),
         _v2_row(f"\\quad Scene 0022 ({thr_0022})", "Inlier-Only (Cross-Scene)", "0022"),
         _v2_row("Inlier count only (fixed 125, overall)", "Inlier-Only (Fixed 125)", "Overall"),
@@ -584,7 +702,7 @@ def generate_table6_appendix_ablations():
         r"\hline",
         r"\end{tabular}%",
         r"}",
-        r"\par\vspace{2pt}\footnotesize Note: Complete 3$\times$2 sweep and joint ablation cover Folds 0--1 ($n=230$); default 3-seed stability covers both Folds 0--1 ($n=230$) and all 5 folds ($n=580$). All paired bootstrap CIs vs.\ ALIKED-500 and ALIKED-1000 either cross zero or are significantly negative.",
+        r"\par\vspace{2pt}\footnotesize Note: Complete 3$\times$2 sweep and joint ablation cover Folds 0--1 ($n=230$); default 3-seed stability covers both Folds 0--1 ($n=230$) and all 5 folds ($n=580$). In panel~(b), ``Level 1 (L1 + Fixed-1000)'' denotes Level~1 contextual bandit preset selection paired with a fixed 1,000-keypoint budget (without Level~2 adaptation). All paired bootstrap CIs vs.\ ALIKED-500 and ALIKED-1000 either cross zero or are significantly negative.",
         r"\end{table*}",
     ]
     out_file = TABLES_DIR / "tab_appendix_ablations.tex"
