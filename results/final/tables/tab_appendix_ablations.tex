@@ -4,7 +4,7 @@
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3pt}
-\caption{Appendix ablations on HPatches: (a) full 3$\times$2 reward-penalty ($\lambda, c_{\text{step}}$) sweep on Folds 0--1 ($n=230$) and 3-seed stability on Folds 0--1 and all 5 folds ($n=580$, Full AFM-RL Strict STOP); (b) outer-fold supervised classifiers vs.\ Level~1 and ALIKED-1000 ($n=580$, 116 clusters); (c) joint vs.\ reverse-curriculum training on Folds 0--1 ($n=230$).}
+\caption{Appendix ablations on HPatches: (a) full 3$\times$2 reward-penalty ($\lambda, c_{\text{step}}$) sweep on Folds 0--1 ($n=230$) and 3-seed stability on Folds 0--1 and all 5 folds ($n=580$, Full AFM-RL Strict STOP); (b) outer-fold supervised classifiers vs.\ Level~1 and ALIKED-1000 ($n=580$, 116 clusters); (c) joint vs.\ reverse-curriculum training on Folds 0--1 ($n=230$); (d) decision-rule / scoreboard ablation on the 5-fold HPatches test split ($n=580$, leakage-free pipeline).}
 \label{tab:app_ablations}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lcccccc}
@@ -52,5 +52,18 @@ ALIKED-500 (Fixed Baseline) & 78.26 & 50.74 & 496.24 & 100.00 & 100.00 & -- & 0.
 \hline
 \end{tabular}%
 }
-\par\vspace{2pt}\footnotesize Note: Complete 3$\times$2 sweep and joint ablation cover Folds 0--1 ($n=230$); default 3-seed stability covers both Folds 0--1 ($n=230$) and all 5 folds ($n=580$). In panel~(b), ``Level 1 (L1 + Fixed-1000)'' denotes Level~1 contextual bandit preset selection paired with a fixed 1,000-keypoint budget (without Level~2 adaptation). All paired bootstrap CIs vs.\ ALIKED-500 and ALIKED-1000 either cross zero or are significantly negative.
+\par\medskip
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccc}
+\hline
+\multicolumn{6}{l}{\textit{(d) Decision-Rule / Scoreboard Ablation (5-Fold HPatches Test Split, $n=580$ Pairs, Leakage-Free Pipeline)}} \\
+\textbf{Method \& Decision Rule} & \textbf{Succ@3px (\%)} & \textbf{AUC@3px} & \textbf{Final KP} & \textbf{Cum. KP} & \textbf{Mean Steps} \\
+\hline
+Full AFM-RL (Strict STOP) & 72.41 & 46.81 & 573.64 & 641.74 & 1.12 \\
+Full AFM-RL (Proxy Scoreboard) & 72.41 & 46.62 & 538.39 & 641.74 & 1.12 \\
+Full AFM-RL (Oracle Scoreboard, GT)* & 72.93 & 47.10 & 536.86 & 641.74 & 1.12 \\
+\hline
+\end{tabular}%
+}
+\par\vspace{2pt}\footnotesize Note: Complete 3$\times$2 sweep and joint ablation cover Folds 0--1 ($n=230$); default 3-seed stability covers both Folds 0--1 ($n=230$) and all 5 folds ($n=580$). In panel~(b), ``Level 1 (L1 + Fixed-1000)'' denotes Level~1 contextual bandit preset selection paired with a fixed 1,000-keypoint budget (without Level~2 adaptation). Panel~(d) compares Strict STOP, Proxy Scoreboard (both label-free at test time), and *Oracle Scoreboard (using ground-truth homography post-hoc to select the best visited step within each rollout) from a single consistent 5-fold \texttt{checkpoints\_v2} run ($n=580$; slight $0.02$ AUC@3px difference vs.\ Table~I reflects OpenCV/NumPy runtime re-evaluation, while $641.74$ cumulative keypoints holds across all rules). All paired bootstrap CIs vs.\ ALIKED-500 and ALIKED-1000 either cross zero or are significantly negative.}
 \end{table*}

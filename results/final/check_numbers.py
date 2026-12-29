@@ -69,7 +69,31 @@ def load_known_numbers():
         "results/phase5b/table_hpatches_complete.csv",
         "results/phase3/level2_action_stats.csv",
         "results/phase3/ablation_table.csv",
-        "results/phase4/hpatches_v2_cascade_summary_primary_seed0.csv"
+        "results/phase3/folds_summary_table.csv",
+        "results/phase4/hpatches_v2_cascade_summary_primary_seed0.csv",
+        "results/final/timing_final/timing_summary.csv",
+        "results/final/timing_final/timing_derived.csv",
+        "results/final/timing_final_c2_extra/timing_summary.csv",
+        "results/final/timing_final_c2_extra/pooled_cascade_latency.csv",
+        "results/final/timing_final_sift_extra/timing_summary.csv",
+        "results/final/extra_analyses/b1_hpatches_cascade_bootstrap.csv",
+        "results/final/extra_analyses/b2_megadepth_per_scene_bootstrap.csv",
+        "results/final/extra_analyses/b3_megadepth_multiple_comparisons.csv",
+        "results/final/extra_analyses/b4_sweep_and_seed_summary.csv",
+        "results/final/extra_analyses/b5_level1_vs_simple_classifiers.csv",
+        "results/final/extra_analyses/b6_outer_fold_classifiers.csv",
+        "results/final/extra_analyses/b7_5fold_3seed_summary.csv",
+        "results/final/extra_analyses/b8_joint_vs_curriculum.csv",
+        "results/final/extra_analyses/b9_lightglue_summary.csv",
+        "results/r3_lightglue/r3_cascade_summary.csv",
+        "results/r3_lightglue/r3_cascade_bootstrap.csv",
+        "results/r3_lightglue/timing_r3/timing_summary.csv",
+        "results/r3_inlier_cascade/hpatches_inlier_cascade_folds.csv",
+        "results/r3_inlier_cascade/hpatches_inlier_cascade_summary.csv",
+        "results/r3_inlier_cascade/hpatches_inlier_cascade_bootstrap.csv",
+        "results/r3_inlier_cascade/timing/timing_summary.csv",
+        "results/r3_inlier_cascade/timing/paired_timing_ci.csv",
+        "results/r3_scoreboard/scoreboard_summary.csv",
     ]
     for sf in supp_files:
         p = Path(sf)
@@ -107,9 +131,12 @@ def load_known_numbers():
         "0.1", "0.01", "0.75", "3.0", "0.5", "5.0", "2.0", "120", "200", "300", "0.6", "0.4", "0.40", "0.45",
         "120.0", "200.0", "300.0", "125",
         # Statistical & confidence terms
-        "95", "10000", "10,000", "0.001",
+        "95", "98.33", "10000", "10,000", "0.001",
         # Derived ratios & verified claims
         "7.9", "53.4", "70.2", "45.6", "60", "49.7", "53.3", "40.53", "59.47",
+        "292", "168", "180", "14.9", "0.14",
+        # SIFT diagnostic 150-pair check (Sec IV-B)
+        "3842", "2332",
         # Telemetry proportions & counts
         "73.91", "25.22", "94.83", "67.53", "32.47", "99.67", "93.44", "6.52", "100.00", "0.00", "0.13", "5.00",
         "1013", "487", "1495", "7008", "7500", "489", "85", "29", "115", "120",
@@ -178,6 +205,8 @@ def extract_numbers_from_tex(tex_path):
         scrubbed = re.sub(r"\\multicolumn\{[0-9]+\}", "", scrubbed)
         # Scrub math subscripts on variable names like s_1, s_7, e_1, b_1, c_1, g_{1m}, etc.
         scrubbed = re.sub(r"[sebcg]_[0-9]", "", scrubbed)
+        # Strip commas inside thousands-formatted numbers (e.g. 3,674.03 -> 3674.03)
+        scrubbed = re.sub(r"(?<=\d),(?=\d{3}(?:\D|$))", "", scrubbed)
 
         for match in num_pattern.finditer(scrubbed):
             val = match.group().strip()

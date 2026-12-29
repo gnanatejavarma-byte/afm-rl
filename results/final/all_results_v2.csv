@@ -135,6 +135,32 @@ T1_HPatches_Main,"Proxy-Guided Cascade (Orig Match Order, perm0)",cum_kp,920.69,
 T1_HPatches_Main,"Proxy-Guided Cascade (Orig Match Order, perm0)",mean_steps,1.25,results/phase4/hpatches_v2_cascade_summary_primary_seed0.csv,Fold=Pooled (All 5 Folds)
 T1_HPatches_Main,"Proxy-Guided Cascade (Orig Match Order, perm0)",escalated_stage2_count,86,results/phase4/hpatches_v2_cascade_summary_primary_seed0.csv,Fold=Pooled (All 5 Folds)
 T1_HPatches_Main,"Proxy-Guided Cascade (Orig Match Order, perm0)",escalated_stage3_count,59,results/phase4/hpatches_v2_cascade_summary_primary_seed0.csv,Fold=Pooled (All 5 Folds)
+T1_HPatches_Main,"Inlier-Count Cascade (3-Perm Mean, T in {0,1})",succ_3px_pct,73.85,results/r3_inlier_cascade/hpatches_inlier_cascade_summary.csv,mode=3-perm mean
+T1_HPatches_Main,"Inlier-Count Cascade (3-Perm Mean, T in {0,1})",auc_1px,20.62,results/r3_inlier_cascade/hpatches_inlier_cascade_summary.csv,mode=3-perm mean
+T1_HPatches_Main,"Inlier-Count Cascade (3-Perm Mean, T in {0,1})",auc_3px,46.79,results/r3_inlier_cascade/hpatches_inlier_cascade_summary.csv,mode=3-perm mean
+T1_HPatches_Main,"Inlier-Count Cascade (3-Perm Mean, T in {0,1})",auc_5px,59.99,results/r3_inlier_cascade/hpatches_inlier_cascade_summary.csv,mode=3-perm mean
+T1_HPatches_Main,"Inlier-Count Cascade (3-Perm Mean, T in {0,1})",final_kp,593.89,results/r3_inlier_cascade/hpatches_inlier_cascade_summary.csv,mode=3-perm mean
+T1_HPatches_Main,"Inlier-Count Cascade (3-Perm Mean, T in {0,1})",cum_kp,612.40,results/r3_inlier_cascade/hpatches_inlier_cascade_summary.csv,mode=3-perm mean
+T1_HPatches_Main,"Inlier-Count Cascade (3-Perm Mean, T in {0,1})",mean_steps,1.03,results/r3_inlier_cascade/hpatches_inlier_cascade_summary.csv,mode=3-perm mean
+T1_HPatches_Main,"Inlier-Count Cascade (3-Perm Mean, T in {0,1})",esc_pct,3.10,results/r3_inlier_cascade/hpatches_inlier_cascade_summary.csv,mode=3-perm mean
+T1_HPatches_Main,"Inlier-Count Cascade (Orig. Order, T in {0,1})",succ_3px_pct,73.28,results/r3_inlier_cascade/hpatches_inlier_cascade_summary.csv,mode=perm0
+T1_HPatches_Main,"Inlier-Count Cascade (Orig. Order, T in {0,1})",auc_1px,21.48,results/r3_inlier_cascade/hpatches_inlier_cascade_summary.csv,mode=perm0
+T1_HPatches_Main,"Inlier-Count Cascade (Orig. Order, T in {0,1})",auc_3px,47.38,results/r3_inlier_cascade/hpatches_inlier_cascade_summary.csv,mode=perm0
+T1_HPatches_Main,"Inlier-Count Cascade (Orig. Order, T in {0,1})",auc_5px,60.06,results/r3_inlier_cascade/hpatches_inlier_cascade_summary.csv,mode=perm0
+T1_HPatches_Main,"Inlier-Count Cascade (Orig. Order, T in {0,1})",final_kp,545.84,results/r3_inlier_cascade/hpatches_inlier_cascade_summary.csv,mode=perm0
+T1_HPatches_Main,"Inlier-Count Cascade (Orig. Order, T in {0,1})",cum_kp,552.74,results/r3_inlier_cascade/hpatches_inlier_cascade_summary.csv,mode=perm0
+T1_HPatches_Main,"Inlier-Count Cascade (Orig. Order, T in {0,1})",mean_steps,1.01,results/r3_inlier_cascade/hpatches_inlier_cascade_summary.csv,mode=perm0
+T1_HPatches_Main,"Inlier-Count Cascade (Orig. Order, T in {0,1})",esc_pct,1.38,results/r3_inlier_cascade/hpatches_inlier_cascade_summary.csv,mode=perm0
+T1_HPatches_Main,ALIKED-500 + LightGlue (CPU acc. only),succ_3px_pct,75.69,results/final/extra_analyses/b9_lightglue_summary.csv,"dataset=HPatches-580,method=ALIKED-500 + LightGlue"
+T1_HPatches_Main,ALIKED-500 + LightGlue (CPU acc. only),auc_1px,20.55,results/final/extra_analyses/b9_lightglue_summary.csv,"dataset=HPatches-580,method=ALIKED-500 + LightGlue"
+T1_HPatches_Main,ALIKED-500 + LightGlue (CPU acc. only),auc_3px,48.46,results/final/extra_analyses/b9_lightglue_summary.csv,"dataset=HPatches-580,method=ALIKED-500 + LightGlue"
+T1_HPatches_Main,ALIKED-500 + LightGlue (CPU acc. only),auc_5px,62.09,results/final/extra_analyses/b9_lightglue_summary.csv,"dataset=HPatches-580,method=ALIKED-500 + LightGlue"
+T1_HPatches_Main,ALIKED-500 + LightGlue (CPU acc. only),cum_kp,497.56,results/final/extra_analyses/b9_lightglue_summary.csv,"dataset=HPatches-580,method=ALIKED-500 + LightGlue"
+T1_HPatches_Main,ALIKED-1000 + LightGlue (CPU acc. only),succ_3px_pct,79.31,results/final/extra_analyses/b9_lightglue_summary.csv,"dataset=HPatches-580,method=ALIKED-1000 + LightGlue"
+T1_HPatches_Main,ALIKED-1000 + LightGlue (CPU acc. only),auc_1px,21.63,results/final/extra_analyses/b9_lightglue_summary.csv,"dataset=HPatches-580,method=ALIKED-1000 + LightGlue"
+T1_HPatches_Main,ALIKED-1000 + LightGlue (CPU acc. only),auc_3px,50.85,results/final/extra_analyses/b9_lightglue_summary.csv,"dataset=HPatches-580,method=ALIKED-1000 + LightGlue"
+T1_HPatches_Main,ALIKED-1000 + LightGlue (CPU acc. only),auc_5px,64.18,results/final/extra_analyses/b9_lightglue_summary.csv,"dataset=HPatches-580,method=ALIKED-1000 + LightGlue"
+T1_HPatches_Main,ALIKED-1000 + LightGlue (CPU acc. only),cum_kp,946.34,results/final/extra_analyses/b9_lightglue_summary.csv,"dataset=HPatches-580,method=ALIKED-1000 + LightGlue"
 T1_HPatches_Main,P1 vs. Best Fixed VAL,delta_succ_3px,"-1.55% [-5.34%, +1.90%]",results/phase3/primary_comparisons_P1_P5.csv,Label=P1 (Best Fixed on Fold VAL)
 T1_HPatches_Main,P1 vs. Best Fixed VAL,delta_auc_3px,"-2.83 [-5.69, -0.29]",results/phase3/primary_comparisons_P1_P5.csv,Label=P1 (Best Fixed on Fold VAL)
 T1_HPatches_Main,P1 vs. Best Fixed VAL,mcnemar_p,0.3557,results/phase3/primary_comparisons_P1_P5.csv,Label=P1 (Best Fixed on Fold VAL)
@@ -273,6 +299,57 @@ T2_MegaDepth_Main,Oracle-of-Two (AL500 / SI4k)*,auc_10_deg,68.38,results/phase5b
 T2_MegaDepth_Main,Oracle-of-Two (AL500 / SI4k)*,auc_20_deg,79.47,results/phase5b/table_megadepth_complete.csv,Method=(ii) Oracle-of-Two (GT pick ALIKED-500 vs SIFT-4000)
 T2_MegaDepth_Main,Oracle-of-Two (AL500 / SI4k)*,requested_n,4318.6,results/phase5b/table_megadepth_complete.csv,Method=(ii) Oracle-of-Two (GT pick ALIKED-500 vs SIFT-4000)
 T2_MegaDepth_Main,Oracle-of-Two (AL500 / SI4k)*,cum_actual_kp,4318.61,results/phase5b/table_megadepth_complete.csv,Method=(ii) Oracle-of-Two (GT pick ALIKED-500 vs SIFT-4000)
+T2_MegaDepth_Main,ALIKED-500 + LightGlue,device,GPU,results/r3_lightglue/r3_cascade_summary.csv,method=ALIKED-500+LG
+T2_MegaDepth_Main,ALIKED-500 + LightGlue,succ_10_deg,86.20,results/r3_lightglue/r3_cascade_summary.csv,method=ALIKED-500+LG
+T2_MegaDepth_Main,ALIKED-500 + LightGlue,auc_5_deg,46.84,results/r3_lightglue/r3_cascade_summary.csv,method=ALIKED-500+LG
+T2_MegaDepth_Main,ALIKED-500 + LightGlue,auc_10_deg,63.92,results/r3_lightglue/r3_cascade_summary.csv,method=ALIKED-500+LG
+T2_MegaDepth_Main,ALIKED-500 + LightGlue,auc_20_deg,77.49,results/r3_lightglue/r3_cascade_summary.csv,method=ALIKED-500+LG
+T2_MegaDepth_Main,ALIKED-500 + LightGlue,cum_actual_kp,497.47,results/r3_lightglue/r3_cascade_summary.csv,method=ALIKED-500+LG
+T2_MegaDepth_Main,ALIKED-500 + LightGlue,latency_mean_ms,202.80,results/r3_lightglue/timing_r3/timing_summary.csv,method=ALIKED-500+LG
+T2_MegaDepth_Main,ALIKED-500 + LightGlue,latency_median_ms,171.86,results/r3_lightglue/timing_r3/timing_summary.csv,method=ALIKED-500+LG
+T2_MegaDepth_Main,ALIKED-500 + LightGlue,latency_p95_ms,329.17,results/r3_lightglue/timing_r3/timing_summary.csv,method=ALIKED-500+LG
+T2_MegaDepth_Main,ALIKED-1000 + LightGlue,device,GPU,results/r3_lightglue/r3_cascade_summary.csv,method=ALIKED-1000+LG
+T2_MegaDepth_Main,ALIKED-1000 + LightGlue,succ_10_deg,88.60,results/r3_lightglue/r3_cascade_summary.csv,method=ALIKED-1000+LG
+T2_MegaDepth_Main,ALIKED-1000 + LightGlue,auc_5_deg,48.11,results/r3_lightglue/r3_cascade_summary.csv,method=ALIKED-1000+LG
+T2_MegaDepth_Main,ALIKED-1000 + LightGlue,auc_10_deg,65.76,results/r3_lightglue/r3_cascade_summary.csv,method=ALIKED-1000+LG
+T2_MegaDepth_Main,ALIKED-1000 + LightGlue,auc_20_deg,79.15,results/r3_lightglue/r3_cascade_summary.csv,method=ALIKED-1000+LG
+T2_MegaDepth_Main,ALIKED-1000 + LightGlue,cum_actual_kp,976.97,results/r3_lightglue/r3_cascade_summary.csv,method=ALIKED-1000+LG
+T2_MegaDepth_Main,ALIKED-1000 + LightGlue,latency_mean_ms,212.82,results/r3_lightglue/timing_r3/timing_summary.csv,method=ALIKED-1000+LG
+T2_MegaDepth_Main,ALIKED-1000 + LightGlue,latency_median_ms,178.02,results/r3_lightglue/timing_r3/timing_summary.csv,method=ALIKED-1000+LG
+T2_MegaDepth_Main,ALIKED-1000 + LightGlue,latency_p95_ms,357.86,results/r3_lightglue/timing_r3/timing_summary.csv,method=ALIKED-1000+LG
+T2_MegaDepth_Main,ALIKED-2000 + LightGlue,device,GPU,results/r3_lightglue/r3_cascade_summary.csv,method=ALIKED-2000+LG
+T2_MegaDepth_Main,ALIKED-2000 + LightGlue,succ_10_deg,87.73,results/r3_lightglue/r3_cascade_summary.csv,method=ALIKED-2000+LG
+T2_MegaDepth_Main,ALIKED-2000 + LightGlue,auc_5_deg,47.82,results/r3_lightglue/r3_cascade_summary.csv,method=ALIKED-2000+LG
+T2_MegaDepth_Main,ALIKED-2000 + LightGlue,auc_10_deg,65.37,results/r3_lightglue/r3_cascade_summary.csv,method=ALIKED-2000+LG
+T2_MegaDepth_Main,ALIKED-2000 + LightGlue,auc_20_deg,78.66,results/r3_lightglue/r3_cascade_summary.csv,method=ALIKED-2000+LG
+T2_MegaDepth_Main,ALIKED-2000 + LightGlue,cum_actual_kp,1712.52,results/r3_lightglue/r3_cascade_summary.csv,method=ALIKED-2000+LG
+T2_MegaDepth_Main,ALIKED-2000 + LightGlue,latency_mean_ms,238.50,results/r3_lightglue/timing_r3/timing_summary.csv,method=ALIKED-2000+LG
+T2_MegaDepth_Main,ALIKED-2000 + LightGlue,latency_median_ms,200.69,results/r3_lightglue/timing_r3/timing_summary.csv,method=ALIKED-2000+LG
+T2_MegaDepth_Main,ALIKED-2000 + LightGlue,latency_p95_ms,380.58,results/r3_lightglue/timing_r3/timing_summary.csv,method=ALIKED-2000+LG
+T2_MegaDepth_Main,"Cascade LG (500->2000, T=9/96)",device,GPU,results/r3_lightglue/r3_cascade_summary.csv,"method=Cascade LG (500->2000) (Pooled, T=9/96)"
+T2_MegaDepth_Main,"Cascade LG (500->2000, T=9/96)",succ_10_deg,87.40,results/r3_lightglue/r3_cascade_summary.csv,"method=Cascade LG (500->2000) (Pooled, T=9/96)"
+T2_MegaDepth_Main,"Cascade LG (500->2000, T=9/96)",auc_5_deg,47.36,results/r3_lightglue/r3_cascade_summary.csv,"method=Cascade LG (500->2000) (Pooled, T=9/96)"
+T2_MegaDepth_Main,"Cascade LG (500->2000, T=9/96)",auc_10_deg,64.68,results/r3_lightglue/r3_cascade_summary.csv,"method=Cascade LG (500->2000) (Pooled, T=9/96)"
+T2_MegaDepth_Main,"Cascade LG (500->2000, T=9/96)",auc_20_deg,78.30,results/r3_lightglue/r3_cascade_summary.csv,"method=Cascade LG (500->2000) (Pooled, T=9/96)"
+T2_MegaDepth_Main,"Cascade LG (500->2000, T=9/96)",cum_actual_kp,801.07,results/r3_lightglue/r3_cascade_summary.csv,"method=Cascade LG (500->2000) (Pooled, T=9/96)"
+T2_MegaDepth_Main,"Cascade LG (500->2000, T=9/96)",latency_mean_ms,229.83,results/r3_lightglue/timing_r3/timing_summary.csv,method=Cascade LG (500->2000)
+T2_MegaDepth_Main,"Cascade LG (500->2000, T=9/96)",latency_median_ms,173.25,results/r3_lightglue/timing_r3/timing_summary.csv,method=Cascade LG (500->2000)
+T2_MegaDepth_Main,"Cascade LG (500->2000, T=9/96)",latency_p95_ms,583.39,results/r3_lightglue/timing_r3/timing_summary.csv,method=Cascade LG (500->2000)
+T2_MegaDepth_Main,Cascade LG vs ALIKED-1000+LG,delta_succ_10_deg,"-1.20% [-2.71, +0.39]",results/r3_lightglue/r3_cascade_bootstrap.csv,row=0
+T2_MegaDepth_Main,Cascade LG vs ALIKED-1000+LG,delta_auc_10_deg,"-1.07 [-2.37, +0.24]",results/r3_lightglue/r3_cascade_bootstrap.csv,row=0
+T2_MegaDepth_Main,"Cascade LG (500->2000, T=9/96)",post_strat_mean_ms,239.11,results/r3_lightglue/timing_r3/timing_per_pair.csv,post_stratified esc=21.33%
+T2_MegaDepth_Main,Cascade LG vs ALIKED-1000+LG,paired_delta_lat_ms,"+17.01 [+7.00, +28.03]",results/r3_lightglue/timing_r3/timing_per_pair.csv,paired_vs_ALIKED-1000+LG
+T2_MegaDepth_Main,"Inlier Cascade (AL500->SI4k, T=189/144)",device,GPU+CPU,results/r3_lightglue/r3_cascade_summary.csv,"method=Cascade Non-LG (AL500->SI4k) (Pooled, T=189/144)"
+T2_MegaDepth_Main,"Inlier Cascade (AL500->SI4k, T=189/144)",succ_10_deg,82.33,results/r3_lightglue/r3_cascade_summary.csv,"method=Cascade Non-LG (AL500->SI4k) (Pooled, T=189/144)"
+T2_MegaDepth_Main,"Inlier Cascade (AL500->SI4k, T=189/144)",auc_5_deg,43.64,results/r3_lightglue/r3_cascade_summary.csv,"method=Cascade Non-LG (AL500->SI4k) (Pooled, T=189/144)"
+T2_MegaDepth_Main,"Inlier Cascade (AL500->SI4k, T=189/144)",auc_10_deg,60.34,results/r3_lightglue/r3_cascade_summary.csv,"method=Cascade Non-LG (AL500->SI4k) (Pooled, T=189/144)"
+T2_MegaDepth_Main,"Inlier Cascade (AL500->SI4k, T=189/144)",auc_20_deg,73.46,results/r3_lightglue/r3_cascade_summary.csv,"method=Cascade Non-LG (AL500->SI4k) (Pooled, T=189/144)"
+T2_MegaDepth_Main,"Inlier Cascade (AL500->SI4k, T=189/144)",cum_actual_kp,3674.03,results/r3_lightglue/r3_cascade_summary.csv,"method=Cascade Non-LG (AL500->SI4k) (Pooled, T=189/144)"
+T2_MegaDepth_Main,"Inlier Cascade (AL500->SI4k, T=189/144)",latency_mean_ms,576.30,results/r3_inlier_cascade/timing/timing_summary.csv,"method=Inlier Cascade (AL500->SI4k, T=189/144)"
+T2_MegaDepth_Main,"Inlier Cascade (AL500->SI4k, T=189/144)",latency_median_ms,593.88,results/r3_inlier_cascade/timing/timing_summary.csv,"method=Inlier Cascade (AL500->SI4k, T=189/144)"
+T2_MegaDepth_Main,"Inlier Cascade (AL500->SI4k, T=189/144)",latency_p95_ms,758.22,results/r3_inlier_cascade/timing/timing_summary.csv,"method=Inlier Cascade (AL500->SI4k, T=189/144)"
+T2_MegaDepth_Main,"Inlier Cascade (AL500->SI4k, T=189/144)",post_strat_mean_ms,564.57,results/r3_inlier_cascade/timing/timing_summary.csv,"method=Inlier Cascade (AL500->SI4k, T=189/144)"
+T2_MegaDepth_Main,"Inlier Cascade (AL500->SI4k, T=189/144)",paired_delta_vs_lg1k_ms,"+365.93 [+336.70, +394.24]",results/r3_inlier_cascade/timing/paired_timing_ci.csv,row=0
 Timing_Benchmark_150Pairs_Final,SIFT-4000,device,CPU,results/final/timing_final/timing_summary.csv,method=SIFT-4000
 Timing_Benchmark_150Pairs_Final,SIFT-4000,mean_ms,432.63,results/final/timing_final/timing_summary.csv,method=SIFT-4000
 Timing_Benchmark_150Pairs_Final,SIFT-4000,mean_ci95_low_ms,421.24,results/final/timing_final/timing_summary.csv,method=SIFT-4000
@@ -523,6 +600,26 @@ T3_Cascade_Results,Control: (vii.c) Sampson Reproj Factor Alone (Cross-Scene),au
 T3_Cascade_Results,Control: (vii.c) Sampson Reproj Factor Alone (Cross-Scene),cum_kp,2217.64,results/phase5b/d_controls_summary.csv,control_name=(vii.c) Sampson Reproj Factor Alone (Cross-Scene)
 T3_Cascade_Results,Control: (vii.c) Sampson Reproj Factor Alone (Cross-Scene),step1_stop_rate,54.00,results/phase5b/d_controls_summary.csv,control_name=(vii.c) Sampson Reproj Factor Alone (Cross-Scene)
 T3_Cascade_Results,Control: (vii.c) Sampson Reproj Factor Alone (Cross-Scene),escalation_pct,46.00,results/phase5b/d_controls_summary.csv,control_name=(vii.c) Sampson Reproj Factor Alone (Cross-Scene)
+T3_Cascade_Results,"Always-Escalate (AL500->SI4k, max inliers)",succ_10_deg,83.07,results/r3_lightglue/r3_cascade_summary.csv,"method=Always-Escalate (AL500->SI4k, max inliers)"
+T3_Cascade_Results,"Always-Escalate (AL500->SI4k, max inliers)",auc_10_deg,60.92,results/r3_lightglue/r3_cascade_summary.csv,"method=Always-Escalate (AL500->SI4k, max inliers)"
+T3_Cascade_Results,"Always-Escalate (AL500->SI4k, max inliers)",cum_kp,4318.61,results/r3_lightglue/r3_cascade_summary.csv,"method=Always-Escalate (AL500->SI4k, max inliers)"
+T3_Cascade_Results,"Always-Escalate (AL500->SI4k, max inliers)",escalation_pct,100.00,results/r3_lightglue/r3_cascade_summary.csv,"method=Always-Escalate (AL500->SI4k, max inliers)"
+T3_Cascade_Results,"Always-Escalate (AL500->SI4k, max inliers)",step1_stop_rate,0.00,results/r3_lightglue/r3_cascade_summary.csv,"method=Always-Escalate (AL500->SI4k, max inliers)"
+T3_Cascade_Results,"Cascade Non-LG (AL500->SI4k) (Scene 0015, T=189)",succ_10_deg,85.50,results/r3_lightglue/r3_cascade_summary.csv,"method=Cascade Non-LG (AL500->SI4k) (Scene 0015, T=189)"
+T3_Cascade_Results,"Cascade Non-LG (AL500->SI4k) (Scene 0015, T=189)",auc_10_deg,65.97,results/r3_lightglue/r3_cascade_summary.csv,"method=Cascade Non-LG (AL500->SI4k) (Scene 0015, T=189)"
+T3_Cascade_Results,"Cascade Non-LG (AL500->SI4k) (Scene 0015, T=189)",cum_kp,4277.29,results/r3_lightglue/r3_cascade_summary.csv,"method=Cascade Non-LG (AL500->SI4k) (Scene 0015, T=189)"
+T3_Cascade_Results,"Cascade Non-LG (AL500->SI4k) (Scene 0015, T=189)",escalation_pct,94.50,results/r3_lightglue/r3_cascade_summary.csv,"method=Cascade Non-LG (AL500->SI4k) (Scene 0015, T=189)"
+T3_Cascade_Results,"Cascade Non-LG (AL500->SI4k) (Scene 0015, T=189)",step1_stop_rate,5.50,results/r3_lightglue/r3_cascade_summary.csv,"method=Cascade Non-LG (AL500->SI4k) (Scene 0015, T=189)"
+T3_Cascade_Results,"Cascade Non-LG (AL500->SI4k) (Scene 0022, T=144)",succ_10_deg,80.22,results/r3_lightglue/r3_cascade_summary.csv,"method=Cascade Non-LG (AL500->SI4k) (Scene 0022, T=144)"
+T3_Cascade_Results,"Cascade Non-LG (AL500->SI4k) (Scene 0022, T=144)",auc_10_deg,56.63,results/r3_lightglue/r3_cascade_summary.csv,"method=Cascade Non-LG (AL500->SI4k) (Scene 0022, T=144)"
+T3_Cascade_Results,"Cascade Non-LG (AL500->SI4k) (Scene 0022, T=144)",cum_kp,3271.86,results/r3_lightglue/r3_cascade_summary.csv,"method=Cascade Non-LG (AL500->SI4k) (Scene 0022, T=144)"
+T3_Cascade_Results,"Cascade Non-LG (AL500->SI4k) (Scene 0022, T=144)",escalation_pct,76.44,results/r3_lightglue/r3_cascade_summary.csv,"method=Cascade Non-LG (AL500->SI4k) (Scene 0022, T=144)"
+T3_Cascade_Results,"Cascade Non-LG (AL500->SI4k) (Scene 0022, T=144)",step1_stop_rate,23.56,results/r3_lightglue/r3_cascade_summary.csv,"method=Cascade Non-LG (AL500->SI4k) (Scene 0022, T=144)"
+T3_Cascade_Results,"Cascade Non-LG (AL500->SI4k) (Pooled, T=189/144)",succ_10_deg,82.33,results/r3_lightglue/r3_cascade_summary.csv,"method=Cascade Non-LG (AL500->SI4k) (Pooled, T=189/144)"
+T3_Cascade_Results,"Cascade Non-LG (AL500->SI4k) (Pooled, T=189/144)",auc_10_deg,60.34,results/r3_lightglue/r3_cascade_summary.csv,"method=Cascade Non-LG (AL500->SI4k) (Pooled, T=189/144)"
+T3_Cascade_Results,"Cascade Non-LG (AL500->SI4k) (Pooled, T=189/144)",cum_kp,3674.03,results/r3_lightglue/r3_cascade_summary.csv,"method=Cascade Non-LG (AL500->SI4k) (Pooled, T=189/144)"
+T3_Cascade_Results,"Cascade Non-LG (AL500->SI4k) (Pooled, T=189/144)",escalation_pct,83.67,results/r3_lightglue/r3_cascade_summary.csv,"method=Cascade Non-LG (AL500->SI4k) (Pooled, T=189/144)"
+T3_Cascade_Results,"Cascade Non-LG (AL500->SI4k) (Pooled, T=189/144)",step1_stop_rate,16.33,results/r3_lightglue/r3_cascade_summary.csv,"method=Cascade Non-LG (AL500->SI4k) (Pooled, T=189/144)"
 T3_Cascade_Results,Bootstrap: Fold-Selected Cascade (5-fold pooled) vs ALIKED-500,delta_succ_10_deg,"+3.44% [+2.09%, +4.81%]",results/final/fold_selected_cascade_bootstrap.csv,"target=Fold-Selected Cascade (5-fold pooled),baseline=ALIKED-500"
 T3_Cascade_Results,Bootstrap: Fold-Selected Cascade (5-fold pooled) vs ALIKED-500,delta_auc_10_deg,"+2.79 [+1.69, +3.90]",results/final/fold_selected_cascade_bootstrap.csv,"target=Fold-Selected Cascade (5-fold pooled),baseline=ALIKED-500"
 T3_Cascade_Results,Bootstrap: Fold-Selected Cascade (5-fold pooled) vs ALIKED-500,delta_kp,+1130.9,results/final/fold_selected_cascade_bootstrap.csv,"target=Fold-Selected Cascade (5-fold pooled),baseline=ALIKED-500"
@@ -648,3 +745,18 @@ T5_Audit_Table,MegaDepth Bootstrap Discrepancy,root_cause_reason,Bootstrap scrip
 T5_Audit_Table,HPatches RANSAC Reproducibility,old_leaky_value,Selection differences initially attributed to cv2.setRNGSeed global state drift,results/phase4/permutation_robustness.csv,seed determinism audit
 T5_Audit_Table,HPatches RANSAC Reproducibility,honest_value,Zero RNG seed drift; variance arises from input correspondence ordering in RANSAC,results/phase4b/b2_permutation_summary_table.csv,Method=Full AFM-RL v1 (Strict STOP)
 T5_Audit_Table,HPatches RANSAC Reproducibility,root_cause_reason,OpenCV findHomography uses an internal deterministic seed; input ordering alters candidate samples,results/phase4/permutation_robustness.csv,seed determinism audit
+T6_Scoreboard_Ablation,Full AFM-RL (Strict STOP),succ_3px_pct,72.41,results/r3_scoreboard/scoreboard_summary.csv,rule=Full AFM-RL (Strict STOP)
+T6_Scoreboard_Ablation,Full AFM-RL (Strict STOP),auc_3px,46.81,results/r3_scoreboard/scoreboard_summary.csv,rule=Full AFM-RL (Strict STOP)
+T6_Scoreboard_Ablation,Full AFM-RL (Strict STOP),final_kp,573.64,results/r3_scoreboard/scoreboard_summary.csv,rule=Full AFM-RL (Strict STOP)
+T6_Scoreboard_Ablation,Full AFM-RL (Strict STOP),cum_kp,641.74,results/r3_scoreboard/scoreboard_summary.csv,rule=Full AFM-RL (Strict STOP)
+T6_Scoreboard_Ablation,Full AFM-RL (Strict STOP),mean_steps,1.12,results/r3_scoreboard/scoreboard_summary.csv,rule=Full AFM-RL (Strict STOP)
+T6_Scoreboard_Ablation,Full AFM-RL (Proxy Scoreboard),succ_3px_pct,72.41,results/r3_scoreboard/scoreboard_summary.csv,rule=Full AFM-RL (Proxy Scoreboard)
+T6_Scoreboard_Ablation,Full AFM-RL (Proxy Scoreboard),auc_3px,46.62,results/r3_scoreboard/scoreboard_summary.csv,rule=Full AFM-RL (Proxy Scoreboard)
+T6_Scoreboard_Ablation,Full AFM-RL (Proxy Scoreboard),final_kp,538.39,results/r3_scoreboard/scoreboard_summary.csv,rule=Full AFM-RL (Proxy Scoreboard)
+T6_Scoreboard_Ablation,Full AFM-RL (Proxy Scoreboard),cum_kp,641.74,results/r3_scoreboard/scoreboard_summary.csv,rule=Full AFM-RL (Proxy Scoreboard)
+T6_Scoreboard_Ablation,Full AFM-RL (Proxy Scoreboard),mean_steps,1.12,results/r3_scoreboard/scoreboard_summary.csv,rule=Full AFM-RL (Proxy Scoreboard)
+T6_Scoreboard_Ablation,"Full AFM-RL (Oracle Scoreboard, GT)*",succ_3px_pct,72.93,results/r3_scoreboard/scoreboard_summary.csv,"rule=Full AFM-RL (Oracle Scoreboard, GT)*"
+T6_Scoreboard_Ablation,"Full AFM-RL (Oracle Scoreboard, GT)*",auc_3px,47.10,results/r3_scoreboard/scoreboard_summary.csv,"rule=Full AFM-RL (Oracle Scoreboard, GT)*"
+T6_Scoreboard_Ablation,"Full AFM-RL (Oracle Scoreboard, GT)*",final_kp,536.86,results/r3_scoreboard/scoreboard_summary.csv,"rule=Full AFM-RL (Oracle Scoreboard, GT)*"
+T6_Scoreboard_Ablation,"Full AFM-RL (Oracle Scoreboard, GT)*",cum_kp,641.74,results/r3_scoreboard/scoreboard_summary.csv,"rule=Full AFM-RL (Oracle Scoreboard, GT)*"
+T6_Scoreboard_Ablation,"Full AFM-RL (Oracle Scoreboard, GT)*",mean_steps,1.12,results/r3_scoreboard/scoreboard_summary.csv,"rule=Full AFM-RL (Oracle Scoreboard, GT)*"

@@ -660,6 +660,16 @@ def generate_table6_appendix_ablations():
                 f"{float(r['aliked_pick_pct']):.2f} & {r['delta_succ_vs_curriculum']} & {r['delta_succ_vs_aliked500']} \\\\"
             )
 
+    sb_lines = []
+    sb_path = Path("results/r3_scoreboard/scoreboard_summary.csv")
+    if sb_path.exists():
+        df_sb = pd.read_csv(sb_path)
+        for _, rs in df_sb.iterrows():
+            sb_lines.append(
+                f"{rs['rule']} & {float(rs['succ_3px_pct']):.2f} & {float(rs['auc3']):.2f} & "
+                f"{float(rs['final_kp']):.2f} & {float(rs['cum_kp']):.2f} & {float(rs['mean_steps']):.2f} \\\\"
+            )
+
     tex = [
         r"% Data Table T6 (Appendix B): Reward-Penalty Sweep, Multi-Seed Stability, Classifiers & Joint Ablation",
         r"% Generated programmatically by results/final/regenerate_tables.py",
@@ -667,7 +677,7 @@ def generate_table6_appendix_ablations():
         r"\centering",
         r"\footnotesize",
         r"\setlength{\tabcolsep}{3pt}",
-        r"\caption{Appendix ablations on HPatches: (a) full 3$\times$2 reward-penalty ($\lambda, c_{\text{step}}$) sweep on Folds 0--1 ($n=230$) and 3-seed stability on Folds 0--1 and all 5 folds ($n=580$, Full AFM-RL Strict STOP); (b) outer-fold supervised classifiers vs.\ Level~1 and ALIKED-1000 ($n=580$, 116 clusters); (c) joint vs.\ reverse-curriculum training on Folds 0--1 ($n=230$).}",
+        r"\caption{Appendix ablations on HPatches: (a) full 3$\times$2 reward-penalty ($\lambda, c_{\text{step}}$) sweep on Folds 0--1 ($n=230$) and 3-seed stability on Folds 0--1 and all 5 folds ($n=580$, Full AFM-RL Strict STOP); (b) outer-fold supervised classifiers vs.\ Level~1 and ALIKED-1000 ($n=580$, 116 clusters); (c) joint vs.\ reverse-curriculum training on Folds 0--1 ($n=230$); (d) decision-rule / scoreboard ablation on the 5-fold HPatches test split ($n=580$, leakage-free pipeline).}",
         r"\label{tab:app_ablations}",
         r"\resizebox{\textwidth}{!}{%",
         r"\begin{tabular}{lcccccc}",
@@ -702,7 +712,18 @@ def generate_table6_appendix_ablations():
         r"\hline",
         r"\end{tabular}%",
         r"}",
-        r"\par\vspace{2pt}\footnotesize Note: Complete 3$\times$2 sweep and joint ablation cover Folds 0--1 ($n=230$); default 3-seed stability covers both Folds 0--1 ($n=230$) and all 5 folds ($n=580$). In panel~(b), ``Level 1 (L1 + Fixed-1000)'' denotes Level~1 contextual bandit preset selection paired with a fixed 1,000-keypoint budget (without Level~2 adaptation). All paired bootstrap CIs vs.\ ALIKED-500 and ALIKED-1000 either cross zero or are significantly negative.",
+        r"\par\medskip",
+        r"\resizebox{\textwidth}{!}{%",
+        r"\begin{tabular}{lccccc}",
+        r"\hline",
+        r"\multicolumn{6}{l}{\textit{(d) Decision-Rule / Scoreboard Ablation (5-Fold HPatches Test Split, $n=580$ Pairs, Leakage-Free Pipeline)}} \\",
+        r"\textbf{Method \& Decision Rule} & \textbf{Succ@3px (\%)} & \textbf{AUC@3px} & \textbf{Final KP} & \textbf{Cum. KP} & \textbf{Mean Steps} \\",
+        r"\hline",
+        *sb_lines,
+        r"\hline",
+        r"\end{tabular}%",
+        r"}",
+        r"\par\vspace{2pt}\footnotesize Note: Complete 3$\times$2 sweep and joint ablation cover Folds 0--1 ($n=230$); default 3-seed stability covers both Folds 0--1 ($n=230$) and all 5 folds ($n=580$). In panel~(b), ``Level 1 (L1 + Fixed-1000)'' denotes Level~1 contextual bandit preset selection paired with a fixed 1,000-keypoint budget (without Level~2 adaptation). Panel~(d) compares Strict STOP, Proxy Scoreboard (both label-free at test time), and *Oracle Scoreboard (using ground-truth homography post-hoc to select the best visited step within each rollout) from a single consistent 5-fold \texttt{checkpoints\_v2} run ($n=580$; slight $0.02$ AUC@3px difference vs.\ Table~I reflects OpenCV/NumPy runtime re-evaluation, while $641.74$ cumulative keypoints holds across all rules). All paired bootstrap CIs vs.\ ALIKED-500 and ALIKED-1000 either cross zero or are significantly negative.}",
         r"\end{table*}",
     ]
     out_file = TABLES_DIR / "tab_appendix_ablations.tex"

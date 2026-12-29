@@ -117,6 +117,38 @@ def build_all_results_v2():
         add_entry("T1_HPatches_Main", row_label, "escalated_stage2_count", f"{int(rc['Escalated_Stage2_Count'])}", casc_src, src_loc)
         add_entry("T1_HPatches_Main", row_label, "escalated_stage3_count", f"{int(rc['Escalated_Stage3_Count'])}", casc_src, src_loc)
 
+    # HPatches R3-2 Inlier-Count Cascade + LightGlue CPU Accuracy Baselines
+    inl_hp_src = "results/r3_inlier_cascade/hpatches_inlier_cascade_summary.csv"
+    if Path(inl_hp_src).exists():
+        df_ihp = pd.read_csv(inl_hp_src).set_index("mode")
+        for m_key, row_label in [
+            ("3-perm mean", "Inlier-Count Cascade (3-Perm Mean, T in {0,1})"),
+            ("perm0", "Inlier-Count Cascade (Orig. Order, T in {0,1})"),
+        ]:
+            if m_key in df_ihp.index:
+                ri = df_ihp.loc[m_key]
+                src_loc = f"mode={m_key}"
+                add_entry("T1_HPatches_Main", row_label, "succ_3px_pct", f"{float(ri['succ_3px_pct']):.2f}", inl_hp_src, src_loc)
+                add_entry("T1_HPatches_Main", row_label, "auc_1px", f"{float(ri['auc1']):.2f}", inl_hp_src, src_loc)
+                add_entry("T1_HPatches_Main", row_label, "auc_3px", f"{float(ri['auc3']):.2f}", inl_hp_src, src_loc)
+                add_entry("T1_HPatches_Main", row_label, "auc_5px", f"{float(ri['auc5']):.2f}", inl_hp_src, src_loc)
+                add_entry("T1_HPatches_Main", row_label, "final_kp", f"{float(ri['final_kp']):.2f}", inl_hp_src, src_loc)
+                add_entry("T1_HPatches_Main", row_label, "cum_kp", f"{float(ri['cum_kp']):.2f}", inl_hp_src, src_loc)
+                add_entry("T1_HPatches_Main", row_label, "mean_steps", f"{float(ri['mean_steps']):.2f}", inl_hp_src, src_loc)
+                add_entry("T1_HPatches_Main", row_label, "esc_pct", f"{float(ri['esc_pct']):.2f}", inl_hp_src, src_loc)
+
+    b9_src = "results/final/extra_analyses/b9_lightglue_summary.csv"
+    if Path(b9_src).exists():
+        df_b9 = pd.read_csv(b9_src)
+        for _, r in df_b9[df_b9["dataset"] == "HPatches-580"].iterrows():
+            row_label = f"{r['method']} (CPU acc. only)"
+            src_loc = f"dataset=HPatches-580,method={r['method']}"
+            add_entry("T1_HPatches_Main", row_label, "succ_3px_pct", f"{float(r['primary_succ_pct']):.2f}", b9_src, src_loc)
+            add_entry("T1_HPatches_Main", row_label, "auc_1px", f"{float(r['auc1']):.2f}", b9_src, src_loc)
+            add_entry("T1_HPatches_Main", row_label, "auc_3px", f"{float(r['auc3']):.2f}", b9_src, src_loc)
+            add_entry("T1_HPatches_Main", row_label, "auc_5px", f"{float(r['auc5']):.2f}", b9_src, src_loc)
+            add_entry("T1_HPatches_Main", row_label, "cum_kp", f"{float(r['mean_kp']):.2f}", b9_src, src_loc)
+
     # Primary Comparisons P1--P5
     df_p15 = pd.read_csv(p1_p5_src)
     p_name_map = {
@@ -202,6 +234,69 @@ def build_all_results_v2():
             add_entry("T2_MegaDepth_Main", row_key, "latency_median_ms", f"{float(df_t_all.loc[timing_key, 'median_ms']):.2f}", timing_src, t_loc)
         if timing_key is not None and timing_key in post_strat_df.index:
             add_entry("T2_MegaDepth_Main", row_key, "post_strat_mean_ms", f"{float(post_strat_df.loc[timing_key, 'value']):.2f}", timing_deriv_src, f"section=post_stratified,item={timing_key}")
+
+    # R3-1 LightGlue GPU & R3-2 Primary Inlier-Count Cascade (MegaDepth-1500)
+    r3_sum_src = "results/r3_lightglue/r3_cascade_summary.csv"
+    r3_tim_src = "results/r3_lightglue/timing_r3/timing_summary.csv"
+    r3_boot_src = "results/r3_lightglue/r3_cascade_bootstrap.csv"
+    inl_tim_src = "results/r3_inlier_cascade/timing/timing_summary.csv"
+    inl_ci_src = "results/r3_inlier_cascade/timing/paired_timing_ci.csv"
+    if Path(r3_sum_src).exists() and Path(r3_tim_src).exists():
+        df_r3a = pd.read_csv(r3_sum_src).set_index("method")
+        df_r3t = pd.read_csv(r3_tim_src).set_index("method")
+        for row_key, a_key, t_key, dev in [
+            ("ALIKED-500 + LightGlue", "ALIKED-500+LG", "ALIKED-500+LG", "GPU"),
+            ("ALIKED-1000 + LightGlue", "ALIKED-1000+LG", "ALIKED-1000+LG", "GPU"),
+            ("ALIKED-2000 + LightGlue", "ALIKED-2000+LG", "ALIKED-2000+LG", "GPU"),
+            ("Cascade LG (500->2000, T=9/96)", "Cascade LG (500->2000) (Pooled, T=9/96)", "Cascade LG (500->2000)", "GPU"),
+        ]:
+            ra, rt = df_r3a.loc[a_key], df_r3t.loc[t_key]
+            add_entry("T2_MegaDepth_Main", row_key, "device", dev, r3_sum_src, f"method={a_key}")
+            add_entry("T2_MegaDepth_Main", row_key, "succ_10_deg", f"{float(ra['succ_10deg_pct']):.2f}", r3_sum_src, f"method={a_key}")
+            add_entry("T2_MegaDepth_Main", row_key, "auc_5_deg", f"{float(ra['auc5']):.2f}", r3_sum_src, f"method={a_key}")
+            add_entry("T2_MegaDepth_Main", row_key, "auc_10_deg", f"{float(ra['auc10']):.2f}", r3_sum_src, f"method={a_key}")
+            add_entry("T2_MegaDepth_Main", row_key, "auc_20_deg", f"{float(ra['auc20']):.2f}", r3_sum_src, f"method={a_key}")
+            add_entry("T2_MegaDepth_Main", row_key, "cum_actual_kp", f"{float(ra['cum_kp']):.2f}", r3_sum_src, f"method={a_key}")
+            add_entry("T2_MegaDepth_Main", row_key, "latency_mean_ms", f"{float(rt['mean_ms']):.2f}", r3_tim_src, f"method={t_key}")
+            add_entry("T2_MegaDepth_Main", row_key, "latency_median_ms", f"{float(rt['median_ms']):.2f}", r3_tim_src, f"method={t_key}")
+            add_entry("T2_MegaDepth_Main", row_key, "latency_p95_ms", f"{float(rt['p95_ms']):.2f}", r3_tim_src, f"method={t_key}")
+        if Path(r3_boot_src).exists():
+            rb = pd.read_csv(r3_boot_src).iloc[0]
+            add_entry("T2_MegaDepth_Main", "Cascade LG vs ALIKED-1000+LG", "delta_succ_10_deg", f"{float(rb['delta_succ10_pct']):+.2f}% [{float(rb['succ10_ci95_lo']):+.2f}, {float(rb['succ10_ci95_hi']):+.2f}]", r3_boot_src, "row=0")
+            add_entry("T2_MegaDepth_Main", "Cascade LG vs ALIKED-1000+LG", "delta_auc_10_deg", f"{float(rb['delta_auc10']):+.2f} [{float(rb['auc10_ci95_lo']):+.2f}, {float(rb['auc10_ci95_hi']):+.2f}]", r3_boot_src, "row=0")
+        r3_pt_src = "results/r3_lightglue/timing_r3/timing_per_pair.csv"
+        if Path(r3_pt_src).exists():
+            df_pt = pd.read_csv(r3_pt_src)
+            sub_c = df_pt[df_pt["method"] == "Cascade LG (500->2000)"].sort_values("pair_idx")
+            sub_b = df_pt[df_pt["method"] == "ALIKED-1000+LG"].sort_values("pair_idx")
+            p_esc = float(df_r3a.loc["Cascade LG (500->2000) (Pooled, T=9/96)", "esc_pct"]) / 100.0
+            m_stop = float(sub_c[sub_c["stage2_ran"] == False]["total_ms"].mean())
+            m_esc = float(sub_c[sub_c["stage2_ran"] == True]["total_ms"].mean())
+            add_entry("T2_MegaDepth_Main", "Cascade LG (500->2000, T=9/96)", "post_strat_mean_ms", f"{(1.0 - p_esc) * m_stop + p_esc * m_esc:.2f}", r3_pt_src, "post_stratified esc=21.33%")
+            diff_ms = sub_c["total_ms"].to_numpy() - sub_b["total_ms"].to_numpy()
+            rng_b = np.random.RandomState(42)
+            boot_m = np.array([rng_b.choice(diff_ms, size=len(diff_ms), replace=True).mean() for _ in range(10000)])
+            l_lo, l_hi = np.percentile(boot_m, [2.5, 97.5])
+            add_entry("T2_MegaDepth_Main", "Cascade LG vs ALIKED-1000+LG", "paired_delta_lat_ms", f"{diff_ms.mean():+.2f} [{l_lo:+.2f}, {l_hi:+.2f}]", r3_pt_src, "paired_vs_ALIKED-1000+LG")
+    if Path(r3_sum_src).exists() and Path(inl_tim_src).exists():
+        df_r3a = pd.read_csv(r3_sum_src).set_index("method")
+        df_it = pd.read_csv(inl_tim_src).set_index("method")
+        a_key = "Cascade Non-LG (AL500->SI4k) (Pooled, T=189/144)"
+        t_key = "Inlier Cascade (AL500->SI4k, T=189/144)"
+        ra, rt = df_r3a.loc[a_key], df_it.loc[t_key]
+        add_entry("T2_MegaDepth_Main", t_key, "device", "GPU+CPU", r3_sum_src, f"method={a_key}")
+        add_entry("T2_MegaDepth_Main", t_key, "succ_10_deg", f"{float(ra['succ_10deg_pct']):.2f}", r3_sum_src, f"method={a_key}")
+        add_entry("T2_MegaDepth_Main", t_key, "auc_5_deg", f"{float(ra['auc5']):.2f}", r3_sum_src, f"method={a_key}")
+        add_entry("T2_MegaDepth_Main", t_key, "auc_10_deg", f"{float(ra['auc10']):.2f}", r3_sum_src, f"method={a_key}")
+        add_entry("T2_MegaDepth_Main", t_key, "auc_20_deg", f"{float(ra['auc20']):.2f}", r3_sum_src, f"method={a_key}")
+        add_entry("T2_MegaDepth_Main", t_key, "cum_actual_kp", f"{float(ra['cum_kp']):.2f}", r3_sum_src, f"method={a_key}")
+        add_entry("T2_MegaDepth_Main", t_key, "latency_mean_ms", f"{float(rt['mean_ms']):.2f}", inl_tim_src, f"method={t_key}")
+        add_entry("T2_MegaDepth_Main", t_key, "latency_median_ms", f"{float(rt['median_ms']):.2f}", inl_tim_src, f"method={t_key}")
+        add_entry("T2_MegaDepth_Main", t_key, "latency_p95_ms", f"{float(rt['p95_ms']):.2f}", inl_tim_src, f"method={t_key}")
+        add_entry("T2_MegaDepth_Main", t_key, "post_strat_mean_ms", f"{float(rt['post_strat_mean_ms']):.2f}", inl_tim_src, f"method={t_key}")
+        if Path(inl_ci_src).exists():
+            rc_ci = pd.read_csv(inl_ci_src).iloc[0]
+            add_entry("T2_MegaDepth_Main", t_key, "paired_delta_vs_lg1k_ms", f"{float(rc_ci['mean_diff_ms']):+.2f} [{float(rc_ci['ci95_low_ms']):+.2f}, {float(rc_ci['ci95_high_ms']):+.2f}]", inl_ci_src, "row=0")
 
     # Clean Timing Benchmark Details (150 pairs, excluding load/resize)
     for src_path, df_t in [(timing_main_src, df_t_main), (timing_sift_src, df_t_sift)]:
@@ -302,6 +397,17 @@ def build_all_results_v2():
         add_entry("T3_Cascade_Results", c_name, "cum_kp", f"{float(c_row['cum_actual_kp']):.2f}", ctrl_v1_src, c_loc)
         add_entry("T3_Cascade_Results", c_name, "step1_stop_rate", f"{float(c_row['stop_rate_pct']):.2f}", ctrl_v1_src, c_loc)
         add_entry("T3_Cascade_Results", c_name, "escalation_pct", f"{esc_pct:.2f}", ctrl_v1_src, c_loc)
+
+    if Path(r3_sum_src).exists():
+        df_r3a = pd.read_csv(r3_sum_src)
+        for _, rr in df_r3a[df_r3a["method"].str.contains("Non-LG|Always-Escalate")].iterrows():
+            m_lbl = str(rr["method"])
+            esc_v = float(rr["esc_pct"]) if pd.notna(rr["esc_pct"]) else 100.0
+            add_entry("T3_Cascade_Results", m_lbl, "succ_10_deg", f"{float(rr['succ_10deg_pct']):.2f}", r3_sum_src, f"method={m_lbl}")
+            add_entry("T3_Cascade_Results", m_lbl, "auc_10_deg", f"{float(rr['auc10']):.2f}", r3_sum_src, f"method={m_lbl}")
+            add_entry("T3_Cascade_Results", m_lbl, "cum_kp", f"{float(rr['cum_kp']):.2f}", r3_sum_src, f"method={m_lbl}")
+            add_entry("T3_Cascade_Results", m_lbl, "escalation_pct", f"{esc_v:.2f}", r3_sum_src, f"method={m_lbl}")
+            add_entry("T3_Cascade_Results", m_lbl, "step1_stop_rate", f"{100.0 - esc_v:.2f}", r3_sum_src, f"method={m_lbl}")
 
     # Bootstrap comparisons on MegaDepth
     for _, br in pd.read_csv(boot_casc_src).iterrows():
@@ -487,6 +593,16 @@ def build_all_results_v2():
         "results/phase4/permutation_robustness.csv",
         "seed determinism audit",
     )
+
+    sb_src = "results/r3_scoreboard/scoreboard_summary.csv"
+    if Path(sb_src).exists():
+        for _, rs in pd.read_csv(sb_src).iterrows():
+            r_lbl = str(rs["rule"])
+            add_entry("T6_Scoreboard_Ablation", r_lbl, "succ_3px_pct", f"{float(rs['succ_3px_pct']):.2f}", sb_src, f"rule={r_lbl}")
+            add_entry("T6_Scoreboard_Ablation", r_lbl, "auc_3px", f"{float(rs['auc3']):.2f}", sb_src, f"rule={r_lbl}")
+            add_entry("T6_Scoreboard_Ablation", r_lbl, "final_kp", f"{float(rs['final_kp']):.2f}", sb_src, f"rule={r_lbl}")
+            add_entry("T6_Scoreboard_Ablation", r_lbl, "cum_kp", f"{float(rs['cum_kp']):.2f}", sb_src, f"rule={r_lbl}")
+            add_entry("T6_Scoreboard_Ablation", r_lbl, "mean_steps", f"{float(rs['mean_steps']):.2f}", sb_src, f"rule={r_lbl}")
 
     df_out = pd.DataFrame(rows)
 

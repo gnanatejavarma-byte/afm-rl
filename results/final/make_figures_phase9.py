@@ -205,15 +205,15 @@ def make_all_figures():
     # FIG 3: Cascade Stages (Early-Exit vs Escalation Rates)
     # =========================================================================
     print("Generating Figure 3: Cascade stage stop vs escalation percentages...")
-    fig, ax = plt.subplots(figsize=(6.8, 3.6), dpi=300)
+    fig, ax = plt.subplots(figsize=(7.6, 4.1), dpi=300)
 
     stage_specs = [
         ("Cascade C6\n(AL500->SI4k)", "Cascade C6 (tau=0.40) Original"),
         ("Cascade C4\n(Folds 0,2,3)", "MegaDepth Fold 0 Selected"),
-        ("Cascade C4\n(Fold 1, tau=0.45)", "MegaDepth Fold 1 Selected"),
+        ("Cascade C4\n(Fold 1,\ntau=0.45)", "MegaDepth Fold 1 Selected"),
         ("Cascade C2\n(Fold 4)", "MegaDepth Fold 4 Selected"),
-        ("Inlier Count\n(Post-hoc 58.18/64)", "Control: Inlier-Only (Cross-Scene) [Overall]"),
-        ("Inlier Count\n(Fixed 125)", "Control: Inlier-Only (Fixed 125) [Overall]"),
+        ("Inlier Count\nPost-hoc\n(58.18/64)", "Control: Inlier-Only (Cross-Scene) [Overall]"),
+        ("Inlier Count\nFixed\n(T=125)", "Control: Inlier-Only (Fixed 125) [Overall]"),
     ]
     cascades = [lbl for lbl, _ in stage_specs]
     step1_stops = [float(get_val("T3_Cascade_Results", row_key, "step1_stop_rate")) for _, row_key in stage_specs]
@@ -222,25 +222,25 @@ def make_all_figures():
         df_r3c = pd.read_csv(r3_casc_path)
         sub_p = df_r3c[df_r3c["method"].str.startswith("Cascade Non-LG (AL500->SI4k) (Pooled")]
         if len(sub_p) > 0:
-            cascades.insert(4, "Inlier Count\n(Primary T=189/144)")
+            cascades.insert(4, "Inlier Count\nPrimary\n(T=189/144)")
             step1_stops.insert(4, 100.0 - float(sub_p.iloc[0]["esc_pct"]))
     escalations = [100.0 - s for s in step1_stops]
 
     x = np.arange(len(cascades))
-    width = 0.52
+    width = 0.56
     ax.bar(x, step1_stops, width, label="Stage 1 Stop Rate (Early Exit)", color="#2ca02c", alpha=0.85)
     ax.bar(x, escalations, width, bottom=step1_stops, label="Escalation Rate (Stage 2+)", color="#d62728", alpha=0.85)
 
     for i in range(len(cascades)):
-        ax.text(x[i], step1_stops[i] / 2.0, f"{step1_stops[i]:.2f}%", ha="center", va="center", color="white", fontweight="bold", fontsize=8.0)
-        ax.text(x[i], step1_stops[i] + escalations[i] / 2.0, f"{escalations[i]:.2f}%", ha="center", va="center", color="white", fontweight="bold", fontsize=8.0)
+        ax.text(x[i], step1_stops[i] / 2.0, f"{step1_stops[i]:.2f}%", ha="center", va="center", color="white", fontweight="bold", fontsize=7.5)
+        ax.text(x[i], step1_stops[i] + escalations[i] / 2.0, f"{escalations[i]:.2f}%", ha="center", va="center", color="white", fontweight="bold", fontsize=7.5)
 
     ax.set_ylabel("Proportion of Test Pairs (%)")
-    ax.set_title("Early-Exit vs. Escalation Rates Across Cascades")
+    ax.set_title("Early-Exit vs. Escalation Rates Across Cascades", pad=26)
     ax.set_xticks(x)
     ax.set_xticklabels(cascades, fontsize=7.5)
-    ax.set_ylim(0, 108)
-    ax.legend(loc="upper right", framealpha=0.9, fontsize=8)
+    ax.set_ylim(0, 105)
+    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.01), ncol=2, framealpha=0.95, fontsize=8)
     ax.grid(axis="y", linestyle=":", alpha=0.6)
     fig.savefig(OUTPUT_IMAGES_DIR / "fig_cascade_stages.pdf", bbox_inches="tight")
     plt.close(fig)

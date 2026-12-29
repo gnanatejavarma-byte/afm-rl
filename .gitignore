@@ -103,6 +103,9 @@ results/r3_inlier_cascade/*
 results/r3_inlier_cascade/timing/*
 !results/r3_inlier_cascade/timing/*.csv
 !results/r3_inlier_cascade/timing/timing_environment.json
+!results/r3_scoreboard/
+results/r3_scoreboard/*
+!results/r3_scoreboard/*.csv
 
 # Checkpoints ignore (best_model.zip files tracked explicitly in index)
 checkpoints_v2/
