@@ -145,8 +145,8 @@ def generate_table1_hpatches(res):
         r"\hline",
         r"\multicolumn{9}{l}{\textit{Adaptive \& Upper Bound Methods}} \\",
         hp_row("Full AFM-RL v1 (Strict STOP)", "Full AFM-RL v1 (Strict STOP)"),
-        hp_row("Proxy-Guided Cascade (3-Perm Mean, Headline)", "Proxy-Guided Cascade (3-Perm Mean, Headline)", include_auc15=False),
-        hp_row("Proxy-Guided Cascade (Orig Match Order, perm0)", "Proxy-Guided Cascade (Orig Match Order, perm0)", include_auc15=False),
+        hp_row("Proxy-Guided Cascade (3-Perm Mean, Headline)", "Proxy-Guided Cascade (3-Perm Mean, Headline)"),
+        hp_row("Proxy-Guided Cascade (Orig Match Order, perm0)", "Proxy-Guided Cascade (Orig Match Order, perm0)"),
         *inlier_hp_rows,
         hp_row("Oracle Preset Selection*", "Oracle Preset Selection*"),
         r"\hline",
@@ -331,7 +331,7 @@ def generate_table2_megadepth(res):
         r"\hline",
         r"\end{tabular}%",
         r"}",
-        r"\par\vspace{2pt}\footnotesize $^\dagger$Mean/median latency uses 5-fold pooled timing ($0.8\times C_4 + 0.2\times C_2$); post-stratified latency shown for $C_4$. $^\ddagger$Cascade LG escalates from ALIKED-500+LG to ALIKED-2000+LG when Stage-1 RANSAC inliers $< T$ ($T=9$ on Scene 0015, $T=96$ on Scene 0022, cross-scene tuned); post-stratified latency uses the full 1,500-pair $21.33\%$ escalation rate ($17.33\%$ in the 150-pair timing subset). $^\S$Primary Inlier Cascade ($T=189/144$) post-stratified latency uses the full 1,500-pair $83.67\%$ escalation rate ($86.00\%$ in the 150-pair timing subset).}",
+        r"\par\vspace{2pt}\footnotesize $^\dagger$Mean/median latency uses 5-fold pooled timing ($0.8\times C_4 + 0.2\times C_2$); post-stratified latency shown for $C_4$. $^\ddagger$Cascade LG escalates from ALIKED-500+LG to ALIKED-2000+LG when Stage-1 RANSAC inliers $< T$ ($T=9$ on Scene 0015, $T=96$ on Scene 0022, cross-scene tuned); post-stratified latency uses the full 1,500-pair $21.33\%$ escalation rate ($17.33\%$ in the 150-pair timing subset). $^\S$Primary Inlier Cascade ($T=189/144$) post-stratified latency uses the full 1,500-pair $83.67\%$ escalation rate ($86.00\%$ in the 150-pair timing subset).",
         r"\end{table*}",
     ]
     out_file = TABLES_DIR / "tab_megadepth_main.tex"
@@ -723,7 +723,7 @@ def generate_table6_appendix_ablations():
         r"\hline",
         r"\end{tabular}%",
         r"}",
-        r"\par\vspace{2pt}\footnotesize Note: Complete 3$\times$2 sweep and joint ablation cover Folds 0--1 ($n=230$); default 3-seed stability covers both Folds 0--1 ($n=230$) and all 5 folds ($n=580$). In panel~(b), ``Level 1 (L1 + Fixed-1000)'' denotes Level~1 contextual bandit preset selection paired with a fixed 1,000-keypoint budget (without Level~2 adaptation). Panel~(d) compares Strict STOP, Proxy Scoreboard (both label-free at test time), and *Oracle Scoreboard (using ground-truth homography post-hoc to select the best visited step within each rollout) from a single consistent 5-fold \texttt{checkpoints\_v2} run ($n=580$; slight $0.02$ AUC@3px difference vs.\ Table~I reflects OpenCV/NumPy runtime re-evaluation, while $641.74$ cumulative keypoints holds across all rules). All paired bootstrap CIs vs.\ ALIKED-500 and ALIKED-1000 either cross zero or are significantly negative.}",
+        r"\par\vspace{2pt}\footnotesize Note: Complete 3$\times$2 sweep and joint ablation cover Folds 0--1 ($n=230$); default 3-seed stability covers both Folds 0--1 ($n=230$) and all 5 folds ($n=580$). In panel~(b), ``Level 1 (L1 + Fixed-1000)'' denotes Level~1 contextual bandit preset selection paired with a fixed 1,000-keypoint budget (without Level~2 adaptation). Panel~(d) compares Strict STOP, Proxy Scoreboard (both label-free at test time), and *Oracle Scoreboard (using ground-truth homography post-hoc to select the best visited step within each rollout) from a single consistent 5-fold \texttt{checkpoints\_v2} run ($n=580$; slight $0.02$ AUC@3px difference vs.\ Table~I reflects OpenCV/NumPy runtime re-evaluation, while $641.74$ cumulative keypoints holds across all rules). All paired bootstrap CIs vs.\ ALIKED-500 and ALIKED-1000 either cross zero or are significantly negative.",
         r"\end{table*}",
     ]
     out_file = TABLES_DIR / "tab_appendix_ablations.tex"
@@ -749,11 +749,21 @@ def generate_table7_appendix_cascade_splits():
             f"{float(r['baseline_succ_3px_pct']):.2f} & {d_succ} & {d_auc} & {s_sig} / {a_sig} \\\\"
         )
 
+    prim_b2_path = Path("results/r3_inlier_cascade/megadepth_primary_per_scene_bootstrap.csv")
+    if prim_b2_path.exists():
+        df_prim_b2 = pd.read_csv(prim_b2_path, dtype={"scene": str})
+        df_b2 = pd.concat([df_b2, df_prim_b2], ignore_index=True)
+
+    b2_order = {"0015": 0, "0022": 1}
+    df_b2["_sc_ord"] = df_b2["scene"].map(lambda x: b2_order.get(str(x), 9))
+    df_b2 = df_b2.sort_values(["_sc_ord"], kind="mergesort").drop(columns=["_sc_ord"])
+
     b2_lines = []
     for _, r in df_b2.iterrows():
         meth = (
             str(r["method"])
-            .replace("Inlier-Only Cross-Scene (64.00/58.18)", "Inlier-Only (Cross)")
+            .replace("Inlier-Only Cross-Scene (64.00/58.18)", "Inlier-Only (Post-hoc, 64.00/58.18)")
+            .replace("Inlier-Only Primary (T=189/144)", r"Inlier-Only Primary ($T=189/144$)")
             .replace("(tau=0.40)", r"($\tau=0.40$)")
         )
         meth_base = f"{meth} vs.\\ {r['baseline']}"

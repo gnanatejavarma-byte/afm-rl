@@ -101,15 +101,21 @@ def build_all_results_v2():
     add_entry("T1_HPatches_Main", "ALIKED-1000", "mean_steps", "1.00", headroom_pairs_src, a1k_loc)
 
     # HPatches Proxy-Guided Cascade: 3-Permutation Mean (Headline) + Original Match Order (perm0)
-    for row_label, casc_src in [
-        ("Proxy-Guided Cascade (3-Perm Mean, Headline)", casc_3perm_src),
-        ("Proxy-Guided Cascade (Orig Match Order, perm0)", casc_perm0_src),
+    hp_proxy_auc_src = "results/r3_inlier_cascade/hpatches_proxy_cascade_aucs.csv"
+    df_hp_proxy_aucs = pd.read_csv(hp_proxy_auc_src).set_index("mode") if Path(hp_proxy_auc_src).exists() else None
+    for row_label, casc_src, p_mode in [
+        ("Proxy-Guided Cascade (3-Perm Mean, Headline)", casc_3perm_src, "3-perm mean"),
+        ("Proxy-Guided Cascade (Orig Match Order, perm0)", casc_perm0_src, "perm0"),
     ]:
         df_c = pd.read_csv(casc_src)
         rc = df_c[df_c["Fold"] == "Pooled (All 5 Folds)"].iloc[0]
         src_loc = "Fold=Pooled (All 5 Folds)"
         add_entry("T1_HPatches_Main", row_label, "eval_type", f"Pooled (5 Folds, {int(rc['N_Pairs'])} pairs)", casc_src, src_loc)
         add_entry("T1_HPatches_Main", row_label, "succ_3px_pct", f"{float(rc['Success_%']):.2f}", casc_src, src_loc)
+        if df_hp_proxy_aucs is not None and p_mode in df_hp_proxy_aucs.index:
+            rp = df_hp_proxy_aucs.loc[p_mode]
+            add_entry("T1_HPatches_Main", row_label, "auc_1px", f"{float(rp['auc1']):.2f}", hp_proxy_auc_src, f"mode={p_mode}")
+            add_entry("T1_HPatches_Main", row_label, "auc_5px", f"{float(rp['auc5']):.2f}", hp_proxy_auc_src, f"mode={p_mode}")
         add_entry("T1_HPatches_Main", row_label, "auc_3px", f"{float(rc['AUC3_%']):.2f}", casc_src, src_loc)
         add_entry("T1_HPatches_Main", row_label, "final_kp", f"{float(rc['Final_KP']):.2f}", casc_src, src_loc)
         add_entry("T1_HPatches_Main", row_label, "cum_kp", f"{float(rc['Cum_KP']):.2f}", casc_src, src_loc)

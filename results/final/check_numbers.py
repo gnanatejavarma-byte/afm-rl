@@ -93,6 +93,9 @@ def load_known_numbers():
         "results/r3_inlier_cascade/hpatches_inlier_cascade_bootstrap.csv",
         "results/r3_inlier_cascade/timing/timing_summary.csv",
         "results/r3_inlier_cascade/timing/paired_timing_ci.csv",
+        "results/r3_inlier_cascade/hpatches_proxy_cascade_aucs.csv",
+        "results/r3_inlier_cascade/megadepth_primary_per_scene_bootstrap.csv",
+        "results/r3_inlier_cascade/hpatches_inlier_tuning_summary.csv",
         "results/r3_scoreboard/scoreboard_summary.csv",
     ]
     for sf in supp_files:

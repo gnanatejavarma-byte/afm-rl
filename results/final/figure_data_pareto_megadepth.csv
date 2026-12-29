@@ -9,3 +9,8 @@ AFM-RL v1 (Fixed),870.55,55.17,54.715419553442224,55.616274991744895,
 Cascade C4 (Committed),1529.96,57.58,,,
 Fold-Selected Cascade (Mean over 5 Folds),1628.4,58.05,,,
 Cascade C6 (tau=0.40),2013.49,59.94,,,0.24
+"Inlier Cascade (AL500->SI4k, T=189/144)",3674.03,60.34,,,
+ALIKED-500 + LightGlue,497.47,63.92,,,
+ALIKED-1000 + LightGlue,976.97,65.76,,,
+ALIKED-2000 + LightGlue,1712.52,65.37,,,
+"Cascade LG (500->2000, T=9/96)",801.07,64.68,,,

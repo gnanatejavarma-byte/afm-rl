@@ -121,6 +121,8 @@ T1_HPatches_Main,ALIKED-1000,cum_kp,946.34,results/phase2c/headroom_pairs.csv,"p
 T1_HPatches_Main,ALIKED-1000,mean_steps,1.00,results/phase2c/headroom_pairs.csv,"preset=ALIKED,budget=1000 (n=580)",VERIFIED_ACCURATE
 T1_HPatches_Main,"Proxy-Guided Cascade (3-Perm Mean, Headline)",eval_type,"Pooled (5 Folds, 580 pairs)",results/phase4/hpatches_v2_cascade_summary_robustness_3perm_mean.csv,Fold=Pooled (All 5 Folds),VERIFIED_ACCURATE
 T1_HPatches_Main,"Proxy-Guided Cascade (3-Perm Mean, Headline)",succ_3px_pct,75.23,results/phase4/hpatches_v2_cascade_summary_robustness_3perm_mean.csv,Fold=Pooled (All 5 Folds),VERIFIED_ACCURATE
+T1_HPatches_Main,"Proxy-Guided Cascade (3-Perm Mean, Headline)",auc_1px,21.23,results/r3_inlier_cascade/hpatches_proxy_cascade_aucs.csv,mode=3-perm mean,VERIFIED_ACCURATE
+T1_HPatches_Main,"Proxy-Guided Cascade (3-Perm Mean, Headline)",auc_5px,61.21,results/r3_inlier_cascade/hpatches_proxy_cascade_aucs.csv,mode=3-perm mean,VERIFIED_ACCURATE
 T1_HPatches_Main,"Proxy-Guided Cascade (3-Perm Mean, Headline)",auc_3px,47.90,results/phase4/hpatches_v2_cascade_summary_robustness_3perm_mean.csv,Fold=Pooled (All 5 Folds),VERIFIED_ACCURATE
 T1_HPatches_Main,"Proxy-Guided Cascade (3-Perm Mean, Headline)",final_kp,543.10,results/phase4/hpatches_v2_cascade_summary_robustness_3perm_mean.csv,Fold=Pooled (All 5 Folds),VERIFIED_ACCURATE
 T1_HPatches_Main,"Proxy-Guided Cascade (3-Perm Mean, Headline)",cum_kp,622.41,results/phase4/hpatches_v2_cascade_summary_robustness_3perm_mean.csv,Fold=Pooled (All 5 Folds),VERIFIED_ACCURATE
@@ -129,6 +131,8 @@ T1_HPatches_Main,"Proxy-Guided Cascade (3-Perm Mean, Headline)",escalated_stage2
 T1_HPatches_Main,"Proxy-Guided Cascade (3-Perm Mean, Headline)",escalated_stage3_count,18,results/phase4/hpatches_v2_cascade_summary_robustness_3perm_mean.csv,Fold=Pooled (All 5 Folds),VERIFIED_ACCURATE
 T1_HPatches_Main,"Proxy-Guided Cascade (Orig Match Order, perm0)",eval_type,"Pooled (5 Folds, 580 pairs)",results/phase4/hpatches_v2_cascade_summary_primary_seed0.csv,Fold=Pooled (All 5 Folds),VERIFIED_ACCURATE
 T1_HPatches_Main,"Proxy-Guided Cascade (Orig Match Order, perm0)",succ_3px_pct,76.21,results/phase4/hpatches_v2_cascade_summary_primary_seed0.csv,Fold=Pooled (All 5 Folds),VERIFIED_ACCURATE
+T1_HPatches_Main,"Proxy-Guided Cascade (Orig Match Order, perm0)",auc_1px,22.87,results/r3_inlier_cascade/hpatches_proxy_cascade_aucs.csv,mode=perm0,VERIFIED_ACCURATE
+T1_HPatches_Main,"Proxy-Guided Cascade (Orig Match Order, perm0)",auc_5px,62.54,results/r3_inlier_cascade/hpatches_proxy_cascade_aucs.csv,mode=perm0,VERIFIED_ACCURATE
 T1_HPatches_Main,"Proxy-Guided Cascade (Orig Match Order, perm0)",auc_3px,49.61,results/phase4/hpatches_v2_cascade_summary_primary_seed0.csv,Fold=Pooled (All 5 Folds),VERIFIED_ACCURATE
 T1_HPatches_Main,"Proxy-Guided Cascade (Orig Match Order, perm0)",final_kp,680.17,results/phase4/hpatches_v2_cascade_summary_primary_seed0.csv,Fold=Pooled (All 5 Folds),VERIFIED_ACCURATE
 T1_HPatches_Main,"Proxy-Guided Cascade (Orig Match Order, perm0)",cum_kp,920.69,results/phase4/hpatches_v2_cascade_summary_primary_seed0.csv,Fold=Pooled (All 5 Folds),VERIFIED_ACCURATE

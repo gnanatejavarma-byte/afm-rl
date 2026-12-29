@@ -57,7 +57,7 @@ def make_all_figures():
     # FIG 5: HPatches Pareto Frontier
     # =========================================================================
     print("Generating Figure 5: Pareto frontier on HPatches...")
-    fig, ax = plt.subplots(figsize=(5.5, 4.0), dpi=300)
+    fig, ax = plt.subplots(figsize=(6.2, 4.4), dpi=300)
 
     sift_names = ["SIFT-500", "SIFT-1000", "SIFT-2000", "SIFT-4000"]
     df_sift = pd.DataFrame([
@@ -114,13 +114,27 @@ def make_all_figures():
     casc_p0_succ = float(get_val("T1_HPatches_Main", "Proxy-Guided Cascade (Orig Match Order, perm0)", "succ_3px_pct"))
     ax.plot([casc_p0_kp], [casc_p0_succ], "^", color="#17becf", markersize=8, label=f"Proxy-Guided Cascade (Orig Order, {casc_p0_succ:.2f}%)")
 
+    inl_3p_kp = float(get_val("T1_HPatches_Main", "Inlier-Count Cascade (3-Perm Mean, T in {0,1})", "cum_kp"))
+    inl_3p_succ = float(get_val("T1_HPatches_Main", "Inlier-Count Cascade (3-Perm Mean, T in {0,1})", "succ_3px_pct"))
+    ax.plot([inl_3p_kp], [inl_3p_succ], "p", color="#bcbd22", markersize=8, label=f"Inlier-Count Cascade (3-Perm Mean, {inl_3p_succ:.2f}%)")
+
+    inl_p0_kp = float(get_val("T1_HPatches_Main", "Inlier-Count Cascade (Orig. Order, T in {0,1})", "cum_kp"))
+    inl_p0_succ = float(get_val("T1_HPatches_Main", "Inlier-Count Cascade (Orig. Order, T in {0,1})", "succ_3px_pct"))
+    ax.plot([inl_p0_kp], [inl_p0_succ], "h", color="#7f7f7f", markersize=8, label=f"Inlier-Count Cascade (Orig Order, {inl_p0_succ:.2f}%)")
+
+    lg500_hp_kp = float(get_val("T1_HPatches_Main", "ALIKED-500 + LightGlue (CPU acc. only)", "cum_kp"))
+    lg500_hp_succ = float(get_val("T1_HPatches_Main", "ALIKED-500 + LightGlue (CPU acc. only)", "succ_3px_pct"))
+    lg1000_hp_kp = float(get_val("T1_HPatches_Main", "ALIKED-1000 + LightGlue (CPU acc. only)", "cum_kp"))
+    lg1000_hp_succ = float(get_val("T1_HPatches_Main", "ALIKED-1000 + LightGlue (CPU acc. only)", "succ_3px_pct"))
+    ax.plot([lg500_hp_kp, lg1000_hp_kp], [lg500_hp_succ, lg1000_hp_succ], "*-", color="#e41a1c", markersize=9, linewidth=1.3, label=f"ALIKED-500/1000+LG (CPU, {lg1000_hp_succ:.2f}%)")
+
     ax.set_xlabel("Cumulative Keypoints Evaluated ($K_{cum}$)")
     ax.set_ylabel("Success Rate (Succ@3px, %)")
     ax.set_title("HPatches Pareto Frontier: Success vs. Cumulative Keypoints")
-    ax.set_xlim(min(df_sift["Cum_KP"].min(), df_al["Cum_KP"].min()) * 0.5, df_sift["Cum_KP"].max() * 1.15)
-    ax.set_ylim(min(df_sift["Succ@3px"].min(), xf1k_succ) - 10.0, orc_succ + 4.0)
+    ax.set_xlim(min(df_sift["Cum_KP"].min(), df_al["Cum_KP"].min()) * 0.4, df_sift["Cum_KP"].max() * 1.15)
+    ax.set_ylim(min(df_sift["Succ@3px"].min(), xf1k_succ) - 10.0, orc_succ + 3.5)
     ax.grid(True, linestyle=":", alpha=0.6)
-    ax.legend(loc="lower right", framealpha=0.9, fontsize=7.5)
+    ax.legend(loc="lower right", framealpha=0.92, fontsize=6.8)
     fig.savefig(OUTPUT_IMAGES_DIR / "fig_pareto_hpatches.pdf", bbox_inches="tight")
     plt.close(fig)
 
@@ -133,6 +147,10 @@ def make_all_figures():
         {"Method": "Oracle Preset Selection*", "Cum_KP": orc_kp, "Succ@3px": orc_succ},
         {"Method": "Proxy-Guided Cascade (3-Perm Mean)", "Cum_KP": casc_3p_kp, "Succ@3px": casc_3p_succ},
         {"Method": "Proxy-Guided Cascade (Orig Match Order, perm0)", "Cum_KP": casc_p0_kp, "Succ@3px": casc_p0_succ},
+        {"Method": "Inlier-Count Cascade (3-Perm Mean, T in {0,1})", "Cum_KP": inl_3p_kp, "Succ@3px": inl_3p_succ},
+        {"Method": "Inlier-Count Cascade (Orig Order, T in {0,1})", "Cum_KP": inl_p0_kp, "Succ@3px": inl_p0_succ},
+        {"Method": "ALIKED-500 + LightGlue (CPU)", "Cum_KP": lg500_hp_kp, "Succ@3px": lg500_hp_succ},
+        {"Method": "ALIKED-1000 + LightGlue (CPU)", "Cum_KP": lg1000_hp_kp, "Succ@3px": lg1000_hp_succ},
     ])
     df_f5.to_csv(FINAL_DIR / "figure_data_pareto_hpatches.csv", index=False)
 
@@ -140,7 +158,7 @@ def make_all_figures():
     # FIG 6: MegaDepth-1500 Pareto Frontier
     # =========================================================================
     print("Generating Figure 6: Pareto frontier on MegaDepth...")
-    fig, ax = plt.subplots(figsize=(5.5, 4.0), dpi=300)
+    fig, ax = plt.subplots(figsize=(6.2, 4.4), dpi=300)
 
     md_sift_names = ["SIFT-500", "SIFT-1000", "SIFT-2000", "SIFT-4000"]
     md_sift_kp = [float(get_val("T2_MegaDepth_Main", k, "cum_actual_kp")) for k in md_sift_names]
@@ -181,13 +199,26 @@ def make_all_figures():
         label=f"Cascade C6 (tau=0.40, {c6_auc:.2f})", capsize=4, elinewidth=1.5,
     )
 
+    prim_md_kp = float(get_val("T2_MegaDepth_Main", "Inlier Cascade (AL500->SI4k, T=189/144)", "cum_actual_kp"))
+    prim_md_auc = float(get_val("T2_MegaDepth_Main", "Inlier Cascade (AL500->SI4k, T=189/144)", "auc_10_deg"))
+    ax.plot([prim_md_kp], [prim_md_auc], "P", color="#bcbd22", markersize=9, label=f"Inlier Cascade (T=189/144, {prim_md_auc:.2f})")
+
+    lg_md_names = ["ALIKED-500 + LightGlue", "ALIKED-1000 + LightGlue", "ALIKED-2000 + LightGlue"]
+    lg_md_kp = [float(get_val("T2_MegaDepth_Main", k, "cum_actual_kp")) for k in lg_md_names]
+    lg_md_auc = [float(get_val("T2_MegaDepth_Main", k, "auc_10_deg")) for k in lg_md_names]
+    ax.plot(lg_md_kp, lg_md_auc, "*-", color="#e41a1c", markersize=9, linewidth=1.3, label=f"ALIKED-500/1k/2k+LG (max {max(lg_md_auc):.2f})")
+
+    clg_md_kp = float(get_val("T2_MegaDepth_Main", "Cascade LG (500->2000, T=9/96)", "cum_actual_kp"))
+    clg_md_auc = float(get_val("T2_MegaDepth_Main", "Cascade LG (500->2000, T=9/96)", "auc_10_deg"))
+    ax.plot([clg_md_kp], [clg_md_auc], "X", color="#17becf", markersize=8, label=f"Cascade LG (500->2000, {clg_md_auc:.2f})")
+
     ax.set_xlabel("Cumulative Keypoints Evaluated ($K_{cum}$)")
     ax.set_ylabel("Pose Accuracy (AUC@10°)")
     ax.set_title("MegaDepth-1500 Pareto Frontier: AUC@10° vs. Keypoints")
-    ax.set_xlim(min(md_aliked_kp) * 0.5, max(md_sift_kp) * 1.1)
-    ax.set_ylim(min(md_sift_auc) - 3.0, c6_auc + 5.0)
+    ax.set_xlim(min(md_aliked_kp) * 0.4, max(max(md_sift_kp), prim_md_kp) * 1.1)
+    ax.set_ylim(min(md_sift_auc) - 3.0, max(lg_md_auc) + 4.0)
     ax.grid(True, linestyle=":", alpha=0.6)
-    ax.legend(loc="lower right", framealpha=0.9, fontsize=8)
+    ax.legend(loc="lower right", framealpha=0.92, fontsize=6.8)
     fig.savefig(OUTPUT_IMAGES_DIR / "fig_pareto_megadepth.pdf", bbox_inches="tight")
     plt.close(fig)
 
@@ -198,6 +229,9 @@ def make_all_figures():
         {"Method": "Cascade C4 (Committed)", "Cum_KP": c4_kp, "AUC@10": c4_auc},
         {"Method": "Fold-Selected Cascade (Mean over 5 Folds)", "Cum_KP": fs_kp, "AUC@10": fs_auc},
         {"Method": "Cascade C6 (tau=0.40)", "Cum_KP": c6_kp, "AUC@10": c6_auc, "Perm_std": c6_perm_std},
+        {"Method": "Inlier Cascade (AL500->SI4k, T=189/144)", "Cum_KP": prim_md_kp, "AUC@10": prim_md_auc},
+        *[{"Method": name, "Cum_KP": kp, "AUC@10": auc_v} for name, kp, auc_v in zip(lg_md_names, lg_md_kp, lg_md_auc)],
+        {"Method": "Cascade LG (500->2000, T=9/96)", "Cum_KP": clg_md_kp, "AUC@10": clg_md_auc},
     ])
     df_f6.to_csv(FINAL_DIR / "figure_data_pareto_megadepth.csv", index=False)
 

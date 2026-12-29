@@ -57,6 +57,25 @@ def verify_table1():
                 print(f"  [MISMATCH] {name}: expected {val} in line '{line}'")
                 mismatches += 1
 
+    # Verify Proxy-Guided Cascade AUC@1px and AUC@5px (filled from hpatches_proxy_cascade_aucs.csv)
+    proxy_auc_p = Path("results/r3_inlier_cascade/hpatches_proxy_cascade_aucs.csv")
+    if proxy_auc_p.exists():
+        df_pa = pd.read_csv(proxy_auc_p).set_index("mode")
+        for m_key, tex_lbl in [
+            ("3-perm mean", "Proxy-Guided Cascade (3-Perm Mean, Headline)"),
+            ("perm0", "Proxy-Guided Cascade (Orig Match Order, perm0)"),
+        ]:
+            rp = df_pa.loc[m_key]
+            line = _match_row_line(lines, tex_lbl)
+            if line is None:
+                print(f"  [MISMATCH] Missing row in Table 1: '{tex_lbl}'")
+                mismatches += 1
+                continue
+            for val in [f"{rp['succ_3px_pct']:.2f}", f"{rp['auc1']:.2f}", f"{rp['auc3']:.2f}", f"{rp['auc5']:.2f}"]:
+                if val not in line:
+                    print(f"  [MISMATCH] {tex_lbl}: expected {val} in line '{line}'")
+                    mismatches += 1
+
     # Verify R3-2 HPatches Inlier-Count Cascade rows
     inl_hp_path = Path("results/r3_inlier_cascade/hpatches_inlier_cascade_summary.csv")
     if inl_hp_path.exists():
@@ -252,8 +271,49 @@ def verify_table5():
     return mismatches
 
 
+def verify_table7():
+    print("Verifying Table 7 (tab_appendix_cascade_splits.tex)...")
+    t7_p = Path("results/final/tables/tab_appendix_cascade_splits.tex")
+    lines = t7_p.read_text(encoding="utf-8").splitlines()
+    mismatches = 0
+
+    b2_p = Path("results/final/extra_analyses/b2_megadepth_per_scene_bootstrap.csv")
+    prim_p = Path("results/r3_inlier_cascade/megadepth_primary_per_scene_bootstrap.csv")
+    dfs = [pd.read_csv(b2_p, dtype={"scene": str})]
+    if prim_p.exists():
+        dfs.append(pd.read_csv(prim_p, dtype={"scene": str}))
+    df_all = pd.concat(dfs, ignore_index=True)
+
+    for _, r in df_all.iterrows():
+        meth = (
+            str(r["method"])
+            .replace("Inlier-Only Cross-Scene (64.00/58.18)", "Inlier-Only (Post-hoc, 64.00/58.18)")
+            .replace("Inlier-Only Primary (T=189/144)", r"Inlier-Only Primary ($T=189/144$)")
+            .replace("(tau=0.40)", r"($\tau=0.40$)")
+        )
+        key0 = f"Scene {r['scene']} ({int(r['n_pairs'])})"
+        key1 = f"{meth} vs.\\ {r['baseline']}"
+        matched_line = None
+        for line in lines:
+            if line.startswith(key0) and key1 in line:
+                matched_line = line
+                break
+        if matched_line is None:
+            print(f"  [MISMATCH] Missing row in Table 7: '{key0} & {key1}'")
+            mismatches += 1
+            continue
+        for val in [f"{float(r['method_succ10_pct']):.2f}", f"{float(r['baseline_succ10_pct']):.2f}"]:
+            if val not in matched_line:
+                print(f"  [MISMATCH] Table 7 {key1}: expected {val} in '{matched_line}'")
+                mismatches += 1
+
+    if mismatches == 0:
+        print("  Table 7: All checked values match perfectly (0 mismatches).")
+    return mismatches
+
+
 if __name__ == "__main__":
-    tot = verify_table1() + verify_table2() + verify_table3() + verify_table4() + verify_table5()
+    tot = verify_table1() + verify_table2() + verify_table3() + verify_table4() + verify_table5() + verify_table7()
     print("=" * 60)
     print(f"TOTAL TABLE VERIFICATION MISMATCHES: {tot}")
     print("=" * 60)
