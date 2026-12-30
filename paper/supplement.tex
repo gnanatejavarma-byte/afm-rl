@@ -1,0 +1,136 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{placeins}
+\graphicspath{{images/}}
+
+\begin{document}
+
+\title{Supplementary Material: When Does Adaptive Feature Matching Help? Auditing Reinforcement-Learning-Based Selection and a Label-Free Cascade}
+
+\author{\IEEEauthorblockN{Vangara Sundhara Sai Ganesh}
+\IEEEauthorblockA{\textit{Department of Computer Science and Engineering} \\
+\textit{Indian Institute of Information Technology Sri City}\\
+Andhra Pradesh, India \\
+sundharasaiganesh.v24@iiits.in}
+\and
+\IEEEauthorblockN{Gnanateja Varma}
+\IEEEauthorblockA{\textit{Department of Computer Science and Engineering} \\
+\textit{Indian Institute of Information Technology Sri City}\\
+Andhra Pradesh, India \\
+gnanatejavarma.j24@iiits.in}
+\and
+\IEEEauthorblockN{Piyush Joshi}
+\IEEEauthorblockA{\textit{Department of Computer Science and Engineering} \\
+\textit{Indian Institute of Information Technology Sri City}\\
+Andhra Pradesh, India \\
+piyush.j@iiits.in}
+}
+
+\maketitle
+
+\appendices
+
+\section{Policy Collapse Telemetry}
+\label{supp:policy}
+Table~\ref{tab:policy_behaviour} reports per-fold and pooled Level~1 preset shares, Shannon selection entropy, Level~2 Step-1 $\mathrm{STOP}$ rates, and mean rollout lengths across HPatches and zero-shot MegaDepth-1500. Across pooled splits, Level~1 selects ALIKED on $94.83\%$ ($550/580$) of HPatches pairs and $93.44\%$ ($7008/7500$) of MegaDepth decisions, with entropy dropping to $0.000$ bits in 4 of 5 HPatches folds and 3 of 5 MegaDepth folds.
+
+\input{tables/tab_policy_behaviour.tex}
+
+\section{Cascade Variants, Controls, and Permutation Robustness}
+\label{supp:cascades}
+Table~\ref{tab:cascade_results} and Fig.~\ref{fig:cascade_stages} summarize the fold-selected proxy cascades, the post-hoc two-stage proxy cascade $C_6$, correspondence-permutation sensitivity, the primary cross-scene inlier-count cascade, and five calibration controls on MegaDepth-1500.
+
+\input{tables/tab_cascade_results.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_cascade_stages.pdf}
+\caption{Stage-1 early-exit and escalation rates (\%) on MegaDepth-1500 for the fold-selected proxy cascades (C4, C2), the post-hoc proxy cascade C6, the primary cross-scene inlier-count cascade ($T=189/144$, $83.67\%$ escalation), and two post-hoc inlier-count controls. Stage 1 is ALIKED-500 in every cascade; escalation occurs when the stopping score (proxy score or inlier count) falls below its threshold.}
+\label{fig:cascade_stages}
+\end{figure}
+
+\subsection{Fold-Selected Proxy Cascades ($C_4$ and $C_2$)}
+Under inner 5-fold GroupKFold cross-validation fixed on HPatches, validation splits selected configuration $C_4$ (ALIKED-500 $\to$ SIFT-1000 $\to$ ALIKED-2000) at $\tau = 0.40$ on Folds 0, 2, and 3 ($78.87\%$ Succ@$10^\circ$, 1529.96 KP, $40.53\%$ escalation), $C_4$ at $\tau = 0.45$ on Fold 1 ($78.87\%$ Succ@$10^\circ$, 1642.44 KP, $44.53\%$ escalation), and $C_2$ (ALIKED-500 $\to$ ALIKED-1000 $\to$ SIFT-4000) at $\tau = 0.40$ on Fold 4 ($82.40\%$ Succ@$10^\circ$, 1909.65 KP, $40.53\%$ escalation). On the 150-pair timing subset, $C_4$ achieves $344.80$\,ms mean latency (median $166.15$\,ms, p95 $762.41$\,ms; $364.86$\,ms post-stratified to the 1,500-pair $59.47\%$ Stage-1 stop rate), and $C_2$ achieves $337.72$\,ms mean latency (median $168.75$\,ms, p95 $927.22$\,ms), yielding a 5-fold pooled mean of $343.39$\,ms (median $166.67$\,ms) and $79.57\%$ Succ@$10^\circ$ ($58.05$ AUC@$10^\circ$, $1628.40$ cumulative keypoints).
+
+\subsection{Post-Hoc Cascade $C_6$ and Permutation Robustness}
+Exploratory post-hoc two-stage cascade $C_6$ (ALIKED-500 $\to$ SIFT-4000, $\tau = 0.40$) reaches $82.13\%$ Succ@$10^\circ$ and $59.94$ AUC@$10^\circ$ in the original correspondence order, approaching exhaustive Always-Both ($82.53\%$). Relative to exhaustive dual extraction ($4318.61$ keypoints), $C_6$ consumes $2013.49$ keypoints ($53.4\%$ reduction) while running in $363.04$\,ms mean latency (median $166.49$\,ms, p95 $805.98$\,ms; $385.27$\,ms post-stratified), which is faster on average than CPU SIFT-4000 ($-69.59$\,ms, ratio $0.839\times$) and Always-Both ($627.26$\,ms, $-264.21$\,ms, ratio $0.579\times$) while costing $2.16\times$ ALIKED-500 ($+194.94$\,ms) and $2.12\times$ ALIKED-1000 ($+192.16$\,ms).
+
+Because OpenCV's RANSAC is sensitive to input correspondence order, we evaluated post-hoc cascade $C_6$ across five independent random correspondence permutations on all 1,500 pairs (Table~\ref{tab:cascade_results}). Compared to $82.13\%$ Succ@$10^\circ$, $59.94$ AUC@$10^\circ$, and $2013.49$ cumulative keypoints in the original ordering, the 5-permutation mean $\pm$ std is $81.63 \pm 0.42\%$ Succ@$10^\circ$, $58.57 \pm 0.24$ AUC@$10^\circ$, and $2025.25 \pm 11.10$ cumulative keypoints; standalone SIFT-4000 varies between $77.20\%$ (original order) and $75.73 \pm 0.75\%$ across the same five permutations.
+
+\subsection{Calibration Controls and Component Ablations}
+To isolate which signal drives escalation, we evaluated five controlled baselines on MegaDepth-1500 (Table~\ref{tab:cascade_results}):
+\begin{enumerate}
+    \item \textbf{Random-Escalation Control:} Escalating randomly on $40.53\%$ of pairs (matching $C_6$'s escalation frequency across 20 independent draws) yields $78.62 \pm 0.44\%$ Succ@$10^\circ$ and $57.30 \pm 0.34$ AUC@$10^\circ$ ($2040.64$ keypoints). Cascade $C_6$ improves over random escalation by $+3.51$ percentage points ($82.13\%$ vs.\ $78.62\%$).
+    \item \textbf{Anti-Cascade Control:} Inverting the decision rule by escalating when the proxy is high ($\hat{P}_{\text{epi}} \ge 0.40$, $59.47\%$ escalation rate) degrades accuracy to $76.53\%$ Succ@$10^\circ$ and $55.77$ AUC@$10^\circ$ while consuming $2802.60$ keypoints.
+    \item \textbf{Post-Hoc Rate-Matched and Fixed-125 Inlier Controls:} Whereas the primary cross-scene accuracy rule ($T=189/144$) reaches $82.33\%$ Succ@$10^\circ$ at $83.67\%$ escalation ($3674.03$ KP, saving only $14.9\%$ over Always-Escalate $4318.61$ KP), an older \textbf{post-hoc} inlier-count control calibrated to match $C_6$'s Stage-1 stop rate ($T=64.00$ from Scene~0022; $T=58.18$ from Scene~0015) achieves $82.07\%$ Succ@$10^\circ$ ($59.86$ AUC@$10^\circ$) at $40.07\%$ escalation ($2000.57$ KP), while a fixed $125$-inlier threshold reaches $82.33\%$ Succ@$10^\circ$ at $71.07\%$ escalation ($3180.48$ KP).
+    \item \textbf{Inlier Ratio Alone (Cross-Scene):} Escalating on inlier ratio alone achieves $81.20\%$ Succ@$10^\circ$ and $59.24$ AUC@$10^\circ$ at $50.13\%$ escalation ($2337.58$ keypoints).
+    \item \textbf{Sampson Reprojection Factor Alone (Cross-Scene):} Escalating solely on the exponential Sampson error factor yields $79.67\%$ Succ@$10^\circ$ and $57.90$ AUC@$10^\circ$ at $46.00\%$ escalation ($2217.64$ keypoints).
+\end{enumerate}
+
+\section{Keypoint-Space Pareto Frontiers}
+\label{supp:pareto}
+Figs.~\ref{fig:pareto_hpatches} and~\ref{fig:pareto_megadepth} plot accuracy against cumulative keypoints on HPatches and MegaDepth-1500.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_pareto_hpatches.pdf}
+\caption{Accuracy versus cumulative-keypoint Pareto frontier on HPatches (580 test pairs): fixed SIFT budgets (dashed), ALIKED-500/1000, Full AFM-RL v1 (95\% CI), the proxy cascades (3-permutation mean and original match order), the primary inlier-count cascade ($T\in\{0,1\}$, 3-permutation mean and original order), CPU-evaluated ALIKED-500/1000+LightGlue baselines, and the ground-truth oracle (in-sample upper bound).}
+\label{fig:pareto_hpatches}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_pareto_megadepth.pdf}
+\caption{Accuracy vs.\ cumulative-keypoint Pareto frontier on MegaDepth-1500, showing classical nearest-neighbor baselines, AFM-RL v1, the proxy cascades ($C_4$, fold-selected, post-hoc $C_6$), the primary cross-scene inlier-count cascade ($T=189/144$), GPU-evaluated ALIKED-500/1000/2000+LightGlue, and the LightGlue cascade ($T=9/96$). ALIKED-1000+LightGlue ($65.76$ AUC@$10^\circ$ at $976.97$ KP, $212.82$\,ms) is more accurate than all other plotted methods (and faster than SIFT, AFM-RL v1, and all cascades, though slower than nearest-neighbor ALIKED-500/1000).}
+\label{fig:pareto_megadepth}
+\end{figure}
+
+\section{Evaluation Pitfalls}
+\label{app:pitfalls}
+Table~\ref{tab:audit_table} details the reconciliation of three implementation pitfalls identified in an earlier version of this study:
+\begin{enumerate}
+    \item \textbf{Test-Time Ground-Truth Metric Leakage:} In a preliminary implementation, evaluation scripts computed ground-truth corner error against $\mathbf{H}_{\text{gt}}$ inside the evaluation environment, leaking ground truth into dynamic observation features ($\text{acc}, \Delta\text{acc}, \Delta U, U - U_{\text{best}}$) and selecting the oracle step at test time. Under our frozen protocol without test-time ground truth, AFM-RL v1 achieves $72.41\%$ Succ@3px, showing no statistically detectable difference from fixed ALIKED-500 ($72.59\%$, 95\% CI $[-1.03\%, +0.52\%]$).
+    \item \textbf{Action Mapping Permutation Across Environments:} In the zero-shot evaluation environment, discrete action indices were permuted relative to training: action 3 was mapped to $+1000$ keypoints instead of $\mathrm{STOP}$, observation dimensions 26--33 held mismatched quantities, and $\text{MAX\_STEPS}$ was set to 5 instead of 15. The policy repeatedly selected action 3 intending to stop, instead adding keypoints up to truncation. The parity rerun yields $80.47\%$ first-step $\mathrm{STOP}$ and $1.25$ mean steps ($870.55$ cumulative keypoints), achieving $76.05\%$ Succ@$10^\circ$.
+    \item \textbf{Non-Determinism and Sampling Variance in Geometric Estimation:} Run-to-run variations in homography estimation were initially suspected to arise from RNG seed drift. Controlled checks showed that OpenCV's \texttt{cv2.findHomography} uses an internal deterministic seed (20 random seeds yield 1 distinct $\mathbf{H}$ matrix). Instead, random permutations of input correspondence ordering alter candidate sample draws in OpenCV RANSAC, producing sampling variance across match orderings ($\pm 0.42$ percentage points on $C_6$ MegaDepth Succ@$10^\circ$, and $1.0$ percentage point across fold-selected HPatches threshold choices).
+\end{enumerate}
+
+\input{tables/tab_audit_table.tex}
+
+\section{Reward-Penalty Sweep, Multi-Seed Stability, Classifier \& Joint Training Ablations}
+\label{app:ablations}
+Table~\ref{tab:app_ablations} compiles the ablation experiments on HPatches: (a) the complete $3\times 2$ reward-penalty ($\lambda, c_{\text{step}}$) sweep on pooled Folds 0--1 ($n=230$ pairs) and 3-seed stability on both Folds 0--1 and all 5 folds ($n=580$ pairs); (b) supervised classifiers trained on the same 9 pre-match statistics across all 580 test pairs (116 sequence clusters); (c) joint alternating co-training vs.\ reverse-curriculum training on pooled Folds 0--1 ($n=230$ pairs); and (d) decision-rule / scoreboard ablation (Strict STOP, Proxy Scoreboard, and ground-truth Oracle Scoreboard* within one consistent 5-fold \texttt{checkpoints\_v2} run, $n=580$ pairs). Across all evaluated settings, seeds, and training regimes, no RL configuration or classical classifier outperforms fixed ALIKED-500 or ALIKED-1000 with a 95\% clustered bootstrap confidence interval excluding zero.
+
+\input{tables/tab_appendix_ablations.tex}
+
+\section{Matched-Baseline HPatches CIs and MegaDepth Per-Scene Breakdown}
+\label{app:cascade_splits}
+Table~\ref{tab:app_cascade_splits} provides two auxiliary cascade breakdowns: (a) matched-order sequence-clustered bootstrap comparisons for the HPatches fold-selected cascade (580 pairs, 116 clusters), pairing each cascade evaluation mode with baselines evaluated under the same correspondence permutation mode; and (b) per-scene MegaDepth comparisons separating Scene 0015 (600 pairs, 350 clusters) from Scene 0022 (900 pairs, 564 clusters), including both the primary cross-scene inlier-count cascade ($T=189/144$) and the post-hoc rate-matched inlier control ($T=64.00/58.18$).
+
+\input{tables/tab_appendix_cascade_splits.tex}
+
+\section{Three-Term Epipolar Proxy Variant}
+\label{app:proxy_variant}
+For 2D planar matching on HPatches (used in AFM-RL's Level~2 observation $p_{t-1}$ and the fold-selected proxy cascade), the label-free proxy $p_{\text{geom}} \in [0, 1]$ is defined by RANSAC inlier count, inlier ratio, and mean inlier reprojection error:
+\begin{equation}
+\begin{aligned} p_{\text{geom}} = \min\left(1.0, \frac{n_{\text{inliers}}}{120}\right) \times \Big( &0.6 \cdot \frac{n_{\text{inliers}}}{n_{\text{matches}}} \\ &+ 0.4 \cdot e^{-\bar{e}_{\text{reproj}}/2.0}\Big). \end{aligned}
+\end{equation}
+Five candidate cascades ($C_1$: ALIKED-500$\to$SIFT-2000$\to$SIFT-4000; $C_2$: ALIKED-500$\to$ALIKED-1000$\to$SIFT-4000; $C_3$: SIFT-1000$\to$SIFT-2000$\to$SIFT-4000; $C_4$: ALIKED-500$\to$SIFT-1000$\to$ALIKED-2000; $C_5$: SIFT-500$\to$SIFT-2000$\to$SIFT-4000) were evaluated across $\tau \in \{0.05, 0.10, \dots, 0.95\}$ on HPatches validation splits; under original match ordering (\texttt{perm0}), inner CV selected $C_4$ ($\tau=0.40$ on Folds 0, 2, 3; $0.45$ on Fold 1) and $C_2$ ($\tau=0.40$ on Fold 4), shifting to $\tau \in \{0.05, 0.10, 0.15\}$ under 3-permutation evaluation.
+
+For 3D wide-baseline pose estimation on MegaDepth, the unsupervised epipolar proxy $\hat{P}_{\text{epi}}$ replaces $\bar{e}_{\text{reproj}}$ with the mean first-order Sampson epipolar error $\bar{e}_{\text{Sampson}}$:
+\begin{equation}
+\begin{aligned} \hat{P}_{\text{epi}} = \min\left(1.0, \frac{n_{\text{inliers}}}{120}\right) \times \Big( &0.6 \cdot \frac{n_{\text{inliers}}}{n_{\text{matches}}} \\ &+ 0.4 \cdot e^{-\bar{e}_{\text{Sampson}}/2.0}\Big), \end{aligned}
+\end{equation}
+where
+\begin{equation}
+e_{\text{Sampson}} = \frac{|\mathbf{x}_2^T \mathbf{F} \mathbf{x}_1|}{\sqrt{(\mathbf{F} \mathbf{x}_1)_1^2 + (\mathbf{F} \mathbf{x}_1)_2^2 + (\mathbf{F}^T \mathbf{x}_2)_1^2 + (\mathbf{F}^T \mathbf{x}_2)_2^2}},
+\end{equation}
+with $\mathbf{F} = \mathbf{K}_2^{-T} \mathbf{E} \mathbf{K}_1^{-1}$. In the proxy cascade variant, the stage returning the highest proxy score is selected, and execution stops early when $p_k \ge \tau$.
+
+\end{document}

@@ -223,51 +223,56 @@ def extract_numbers_from_tex(tex_path):
     return results
 
 def main():
-    tex_path = Path("paper/afm_rl_paper.tex")
-    if not tex_path.exists():
-        print(f"Error: {tex_path} does not exist!")
-        sys.exit(1)
-
+    tex_paths = [Path("paper/afm_rl_paper.tex"), Path("paper/supplement.tex")]
     known_numbers = load_known_numbers()
-    extracted = extract_numbers_from_tex(tex_path)
 
-    unmatched = []
-    for line_idx, raw_val, clean_val, line in extracted:
-        is_known = False
-        candidates = [
-            clean_val,
-            raw_val,
-            clean_val.lstrip("-"),
-            clean_val.rstrip("%"),
-            clean_val.lstrip("-").rstrip("%"),
-            clean_val.rstrip("px"),
-            clean_val.rstrip("deg")
-        ]
-        for c in candidates:
-            if c in known_numbers:
-                is_known = True
-                break
-            try:
-                fc = float(c)
-                if (f"{fc:.2f}" in known_numbers or 
-                    f"{fc:.1f}" in known_numbers or 
-                    f"{fc:.3f}" in known_numbers or 
-                    str(int(fc)) in known_numbers):
+    total_extracted = 0
+    all_unmatched = []
+    for tex_path in tex_paths:
+        if not tex_path.exists():
+            print(f"Error: {tex_path} does not exist!")
+            sys.exit(1)
+
+        extracted = extract_numbers_from_tex(tex_path)
+        total_extracted += len(extracted)
+        for line_idx, raw_val, clean_val, line in extracted:
+            is_known = False
+            candidates = [
+                clean_val,
+                raw_val,
+                clean_val.lstrip("-"),
+                clean_val.rstrip("%"),
+                clean_val.lstrip("-").rstrip("%"),
+                clean_val.rstrip("px"),
+                clean_val.rstrip("deg"),
+            ]
+            for c in candidates:
+                if c in known_numbers:
                     is_known = True
                     break
-            except ValueError:
-                pass
+                try:
+                    fc = float(c)
+                    if (
+                        f"{fc:.2f}" in known_numbers
+                        or f"{fc:.1f}" in known_numbers
+                        or f"{fc:.3f}" in known_numbers
+                        or str(int(fc)) in known_numbers
+                    ):
+                        is_known = True
+                        break
+                except ValueError:
+                    pass
 
-        if not is_known:
-            unmatched.append((line_idx, raw_val, line))
+            if not is_known:
+                all_unmatched.append((str(tex_path), line_idx, raw_val, line))
 
-    print(f"Total numbers extracted: {len(extracted)}")
-    print(f"Unmatched numbers: {len(unmatched)}")
+    print(f"Total numbers extracted (main + supplement): {total_extracted}")
+    print(f"Unmatched numbers: {len(all_unmatched)}")
 
-    if unmatched:
+    if all_unmatched:
         print("\n--- UNMATCHED NUMBERS ---")
-        for line_idx, val, line in unmatched:
-            print(f"Line {line_idx}: '{val}' in: {line[:80]}...")
+        for fpath, line_idx, val, line in all_unmatched:
+            print(f"{fpath} Line {line_idx}: '{val}' in: {line[:80]}...")
         sys.exit(1)
     else:
         print("\nALL NUMBERS VERIFIED! ZERO UNMATCHED NUMBERS.")

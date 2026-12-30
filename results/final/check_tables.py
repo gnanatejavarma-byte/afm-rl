@@ -130,9 +130,7 @@ def verify_table2():
         ("ALIKED-500", "ALIKED-500"),
         ("ALIKED-1000", "ALIKED-1000"),
         ("AFM-RL v1 (Fixed Rerun)", "AFM-RL v1 (Fixed"),
-        ("Cascade C4 (3-Stage Committed)", "Cascade C4 (3-Stage Committed)"),
         (r"Fold-Selected Cascade (Headline)$^\dagger$", "Cascade (HPatches 5-Fold"),
-        (r"Cascade C6 ($\tau=0.40$, Post-hoc)", "Cascade C* (tau=0.40)"),
         ("Always-Both (AL500 + SI4k)", "(i) Always Both"),
         ("Oracle-of-Two (AL500 / SI4k)*", "(ii) Oracle-of-Two"),
     ]
@@ -312,8 +310,55 @@ def verify_table7():
     return mismatches
 
 
+def verify_tex_refs():
+    print("Verifying LaTeX \\input, \\includegraphics, and \\ref targets in main + supplement...")
+    mismatches = 0
+    for tex_file in [Path("paper/afm_rl_paper.tex"), Path("paper/supplement.tex")]:
+        if not tex_file.exists():
+            print(f"  [MISMATCH] Missing file: {tex_file}")
+            mismatches += 1
+            continue
+        text = tex_file.read_text(encoding="utf-8")
+        # Strip comments
+        clean_lines = [ln for ln in text.splitlines() if not ln.lstrip().startswith("%")]
+        clean_text = "\n".join(clean_lines)
+
+        labels = set(re.findall(r"\\label\{([^}]+)\}", clean_text))
+        for inc in re.findall(r"\\input\{([^}]+)\}", clean_text):
+            p1 = Path("paper") / inc
+            p2 = Path("results/final") / inc
+            target = p1 if p1.exists() else (p2 if p2.exists() else None)
+            if target is None:
+                print(f"  [MISMATCH] {tex_file}: missing \\input{{{inc}}}")
+                mismatches += 1
+            else:
+                labels.update(re.findall(r"\\label\{([^}]+)\}", target.read_text(encoding="utf-8")))
+
+        for img in re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}", clean_text):
+            img_p = Path("paper/images") / img
+            if not img_p.exists():
+                print(f"  [MISMATCH] {tex_file}: missing image {img_p}")
+                mismatches += 1
+
+        for ref in re.findall(r"\\ref\{([^}]+)\}", clean_text):
+            if ref not in labels:
+                print(f"  [MISMATCH] {tex_file}: broken \\ref{{{ref}}}")
+                mismatches += 1
+
+    # Confirm Table II has no extra C4 / C6 rows
+    t2_text = Path("results/final/tables/tab_megadepth_main.tex").read_text(encoding="utf-8")
+    for forbidden in ["Cascade C4", "Cascade C6"]:
+        if forbidden in t2_text:
+            print(f"  [MISMATCH] Table 2 still contains forbidden row '{forbidden}'")
+            mismatches += 1
+
+    if mismatches == 0:
+        print("  Cross-references & Table 2 cascade filter: 0 issues.")
+    return mismatches
+
+
 if __name__ == "__main__":
-    tot = verify_table1() + verify_table2() + verify_table3() + verify_table4() + verify_table5() + verify_table7()
+    tot = verify_table1() + verify_table2() + verify_table3() + verify_table4() + verify_table5() + verify_table7() + verify_tex_refs()
     print("=" * 60)
     print(f"TOTAL TABLE VERIFICATION MISMATCHES: {tot}")
     print("=" * 60)

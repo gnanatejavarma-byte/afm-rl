@@ -387,86 +387,94 @@ def main() -> None:
 
     # ------------------------------------------------------------------
     # 6. Plot Succ@10 vs Estimated Mean Latency -> paper/images/fig_threshold_sweep.pdf
+    #    Single IEEE column width (3.5 in), fonts >= 7 pt at final size, no title,
+    #    no text labels on points (legend only), short legend.
     # ------------------------------------------------------------------
     sub_a = df_sweep[df_sweep["cascade"] == "ALIKED-500 -> SIFT-4000"]
     sub_b = df_sweep[df_sweep["cascade"] == "ALIKED-500+LG -> ALIKED-2000+LG"]
 
-    fig, ax = plt.subplots(figsize=(6.8, 4.7), dpi=300)
+    plt.rcParams.update({
+        "font.size": 8.0,
+        "axes.labelsize": 8.5,
+        "xtick.labelsize": 7.5,
+        "ytick.labelsize": 7.5,
+        "legend.fontsize": 7.0,
+    })
+    fig, ax = plt.subplots(figsize=(3.5, 2.95), dpi=300)
     ax.plot(
         sub_a["est_mean_lat_ms"], sub_a["succ_10deg_pct"],
-        "-", color="#1f77b4", linewidth=2.0,
-        label=r"Classical Cascade Sweep (estimated latency, $T=0\dots$" + f"{max_t_a})",
+        "-", color="#1f77b4", linewidth=1.6,
+        label="Classical (est.)",
     )
     ax.plot(
         sub_b["est_mean_lat_ms"], sub_b["succ_10deg_pct"],
-        "-", color="#ff7f0e", linewidth=2.0,
-        label=r"LightGlue Cascade Sweep (estimated latency, $T=0\dots$" + f"{max_t_b})",
+        "-", color="#ff7f0e", linewidth=1.6,
+        label="LightGlue (est.)",
     )
 
     # Estimated tuned points on the curves
     ax.scatter(
         [pt_a["est_mean_lat_ms"]], [pt_a["succ_10deg_pct"]],
-        marker="s", s=65, zorder=5, facecolor="white", edgecolor="#1f77b4", linewidth=1.6,
-        label=f"Tuned Classical Est. (T=189/144: {pt_a['succ_10deg_pct']:.2f}%, {pt_a['est_mean_lat_ms']:.1f} ms)",
+        marker="s", s=34, zorder=5, facecolor="white", edgecolor="#1f77b4", linewidth=1.3,
+        label="T=189/144 (est.)",
     )
     ax.scatter(
         [pt_b["est_mean_lat_ms"]], [pt_b["succ_10deg_pct"]],
-        marker="D", s=65, zorder=5, facecolor="white", edgecolor="#ff7f0e", linewidth=1.6,
-        label=f"Tuned LightGlue Est. (T=9/96: {pt_b['succ_10deg_pct']:.2f}%, {pt_b['est_mean_lat_ms']:.1f} ms)",
+        marker="D", s=34, zorder=5, facecolor="white", edgecolor="#ff7f0e", linewidth=1.3,
+        label="T=9/96 (est.)",
     )
 
     # Measured post-stratified points for both tuned cascades
     ax.plot(
         [pt_a["est_mean_lat_ms"], meas_a_ps],
         [pt_a["succ_10deg_pct"], pt_a["succ_10deg_pct"]],
-        ":", color="#1f77b4", linewidth=1.2, zorder=4,
+        ":", color="#1f77b4", linewidth=1.0, zorder=4,
     )
     ax.scatter(
         [meas_a_ps], [pt_a["succ_10deg_pct"]],
-        marker="s", s=75, zorder=6, color="#1f77b4", edgecolor="black",
-        label=f"Tuned Classical Measured (post-strat.: {pt_a['succ_10deg_pct']:.2f}%, {meas_a_ps:.2f} ms)",
+        marker="s", s=38, zorder=6, color="#1f77b4", edgecolor="black", linewidth=0.7,
+        label="T=189/144 (meas.)",
     )
 
     ax.plot(
         [pt_b["est_mean_lat_ms"], meas_b_ps],
         [pt_b["succ_10deg_pct"], pt_b["succ_10deg_pct"]],
-        ":", color="#ff7f0e", linewidth=1.2, zorder=4,
+        ":", color="#ff7f0e", linewidth=1.0, zorder=4,
     )
     ax.scatter(
         [meas_b_ps], [pt_b["succ_10deg_pct"]],
-        marker="D", s=75, zorder=6, color="#ff7f0e", edgecolor="black",
-        label=f"Tuned LightGlue Measured (post-strat.: {pt_b['succ_10deg_pct']:.2f}%, {meas_b_ps:.2f} ms)",
+        marker="D", s=38, zorder=6, color="#ff7f0e", edgecolor="black", linewidth=0.7,
+        label="T=9/96 (meas.)",
     )
 
     fixed_styles = [
-        ("ALIKED-500+LG", "^", "#2ca02c", (-38, -22)),
-        ("ALIKED-1000+LG", "*", "#d62728", (-10, 10)),
-        ("ALIKED-2000+LG", "v", "#9467bd", (22, -26)),
+        ("AL-500+LG", "^", "#2ca02c"),
+        ("AL-1000+LG", "*", "#d62728"),
+        ("AL-2000+LG", "v", "#9467bd"),
     ]
-    for f, (fname_l, mk, col, offset) in zip(fixed_lg, fixed_styles):
-        msize = 170 if mk == "*" else 80
+    for f, (fname_l, mk, col) in zip(fixed_lg, fixed_styles):
+        msize = 85 if mk == "*" else 40
         ax.scatter(
             [f["lat"]], [f["succ"]],
-            marker=mk, s=msize, zorder=7, color=col, edgecolor="black", linewidth=0.8,
-            label=f"{fname_l} ({f['succ']:.2f}%, {f['lat']:.2f} ms)",
-        )
-        ax.annotate(
-            f"{fname_l}\n({f['succ']:.2f}%, {f['lat']:.0f} ms)",
-            xy=(f["lat"], f["succ"]),
-            xytext=offset,
-            textcoords="offset points",
-            fontsize=7.0,
-            color=col,
-            fontweight="bold",
+            marker=mk, s=msize, zorder=7, color=col, edgecolor="black", linewidth=0.7,
+            label=fname_l,
         )
 
     ax.set_xlabel("Mean Latency (ms)")
-    ax.set_ylabel("Pose Success Rate Succ@10° (%)")
-    ax.set_title("Full Inlier Threshold Sweep ($T$): Accuracy vs. Latency")
-    ax.set_xlim(145, 630)
-    ax.set_ylim(75.0, 91.2)
+    ax.set_ylabel("Succ@10° (%)")
+    ax.set_xlim(145, 620)
+    ax.set_ylim(74.8, 90.0)
     ax.grid(True, linestyle=":", alpha=0.6)
-    ax.legend(loc="lower right", framealpha=0.93, fontsize=6.6)
+    ax.legend(
+        loc="lower right",
+        ncol=2,
+        framealpha=0.94,
+        fontsize=7.0,
+        handletextpad=0.35,
+        columnspacing=0.65,
+        borderpad=0.3,
+        labelspacing=0.25,
+    )
     fig.savefig(fig_path, bbox_inches="tight")
     plt.close(fig)
     print(f"Saved {fig_path}")

@@ -343,55 +343,6 @@ def make_all_figures():
     })
     df_f2.to_csv(FINAL_DIR / "figure_data_policy_collapse.csv", index=False)
 
-    # =========================================================================
-    # FIG 4: Cascade Architecture Diagram
-    # =========================================================================
-    print("Generating Figure 4: Cascade Architecture Diagram...")
-    row_c6_ref = df_c_star[df_c_star["split"] == "Pooled (All 1500)"].iloc[0]
-    c6_tau = float(row_c6_ref["tau"])
-    c6_stop_pct = float(row_c6_ref["stop_rate_s1"])
-    c6_esc_pct = 100.0 - c6_stop_pct
-
-    fig, ax = plt.subplots(figsize=(6.5, 3.2), dpi=300)
-    ax.axis("off")
-
-    box_props = dict(boxstyle="round,pad=0.5", facecolor="#e6f2ff", edgecolor="#1f77b4", linewidth=1.5)
-    box_props_stage2 = dict(boxstyle="round,pad=0.5", facecolor="#fff2e6", edgecolor="#ff7f0e", linewidth=1.5)
-    box_props_exit = dict(boxstyle="round,pad=0.5", facecolor="#e6ffe6", edgecolor="#2ca02c", linewidth=1.5)
-
-    ax.text(0.15, 0.75, "Stage 1:\nALIKED-500\n(Fast GPU Neural)", ha="center", va="center", bbox=box_props, fontsize=9)
-    ax.text(
-        0.48, 0.75,
-        f"Proxy Test:\n$\\hat{{P}}_{{\\text{{epi}}}} \\geq \\tau$ ?\n($\\tau = {c6_tau:.2f}$)",
-        ha="center", va="center",
-        bbox=dict(boxstyle="round,pad=0.5", facecolor="#ffffcc", edgecolor="#cccc00", linewidth=1.5),
-        fontsize=8.5,
-    )
-    ax.text(0.85, 0.75, f"Early Exit:\nEstimate Pose\n({c6_stop_pct:.2f}% Pairs)", ha="center", va="center", bbox=box_props_exit, fontsize=9)
-    ax.text(0.48, 0.25, f"Stage 2 Escalation:\nSIFT-4000 (CPU)\n({c6_esc_pct:.2f}% Hard Pairs)", ha="center", va="center", bbox=box_props_stage2, fontsize=9)
-    ax.text(0.85, 0.25, "Select Best Proxy:\nEstimate Pose", ha="center", va="center", bbox=box_props_exit, fontsize=9)
-
-    ax.annotate("", xy=(0.34, 0.75), xytext=(0.28, 0.75), arrowprops=dict(arrowstyle="->", lw=1.5))
-    ax.annotate("", xy=(0.72, 0.75), xytext=(0.62, 0.75), arrowprops=dict(arrowstyle="->", lw=1.5))
-    ax.text(0.67, 0.79, "Yes", ha="center", fontsize=8.5, color="green", fontweight="bold")
-    ax.annotate("", xy=(0.48, 0.42), xytext=(0.48, 0.58), arrowprops=dict(arrowstyle="->", lw=1.5))
-    ax.text(0.52, 0.50, "No", ha="left", fontsize=8.5, color="red", fontweight="bold")
-    ax.annotate("", xy=(0.72, 0.25), xytext=(0.63, 0.25), arrowprops=dict(arrowstyle="->", lw=1.5))
-
-    ax.set_title("Cascade C6 (post-hoc, two-stage)", fontsize=10, pad=10)
-    ax.set_xlim(0, 1)
-    ax.set_ylim(0.1, 1.0)
-    fig.savefig(OUTPUT_IMAGES_DIR / "fig_cascade_diagram.pdf", bbox_inches="tight")
-    plt.close(fig)
-
-    df_f4 = pd.DataFrame([{
-        "Cascade": "Cascade C6 (ALIKED-500 -> SIFT-4000)",
-        "tau": c6_tau,
-        "Stage1_Stop_Rate_%": c6_stop_pct,
-        "Escalation_Rate_%": c6_esc_pct,
-    }])
-    df_f4.to_csv(FINAL_DIR / "figure_data_cascade_diagram.csv", index=False)
-
     print("All figures successfully regenerated into paper/images/ and results/final/figure_data_*.csv!")
 
 
