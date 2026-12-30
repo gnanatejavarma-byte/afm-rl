@@ -81,14 +81,14 @@ Figs.~\ref{fig:pareto_hpatches} and~\ref{fig:pareto_megadepth} plot accuracy aga
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{fig_pareto_hpatches.pdf}
-\caption{Accuracy versus cumulative-keypoint Pareto frontier on HPatches (580 test pairs): fixed SIFT budgets (dashed), ALIKED-500/1000, Full AFM-RL v1 (95\% CI), the proxy cascades (3-permutation mean and original match order), the primary inlier-count cascade ($T\in\{0,1\}$, 3-permutation mean and original order), CPU-evaluated ALIKED-500/1000+LightGlue baselines, and the ground-truth oracle (in-sample upper bound).}
+\caption{Accuracy versus cumulative-keypoint Pareto frontier on HPatches (580 test pairs): fixed SIFT budgets (dashed), ALIKED-500/1000, Full AFM-RL v1 (95\% CI), the Fold-Selected Proxy Cascade (3-permutation mean and original match order), the primary inlier-count cascade ($T\in\{0,1\}$, 3-permutation mean and original order), CPU-evaluated ALIKED-500/1000+LightGlue baselines, and the ground-truth oracle (in-sample upper bound).}
 \label{fig:pareto_hpatches}
 \end{figure}
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{fig_pareto_megadepth.pdf}
-\caption{Accuracy vs.\ cumulative-keypoint Pareto frontier on MegaDepth-1500, showing classical nearest-neighbor baselines, AFM-RL v1, the proxy cascades ($C_4$, fold-selected, post-hoc $C_6$), the primary cross-scene inlier-count cascade ($T=189/144$), GPU-evaluated ALIKED-500/1000/2000+LightGlue, and the LightGlue cascade ($T=9/96$). ALIKED-1000+LightGlue ($65.76$ AUC@$10^\circ$ at $976.97$ KP, $212.82$\,ms) is more accurate than all other plotted methods (and faster than SIFT, AFM-RL v1, and all cascades, though slower than nearest-neighbor ALIKED-500/1000).}
+\caption{Accuracy vs.\ cumulative-keypoint Pareto frontier on MegaDepth-1500, showing classical nearest-neighbor baselines, AFM-RL v1, the proxy cascades ($C_4$, Fold-Selected Proxy Cascade, post-hoc $C_6$), the primary cross-scene inlier-count cascade ($T=189/144$), GPU-evaluated ALIKED-500/1000/2000+LightGlue, and the LightGlue cascade ($T=9/96$). ALIKED-1000+LightGlue ($65.76$ AUC@$10^\circ$ at $976.97$ KP, $212.82$\,ms) is more accurate than all other plotted methods (and faster than SIFT, AFM-RL v1, and all cascades, though slower than nearest-neighbor ALIKED-500/1000).}
 \label{fig:pareto_megadepth}
 \end{figure}
 
@@ -111,7 +111,7 @@ Table~\ref{tab:app_ablations} compiles the ablation experiments on HPatches: (a)
 
 \section{Matched-Baseline HPatches CIs and MegaDepth Per-Scene Breakdown}
 \label{app:cascade_splits}
-Table~\ref{tab:app_cascade_splits} provides two auxiliary cascade breakdowns: (a) matched-order sequence-clustered bootstrap comparisons for the HPatches fold-selected cascade (580 pairs, 116 clusters), pairing each cascade evaluation mode with baselines evaluated under the same correspondence permutation mode; and (b) per-scene MegaDepth comparisons separating Scene 0015 (600 pairs, 350 clusters) from Scene 0022 (900 pairs, 564 clusters), including both the primary cross-scene inlier-count cascade ($T=189/144$) and the post-hoc rate-matched inlier control ($T=64.00/58.18$).
+Table~\ref{tab:app_cascade_splits} provides two auxiliary cascade breakdowns: (a) matched-order sequence-clustered bootstrap comparisons for the HPatches Fold-Selected Proxy Cascade (580 pairs, 116 clusters), pairing each cascade evaluation mode with baselines evaluated under the same correspondence permutation mode; and (b) per-scene MegaDepth comparisons separating Scene 0015 (600 pairs, 350 clusters) from Scene 0022 (900 pairs, 564 clusters), including both the primary cross-scene inlier-count cascade ($T=189/144$) and the post-hoc rate-matched inlier control ($T=64.00/58.18$). The HPatches inlier-count cascade ($T = 0$ or $1$ on every fold) reaches $3.10\%$ escalation ($612.40$ KP, $73.85\%$ Succ@3px, $46.79$ AUC@3px; $+1.67\%$ $[+0.17, +3.68]$ vs.\ ALIKED-500, $+1.15\%$ $[-0.98, +3.56]$ vs.\ ALIKED-1000, $+0.86\%$ $[-2.19, +3.68]$ vs.\ SIFT-4000) in 3-permutation mean, and $1.38\%$ escalation ($552.74$ KP, $73.28\%$ Succ@3px, $47.38$ AUC@3px; $+0.69\%$ $[0.00, +1.90]$ vs.\ ALIKED-500, $-0.34\%$ $[-2.76, +2.07]$ vs.\ ALIKED-1000, $+0.34\%$ $[-3.62, +4.14]$ vs.\ SIFT-4000) in original order.
 
 \input{tables/tab_appendix_cascade_splits.tex}
 

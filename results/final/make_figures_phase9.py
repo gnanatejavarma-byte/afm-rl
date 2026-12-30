@@ -108,11 +108,11 @@ def make_all_figures():
 
     casc_3p_kp = float(get_val("T1_HPatches_Main", "Proxy-Guided Cascade (3-Perm Mean, Headline)", "cum_kp"))
     casc_3p_succ = float(get_val("T1_HPatches_Main", "Proxy-Guided Cascade (3-Perm Mean, Headline)", "succ_3px_pct"))
-    ax.plot([casc_3p_kp], [casc_3p_succ], "D", color="#e377c2", markersize=8, label=f"Proxy-Guided Cascade (3-Perm Mean, {casc_3p_succ:.2f}%)")
+    ax.plot([casc_3p_kp], [casc_3p_succ], "D", color="#e377c2", markersize=8, label=f"Fold-Selected Proxy Cascade (3-Perm Mean, {casc_3p_succ:.2f}%)")
 
     casc_p0_kp = float(get_val("T1_HPatches_Main", "Proxy-Guided Cascade (Orig Match Order, perm0)", "cum_kp"))
     casc_p0_succ = float(get_val("T1_HPatches_Main", "Proxy-Guided Cascade (Orig Match Order, perm0)", "succ_3px_pct"))
-    ax.plot([casc_p0_kp], [casc_p0_succ], "^", color="#17becf", markersize=8, label=f"Proxy-Guided Cascade (Orig Order, {casc_p0_succ:.2f}%)")
+    ax.plot([casc_p0_kp], [casc_p0_succ], "^", color="#17becf", markersize=8, label=f"Fold-Selected Proxy Cascade (Orig Order, {casc_p0_succ:.2f}%)")
 
     inl_3p_kp = float(get_val("T1_HPatches_Main", "Inlier-Count Cascade (3-Perm Mean, T in {0,1})", "cum_kp"))
     inl_3p_succ = float(get_val("T1_HPatches_Main", "Inlier-Count Cascade (3-Perm Mean, T in {0,1})", "succ_3px_pct"))
@@ -145,8 +145,8 @@ def make_all_figures():
         {"Method": "Full AFM-RL v1", "Cum_KP": afm_kp, "Succ@3px": afm_succ, "CI_low": afm_ci_low, "CI_high": afm_ci_high},
         {"Method": "Best Fixed (VAL)", "Cum_KP": bf_kp, "Succ@3px": bf_succ},
         {"Method": "Oracle Preset Selection*", "Cum_KP": orc_kp, "Succ@3px": orc_succ},
-        {"Method": "Proxy-Guided Cascade (3-Perm Mean)", "Cum_KP": casc_3p_kp, "Succ@3px": casc_3p_succ},
-        {"Method": "Proxy-Guided Cascade (Orig Match Order, perm0)", "Cum_KP": casc_p0_kp, "Succ@3px": casc_p0_succ},
+        {"Method": "Fold-Selected Proxy Cascade (3-Perm Mean)", "Cum_KP": casc_3p_kp, "Succ@3px": casc_3p_succ},
+        {"Method": "Fold-Selected Proxy Cascade (Orig Match Order, perm0)", "Cum_KP": casc_p0_kp, "Succ@3px": casc_p0_succ},
         {"Method": "Inlier-Count Cascade (3-Perm Mean, T in {0,1})", "Cum_KP": inl_3p_kp, "Succ@3px": inl_3p_succ},
         {"Method": "Inlier-Count Cascade (Orig Order, T in {0,1})", "Cum_KP": inl_p0_kp, "Succ@3px": inl_p0_succ},
         {"Method": "ALIKED-500 + LightGlue (CPU)", "Cum_KP": lg500_hp_kp, "Succ@3px": lg500_hp_succ},
@@ -179,16 +179,16 @@ def make_all_figures():
         [afm_md_kp], [afm_md_auc],
         yerr=[[afm_md_auc - afm_ci_low], [afm_ci_high - afm_md_auc]],
         fmt="*", color="#d62728", markersize=12,
-        label=f"AFM-RL v1 (Fixed, {afm_md_auc:.2f})", capsize=4, elinewidth=1.5,
+        label=f"AFM-RL v1 ({afm_md_auc:.2f})", capsize=4, elinewidth=1.5,
     )
 
     c4_kp = float(get_val("T2_MegaDepth_Main", "Cascade C4 (3-Stage Committed)", "cum_actual_kp"))
     c4_auc = float(get_val("T2_MegaDepth_Main", "Cascade C4 (3-Stage Committed)", "auc_10_deg"))
-    ax.plot([c4_kp], [c4_auc], "^", color="#ff7f0e", markersize=9, label=f"Cascade C4 (Committed, {c4_auc:.2f})")
+    ax.plot([c4_kp], [c4_auc], "^", color="#ff7f0e", markersize=9, label=f"Cascade C4 ({c4_auc:.2f})")
 
     fs_kp = float(get_val("T2_MegaDepth_Main", "Fold-Selected Cascade (Mean over 5 Folds)", "cum_actual_kp"))
     fs_auc = float(get_val("T2_MegaDepth_Main", "Fold-Selected Cascade (Mean over 5 Folds)", "auc_10_deg"))
-    ax.plot([fs_kp], [fs_auc], "v", color="#8c564b", markersize=9, label=f"Fold-Selected Cascade ({fs_auc:.2f})")
+    ax.plot([fs_kp], [fs_auc], "v", color="#8c564b", markersize=9, label=f"Fold-Selected Proxy Cascade ({fs_auc:.2f})")
 
     c6_kp = float(get_val("T2_MegaDepth_Main", "Cascade C6 (tau=0.40, Post-hoc)", "cum_actual_kp"))
     c6_auc = float(get_val("T2_MegaDepth_Main", "Cascade C6 (tau=0.40, Post-hoc)", "auc_10_deg"))
@@ -225,9 +225,9 @@ def make_all_figures():
     df_f6 = pd.DataFrame([
         *[{"Method": name, "Cum_KP": kp, "AUC@10": auc_v} for name, kp, auc_v in zip(md_sift_names, md_sift_kp, md_sift_auc)],
         *[{"Method": name, "Cum_KP": kp, "AUC@10": auc_v} for name, kp, auc_v in zip(md_aliked_names, md_aliked_kp, md_aliked_auc)],
-        {"Method": "AFM-RL v1 (Fixed)", "Cum_KP": afm_md_kp, "AUC@10": afm_md_auc, "CI_low": afm_ci_low, "CI_high": afm_ci_high},
-        {"Method": "Cascade C4 (Committed)", "Cum_KP": c4_kp, "AUC@10": c4_auc},
-        {"Method": "Fold-Selected Cascade (Mean over 5 Folds)", "Cum_KP": fs_kp, "AUC@10": fs_auc},
+        {"Method": "AFM-RL v1", "Cum_KP": afm_md_kp, "AUC@10": afm_md_auc, "CI_low": afm_ci_low, "CI_high": afm_ci_high},
+        {"Method": "Cascade C4", "Cum_KP": c4_kp, "AUC@10": c4_auc},
+        {"Method": "Fold-Selected Proxy Cascade", "Cum_KP": fs_kp, "AUC@10": fs_auc},
         {"Method": "Cascade C6 (tau=0.40)", "Cum_KP": c6_kp, "AUC@10": c6_auc, "Perm_std": c6_perm_std},
         {"Method": "Inlier Cascade (AL500->SI4k, T=189/144)", "Cum_KP": prim_md_kp, "AUC@10": prim_md_auc},
         *[{"Method": name, "Cum_KP": kp, "AUC@10": auc_v} for name, kp, auc_v in zip(lg_md_names, lg_md_kp, lg_md_auc)],

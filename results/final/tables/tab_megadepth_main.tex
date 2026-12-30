@@ -20,8 +20,8 @@ ALIKED-500 & GPU & 76.13 & 39.62 & 55.24 & 68.31 & 500 & 497.47 & 168.10 & 146.1
 ALIKED-1000 & GPU & 77.67 & 38.56 & 55.46 & 68.68 & 1000 & 976.97 & 170.89 & 149.52 & -- \\
 \hline
 \multicolumn{11}{l}{\textit{RL Policy \& Cascades}} \\
-AFM-RL v1 (Fixed Rerun) & GPU+CPU & 76.05 & 39.56 & 55.17 & 68.23 & Adaptive & 870.55 & 292.05 & 238.94 & -- \\
-Fold-Selected Cascade (Headline)$^\dagger$ & GPU+CPU & 79.57 & 41.71 & 58.05 & 71.44 & Adaptive & 1628.40 & 343.39 & 166.67 & 364.86 \\
+AFM-RL v1 & GPU+CPU & 76.05 & 39.56 & 55.17 & 68.23 & Adaptive & 870.55 & 292.05 & 238.94 & -- \\
+Fold-Selected Proxy Cascade$^\dagger$ & GPU+CPU & 79.57 & 41.71 & 58.05 & 71.44 & Adaptive & 1628.40 & 343.39 & 166.67 & 364.86 \\
 Inlier Cascade (AL500 $\to$ SI4k, $T=189/144$)$^\S$ & GPU+CPU & 82.33 & 43.64 & 60.34 & 73.46 & 500 / 4000 & 3674.03 & 576.30 & 593.88 & 564.57 \\
 \quad Lat.\ $\Delta$ vs.\ ALIKED-1000+LG & Delta & \multicolumn{9}{l}{Paired $\Delta\text{Lat.} = +365.93$ [+336.70, +394.24]\,ms (p95 $= 758.22$\,ms; same-session ALIKED-1000+LG mean $= 210.38$\,ms)} \\
 \hline
@@ -38,5 +38,5 @@ Cascade LG (500$\to$2000, $T=9/96$)$^\ddagger$ & GPU & 87.40 & 47.36 & 64.68 & 7
 \hline
 \end{tabular}%
 }
-\par\vspace{2pt}\footnotesize $^\dagger$Mean/median latency uses 5-fold pooled timing ($0.8\times C_4 + 0.2\times C_2$); post-stratified latency shown for $C_4$. $^\ddagger$Cascade LG escalates from ALIKED-500+LG to ALIKED-2000+LG when Stage-1 RANSAC inliers $< T$ ($T=9$ on Scene 0015, $T=96$ on Scene 0022, cross-scene tuned); post-stratified latency uses the full 1,500-pair $21.33\%$ escalation rate ($17.33\%$ in the 150-pair timing subset). $^\S$Primary Inlier Cascade ($T=189/144$) post-stratified latency uses the full 1,500-pair $83.67\%$ escalation rate ($86.00\%$ in the 150-pair timing subset).
+\par\vspace{2pt}\footnotesize $^\dagger$Mean/median latency pools the two fold-selected configurations (weights 0.8 and 0.2; see supplement); the post-stratified value is for the four-fold configuration only. $^\ddagger$Cascade LG escalates from ALIKED-500+LG to ALIKED-2000+LG when Stage-1 RANSAC inliers $< T$ ($T=9$ on Scene 0015, $T=96$ on Scene 0022, cross-scene tuned); post-stratified latency uses the full 1,500-pair $21.33\%$ escalation rate ($17.33\%$ in the 150-pair timing subset). $^\S$Primary Inlier Cascade ($T=189/144$) post-stratified latency uses the full 1,500-pair $83.67\%$ escalation rate ($86.00\%$ in the 150-pair timing subset).
 \end{table*}

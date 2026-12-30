@@ -120,7 +120,7 @@ def generate_table1_hpatches(res):
         r"\setlength{\tabcolsep}{3pt}",
         (
             f"\\caption{{HPatches {n_folds}-fold frozen evaluation ({n_pairs_hp} test pairs) "
-            r"under honest label-free evaluation without test-time ground truth. Primary comparison deltas (P1--P5) "
+            r"under label-free evaluation without test-time ground truth. Primary comparison deltas (P1--P5) "
             r"report sequence-clustered bootstrap 95\% confidence intervals.}"
         ),
         r"\label{tab:hpatches_main}",
@@ -145,8 +145,8 @@ def generate_table1_hpatches(res):
         r"\hline",
         r"\multicolumn{9}{l}{\textit{Adaptive \& Upper Bound Methods}} \\",
         hp_row("Full AFM-RL v1 (Strict STOP)", "Full AFM-RL v1 (Strict STOP)"),
-        hp_row("Proxy-Guided Cascade (3-Perm Mean, Headline)", "Proxy-Guided Cascade (3-Perm Mean, Headline)"),
-        hp_row("Proxy-Guided Cascade (Orig Match Order, perm0)", "Proxy-Guided Cascade (Orig Match Order, perm0)"),
+        hp_row("Fold-Selected Proxy Cascade (3-Perm Mean)", "Proxy-Guided Cascade (3-Perm Mean, Headline)"),
+        hp_row("Fold-Selected Proxy Cascade (Orig Match Order, perm0)", "Proxy-Guided Cascade (Orig Match Order, perm0)"),
         *inlier_hp_rows,
         hp_row("Oracle Preset Selection*", "Oracle Preset Selection*"),
         r"\hline",
@@ -316,8 +316,8 @@ def generate_table2_megadepth(res):
         *fixed_rows,
         r"\hline",
         r"\multicolumn{11}{l}{\textit{RL Policy \& Cascades}} \\",
-        md_row("AFM-RL v1 (Fixed Rerun)", "AFM-RL v1 (Fixed Rerun)", "Adaptive"),
-        md_row(r"Fold-Selected Cascade (Headline)$^\dagger$", "Fold-Selected Cascade (Mean over 5 Folds)", "Adaptive", mean_override=pooled_c_mean, med_override=pooled_c_med),
+        md_row("AFM-RL v1", "AFM-RL v1 (Fixed Rerun)", "Adaptive"),
+        md_row(r"Fold-Selected Proxy Cascade$^\dagger$", "Fold-Selected Cascade (Mean over 5 Folds)", "Adaptive", mean_override=pooled_c_mean, med_override=pooled_c_med),
         *_inlier_md_rows(),
         r"\hline",
         r"\multicolumn{11}{l}{\textit{Upper Bounds}} \\",
@@ -329,7 +329,7 @@ def generate_table2_megadepth(res):
         r"\hline",
         r"\end{tabular}%",
         r"}",
-        r"\par\vspace{2pt}\footnotesize $^\dagger$Mean/median latency uses 5-fold pooled timing ($0.8\times C_4 + 0.2\times C_2$); post-stratified latency shown for $C_4$. $^\ddagger$Cascade LG escalates from ALIKED-500+LG to ALIKED-2000+LG when Stage-1 RANSAC inliers $< T$ ($T=9$ on Scene 0015, $T=96$ on Scene 0022, cross-scene tuned); post-stratified latency uses the full 1,500-pair $21.33\%$ escalation rate ($17.33\%$ in the 150-pair timing subset). $^\S$Primary Inlier Cascade ($T=189/144$) post-stratified latency uses the full 1,500-pair $83.67\%$ escalation rate ($86.00\%$ in the 150-pair timing subset).",
+        r"\par\vspace{2pt}\footnotesize $^\dagger$Mean/median latency pools the two fold-selected configurations (weights 0.8 and 0.2; see supplement); the post-stratified value is for the four-fold configuration only. $^\ddagger$Cascade LG escalates from ALIKED-500+LG to ALIKED-2000+LG when Stage-1 RANSAC inliers $< T$ ($T=9$ on Scene 0015, $T=96$ on Scene 0022, cross-scene tuned); post-stratified latency uses the full 1,500-pair $21.33\%$ escalation rate ($17.33\%$ in the 150-pair timing subset). $^\S$Primary Inlier Cascade ($T=189/144$) post-stratified latency uses the full 1,500-pair $83.67\%$ escalation rate ($86.00\%$ in the 150-pair timing subset).",
         r"\end{table*}",
     ]
     out_file = TABLES_DIR / "tab_megadepth_main.tex"
@@ -355,6 +355,7 @@ def generate_table3_policy():
         r"\caption{Policy behavioral telemetry across HPatches and MegaDepth (zero-shot transfer). Level 1 reports preset selection shares and Shannon entropy (bits); Level 2 reports Step-1 STOP rates and mean steps.}",
         r"\label{tab:policy_behaviour}",
         r"\small",
+        r"\setlength{\tabcolsep}{4pt}",
         r"\begin{tabular}{lcccccc}",
         r"\hline",
         r"\textbf{Split / Benchmark} & \textbf{Total Pairs} & \textbf{ALIKED Share (\%)} & \textbf{SIFT Share (\%)} & \textbf{L1 Entropy (bits)} & \textbf{Step 1 STOP (\%)} & \textbf{Mean Steps} \\",
@@ -448,7 +449,7 @@ def generate_table4_cascades():
 
     pool_stop = float(c2_pooled["step1_stop_rate_pct"].mean())
     fold_lines.append(
-        f"Pooled Fold-Selected Ensemble & Fold-selected on HPatches & "
+        f"Pooled Fold-Selected Proxy Cascade & Fold-selected on HPatches & "
         f"{float(c2_pooled['succ10'].mean()):.2f} & {float(c2_pooled['auc10'].mean()):.2f} & "
         f"{float(c2_pooled['cum_actual_kp'].mean()):.2f} & {pool_stop:.2f} & {100.0 - pool_stop:.2f} \\\\"
     )
@@ -566,9 +567,10 @@ def generate_table5_audit(res):
         r"% Generated programmatically by results/final/regenerate_tables.py",
         r"\begin{table*}[t]",
         r"\centering",
-        r"\caption{Pitfalls found in our earlier implementation and their empirical resolution under frozen protocols. All honest values recomputed from saved per-pair records.}",
+        r"\caption{Pitfalls found in our earlier implementation and their empirical resolution under frozen protocols. All values recomputed from saved per-pair records.}",
         r"\label{tab:audit_table}",
         r"\small",
+        r"\setlength{\tabcolsep}{4pt}",
         r"\begin{tabular}{p{3.2cm}p{3.8cm}p{3.8cm}p{5.2cm}}",
         r"\hline",
         r"\textbf{Issue / Implementation} & \textbf{Earlier Implementation Artifact} & \textbf{Revised Protocol Finding} & \textbf{Root Cause / Mechanism} \\",
@@ -581,7 +583,7 @@ def generate_table5_audit(res):
         r"\hline",
         (
             r"Action Mapping Permutation Bug (MegaDepth) & Earlier MegaDepth evaluation environment mapped discrete STOP incorrectly and expanded budgets up to step truncation. & "
-            f"Honest parity rerun yields {md_stop}\\% first-step STOP and {md_steps} mean steps ({md_kp} cumulative keypoints), matching training distribution. & "
+            f"The parity rerun yields {md_stop}\\% first-step STOP and {md_steps} mean steps ({md_kp} cumulative keypoints), matching training distribution. & "
             r"Action indices in \texttt{megadepth\_eval\_env.py} were permuted relative to \texttt{level2\_env.py} with mismatched observation dims and \texttt{MAX\_STEPS}. \\"
         ),
         r"\hline",
@@ -721,7 +723,7 @@ def generate_table6_appendix_ablations():
         r"\hline",
         r"\end{tabular}%",
         r"}",
-        r"\par\vspace{2pt}\footnotesize Note: Complete 3$\times$2 sweep and joint ablation cover Folds 0--1 ($n=230$); default 3-seed stability covers both Folds 0--1 ($n=230$) and all 5 folds ($n=580$). In panel~(b), ``Level 1 (L1 + Fixed-1000)'' denotes Level~1 contextual bandit preset selection paired with a fixed 1,000-keypoint budget (without Level~2 adaptation). Panel~(d) compares Strict STOP, Proxy Scoreboard (both label-free at test time), and *Oracle Scoreboard (using ground-truth homography post-hoc to select the best visited step within each rollout) from a single consistent 5-fold \texttt{checkpoints\_v2} run ($n=580$; slight $0.02$ AUC@3px difference vs.\ Table~I reflects OpenCV/NumPy runtime re-evaluation, while $641.74$ cumulative keypoints holds across all rules). All paired bootstrap CIs vs.\ ALIKED-500 and ALIKED-1000 either cross zero or are significantly negative.",
+        r"\par\vspace{2pt}\footnotesize Note: Complete 3$\times$2 sweep and joint ablation cover Folds 0--1 ($n=230$); default 3-seed stability covers both Folds 0--1 ($n=230$) and all 5 folds ($n=580$). In panel~(b), ``Level 1 (L1 + Fixed-1000)'' denotes Level~1 contextual bandit preset selection paired with a fixed 1,000-keypoint budget (without Level~2 adaptation). Panel~(d) compares Strict STOP, Proxy Scoreboard (both label-free at test time), and *Oracle Scoreboard (using ground-truth homography post-hoc to select the best visited step within each rollout) from a single consistent 5-fold \texttt{checkpoints\_v2} run ($n=580$; slight $0.02$ AUC@3px difference vs.\ Table~I of the main paper reflects OpenCV/NumPy runtime re-evaluation, while $641.74$ cumulative keypoints holds across all rules). All paired bootstrap CIs vs.\ ALIKED-500 and ALIKED-1000 either cross zero or are significantly negative.",
         r"\end{table*}",
     ]
     out_file = TABLES_DIR / "tab_appendix_ablations.tex"
@@ -760,6 +762,7 @@ def generate_table7_appendix_cascade_splits():
     for _, r in df_b2.iterrows():
         meth = (
             str(r["method"])
+            .replace("Fold-Selected Cascade", "Fold-Selected Proxy Cascade")
             .replace("Inlier-Only Cross-Scene (64.00/58.18)", "Inlier-Only (Post-hoc, 64.00/58.18)")
             .replace("Inlier-Only Primary (T=189/144)", r"Inlier-Only Primary ($T=189/144$)")
             .replace("(tau=0.40)", r"($\tau=0.40$)")
@@ -786,7 +789,7 @@ def generate_table7_appendix_cascade_splits():
         r"\resizebox{\textwidth}{!}{%",
         r"\begin{tabular}{llccccc}",
         r"\hline",
-        r"\multicolumn{7}{l}{\textit{(a) HPatches Fold-Selected Cascade Matched-Order Bootstrap (580 Pairs, 116 Clusters)}} \\",
+        r"\multicolumn{7}{l}{\textit{(a) HPatches Fold-Selected Proxy Cascade Matched-Order Bootstrap (580 Pairs, 116 Clusters)}} \\",
         r"\textbf{Cascade Eval Mode} & \textbf{Matched Baseline} & \textbf{Casc. Succ (\%)} & \textbf{Base. Succ (\%)} & \textbf{$\Delta$Succ@3px (95\% CI)} & \textbf{$\Delta$AUC@3px (95\% CI)} & \textbf{Excl.\ 0 (S/A)} \\",
         r"\hline",
         *b1_lines,

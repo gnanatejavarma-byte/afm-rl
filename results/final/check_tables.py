@@ -62,8 +62,8 @@ def verify_table1():
     if proxy_auc_p.exists():
         df_pa = pd.read_csv(proxy_auc_p).set_index("mode")
         for m_key, tex_lbl in [
-            ("3-perm mean", "Proxy-Guided Cascade (3-Perm Mean, Headline)"),
-            ("perm0", "Proxy-Guided Cascade (Orig Match Order, perm0)"),
+            ("3-perm mean", "Fold-Selected Proxy Cascade (3-Perm Mean)"),
+            ("perm0", "Fold-Selected Proxy Cascade (Orig Match Order, perm0)"),
         ]:
             rp = df_pa.loc[m_key]
             line = _match_row_line(lines, tex_lbl)
@@ -129,8 +129,8 @@ def verify_table2():
         ("SIFT-4000", "SIFT-4000"),
         ("ALIKED-500", "ALIKED-500"),
         ("ALIKED-1000", "ALIKED-1000"),
-        ("AFM-RL v1 (Fixed Rerun)", "AFM-RL v1 (Fixed"),
-        (r"Fold-Selected Cascade (Headline)$^\dagger$", "Cascade (HPatches 5-Fold"),
+        ("AFM-RL v1", "AFM-RL v1 (Fixed"),
+        (r"Fold-Selected Proxy Cascade$^\dagger$", "Cascade (HPatches 5-Fold"),
         ("Always-Both (AL500 + SI4k)", "(i) Always Both"),
         ("Oracle-of-Two (AL500 / SI4k)*", "(ii) Oracle-of-Two"),
     ]
@@ -231,7 +231,7 @@ def verify_table4():
             if f"{row0['succ10']:.2f}" not in line or f"{row0['auc10']:.2f}" not in line:
                 print(f"  [MISMATCH] Fold 0 in Table 4: '{line}'")
                 mismatches += 1
-        elif "Pooled Fold-Selected Ensemble" in line:
+        elif "Pooled Fold-Selected Proxy Cascade" in line:
             if "79.57" not in line or "58.05" not in line or "1628.40" not in line:
                 print(f"  [MISMATCH] Table 4 pooled ensemble: '{line}'")
                 mismatches += 1
@@ -285,6 +285,7 @@ def verify_table7():
     for _, r in df_all.iterrows():
         meth = (
             str(r["method"])
+            .replace("Fold-Selected Cascade", "Fold-Selected Proxy Cascade")
             .replace("Inlier-Only Cross-Scene (64.00/58.18)", "Inlier-Only (Post-hoc, 64.00/58.18)")
             .replace("Inlier-Only Primary (T=189/144)", r"Inlier-Only Primary ($T=189/144$)")
             .replace("(tau=0.40)", r"($\tau=0.40$)")
