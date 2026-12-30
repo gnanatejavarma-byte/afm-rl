@@ -1,0 +1,9 @@
+metric,value
+lg500_to_1000_gap_ms,10.02
+lg_cascade_esc_extra_total_ms,155.55
+lg_cascade_esc_extra_ransac_ms,112.07
+lg_breakeven_esc_pct,6.44
+tuned_lg_est_ps_ms,236.93
+tuned_lg_meas_ps_ms,239.11
+tuned_classical_est_ps_ms,533.98
+tuned_classical_meas_ps_ms,564.57

@@ -106,6 +106,10 @@ results/r3_inlier_cascade/timing/*
 !results/r3_scoreboard/
 results/r3_scoreboard/*
 !results/r3_scoreboard/*.csv
+!results/r4_threshold_sweep/
+results/r4_threshold_sweep/*
+!results/r4_threshold_sweep/*.py
+!results/r4_threshold_sweep/*.csv
 
 # Checkpoints ignore (best_model.zip files tracked explicitly in index)
 checkpoints_v2/

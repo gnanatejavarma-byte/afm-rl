@@ -97,6 +97,8 @@ def load_known_numbers():
         "results/r3_inlier_cascade/megadepth_primary_per_scene_bootstrap.csv",
         "results/r3_inlier_cascade/hpatches_inlier_tuning_summary.csv",
         "results/r3_scoreboard/scoreboard_summary.csv",
+        "results/r4_threshold_sweep/sweep.csv",
+        "results/r4_threshold_sweep/r4_findings_summary.csv",
     ]
     for sf in supp_files:
         p = Path(sf)
